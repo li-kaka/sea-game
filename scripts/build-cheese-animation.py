@@ -35,6 +35,8 @@ for parent in list(scene.iter()):
 
 # Export a complete original cheese wheel for the live sale controls.
 wheel = group(range(190, 199))
+import runpy
+runpy.run_path(str(Path(__file__).with_name('svg-vector-transforms.py')))['flatten_html_transforms'](wheel)
 icon = el('svg', {'viewBox': '131 453 165 83', 'fill': 'none'})
 icon.append(copy.deepcopy(defs))
 icon.append(copy.deepcopy(wheel))
@@ -128,7 +130,7 @@ style.text = '''
 @keyframes cheese-milk-wave{0%,100%{transform:translateY(-1.4px) scaleY(.65)}50%{transform:translateY(1.4px) scaleY(1.5)}}
 @keyframes cheese-reveal{to{visibility:visible}}
 @keyframes cheese-belt-travel{from{transform:translate(200.4px,317px) scale(.37)}to{transform:translate(200.4px,548px) scale(1.06)}}
-@keyframes cheese-wheel-travel{0%{transform:translate(200.4px,317px) scale(.38);opacity:0;filter:brightness(.4)}5%{opacity:1}42%{filter:brightness(1)}94%{opacity:1}100%{transform:translate(200.4px,548px) scale(.8);opacity:0;filter:brightness(1)}}
+@keyframes cheese-wheel-travel{0%{transform:translate(200.4px,317px) scale(.38);opacity:0;filter:brightness(.4)}5%{opacity:1}42%{filter:brightness(1)}85%{opacity:1}94%{opacity:0}100%{transform:translate(200.4px,548px) scale(.8);opacity:0;filter:brightness(1)}}
 @keyframes cheese-shutter-open{from{transform:translateY(0)}to{transform:translateY(-96px)}}
 @keyframes cheese-spin{to{transform:rotate(360deg)}}
 @keyframes cheese-blink{50%{fill:#ffce33}}

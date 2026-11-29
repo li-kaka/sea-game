@@ -1,5 +1,7 @@
 """Build the butter preview from source artwork, with isolated moving layers."""
 from pathlib import Path
+import runpy
+flatten_html_transforms = runpy.run_path(str(Path(__file__).with_name('svg-vector-transforms.py')))['flatten_html_transforms']
 import base64, copy, math, re, xml.etree.ElementTree as E
 N='http://www.w3.org/2000/svg'
 E.register_namespace('',N);E.register_namespace('xlink','http://www.w3.org/1999/xlink')
@@ -52,6 +54,7 @@ raw=group([186,187,188])
 source=E.parse(p/'img/svg/milk-factory-level-2.svg').getroot()
 original_packet=copy.deepcopy(source[0][2][253])
 packet_svg=element('svg',{'width':'64','height':'24','viewBox':'314 512 64 24','fill':'none'})
+flatten_html_transforms(original_packet)
 packet_defs=element('defs',parent=packet_svg);packet_svg.append(original_packet)
 pool={e.get('id'):e for e in source.iter() if e.get('id')}
 local_ids={e.get('id') for e in original_packet.iter() if e.get('id')}
@@ -65,8 +68,9 @@ while pending:
  copied.add(ident);dependency=copy.deepcopy(pool[ident]);packet_defs.append(dependency)
  pending.extend(references(dependency)-copied)
 E.ElementTree(packet_svg).write(p/'img/svg/butter-packet-original.svg',encoding='unicode')
-packet_data='data:image/svg+xml;base64,'+base64.b64encode(E.tostring(packet_svg)).decode()
-element('image',{'id':'butter-original-packet','x':'43','y':'430','width':'50','height':'18.75','{http://www.w3.org/1999/xlink}href':packet_data},defs)
+packet_template=element('g',{'id':'butter-original-packet','transform':'translate(43 430) scale(.78125) translate(-314 -512)'},defs)
+packet_template.append(copy.deepcopy(original_packet))
+for definition in packet_defs:defs.append(copy.deepcopy(definition))
 def packet():
  g=element('g')
  element('use',{'{http://www.w3.org/1999/xlink}href':'#butter-original-packet'},g)

@@ -157,7 +157,7 @@
 
 /* Gacha controls use the supplied outlined labels and their design coordinates. */
 #gachaDialog :is(#gachaDraw,#gachaWear,#gachaClose){padding:0;border:0;outline:0;box-shadow:none;background:none!important;-webkit-text-stroke:0;filter:none;border-radius:0}
-#gachaDialog :is(#gachaDraw,#gachaWear,#gachaClose)>img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#gachaDialog :is(#gachaDraw,#gachaWear,#gachaClose)>:is(img,svg){display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
 #gachaDialog #gachaDraw{left:21.6418%;top:67.9176%;width:56.4677%;height:6.8078%}
 #gachaDialog #gachaWear{left:24.6269%;top:74.0847%;width:51.7413%;height:10.0686%}
 #gachaDialog #gachaClose{left:3.2338%;right:auto;top:7.6659%;width:17.6617cqw;height:16.9154cqw}

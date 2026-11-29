@@ -20,7 +20,7 @@
 @keyframes cheese-milk-wave{0%,100%{transform:translateY(-1.4px) scaleY(.65)}50%{transform:translateY(1.4px) scaleY(1.5)}}
 @keyframes cheese-reveal{to{visibility:visible}}
 @keyframes cheese-belt-travel{from{transform:translate(200.4px,317px) scale(.37)}to{transform:translate(200.4px,548px) scale(1.06)}}
-@keyframes cheese-wheel-travel{0%{transform:translate(200.4px,317px) scale(.38);opacity:0;filter:brightness(.4)}5%{opacity:1}42%{filter:brightness(1)}94%{opacity:1}100%{transform:translate(200.4px,548px) scale(.8);opacity:0;filter:brightness(1)}}
+@keyframes cheese-wheel-travel{0%{transform:translate(200.4px,317px) scale(.38);opacity:0;filter:brightness(.4)}5%{opacity:1}42%{filter:brightness(1)}85%{opacity:1}94%{opacity:0}100%{transform:translate(200.4px,548px) scale(.8);opacity:0;filter:brightness(1)}}
 @keyframes cheese-shutter-open{from{transform:translateY(0)}to{transform:translateY(-96px)}}
 @keyframes cheese-spin{to{transform:rotate(360deg)}}
 @keyframes cheese-blink{50%{fill:#ffce33}}
@@ -741,47 +741,15 @@
 </g>
 <path d="M276.728 469.797C276.728 478.384 244.454 482.519 204.641 482.519C164.828 482.519 132.554 478.384 132.554 469.797C132.554 461.21 164.828 454.249 204.641 454.249C244.454 454.249 276.728 461.21 276.728 469.797Z" fill="#FFF09B" />
 <g mask="url(#mask6_1402_142065)">
-<foreignObject x="0" y="0" width="402" height="874" overflow="visible" data-figma-3d="true">
-<html:div style="position:relative;width:402px;height:874px">
-<html:div style="position:absolute;left:0;top:0;margin:0;width:21.9089px;height:19.7887px;transform-origin:0 0;transform:matrix(1, 0, 0, 1, 203.9341, 472.6243) translate(50%, 50%) rotateX(59.7472deg) rotateY(5.0471deg) rotateZ(-8.3875deg) translate(-50%, -50%)">
-<svg width="21.9089" height="19.7887" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible">
-<g filter="url(#filter69_i_1402_142065)">
+<g transform="matrix(0.98546837 0.0016903784 0.14530163 0.50951242 202.65562 477.45884)"><g filter="url(#filter69_i_1402_142065)">
 <ellipse cx="10.9544" cy="9.89434" rx="10.9544" ry="9.89434" fill="#FFBE47" />
 </g>
-</svg>
-</html:div>
-</html:div>
-</foreignObject>
-<foreignObject x="0" y="0" width="402" height="874" overflow="visible" data-figma-3d="true">
-<html:div style="position:relative;width:402px;height:874px">
-<html:div style="position:absolute;left:0;top:0;margin:0;width:21.9089px;height:19.7887px;transform-origin:0 0;transform:matrix(0.9884, -0.1517, 0.1517, 0.9884, 149.5156, 452.6259) translate(50%, 50%) rotateX(59.7472deg) rotateY(5.0471deg) rotateZ(-8.3875deg) translate(-50%, -50%)">
-<svg width="21.9089" height="19.7887" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible">
-<ellipse cx="10.9544" cy="9.89434" rx="10.9544" ry="9.89434" fill="#FFDD5F" />
-</svg>
-</html:div>
-</html:div>
-</foreignObject>
-<foreignObject x="0" y="0" width="402" height="874" overflow="visible" data-figma-3d="true">
-<html:div style="position:relative;width:402px;height:874px">
-<html:div style="position:absolute;left:0;top:0;margin:0;width:9.2202px;height:11.8696px;transform-origin:0 0;transform:matrix(-0.9905, 0.1372, -0.1372, -0.9905, 183.4912, 470.6752) translate(50%, 50%) translateZ(-2.2805px) rotateX(59.7472deg) rotateY(5.0471deg) rotateZ(-8.3875deg) translate(-50%, -50%)">
-<svg width="9.22024" height="11.8696" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible">
-<g filter="url(#filter70_i_1402_142065)">
+</g><g transform="matrix(0.97429336 -0.14782478 0.22090917 0.48155981 148.98535 457.5983)"><ellipse cx="10.9544" cy="9.89434" rx="10.9544" ry="9.89434" fill="#FFDD5F" />
+</g><g transform="matrix(-0.97633834 0.13353194 -0.21382637 -0.48473666 183.88068 467.69051)"><g filter="url(#filter70_i_1402_142065)">
 <ellipse cx="4.61012" cy="5.93478" rx="4.61012" ry="5.93478" fill="#FFDD5F" />
 </g>
-</svg>
-</html:div>
-</html:div>
-</foreignObject>
-<foreignObject x="0" y="0" width="402" height="874" overflow="visible" data-figma-3d="true">
-<html:div style="position:relative;width:402px;height:874px">
-<html:div style="position:absolute;left:0;top:0;margin:0;width:20.5555px;height:26.4619px;transform-origin:0 0;transform:matrix(-0.9905, 0.1372, -0.1372, -0.9905, 247.7139, 484.7012) translate(50%, 50%) translateZ(4.87px) rotateX(59.7472deg) rotateY(5.0471deg) rotateZ(-8.3875deg) translate(-50%, -50%)">
-<svg width="20.5555" height="26.4619" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible">
-<ellipse cx="10.2778" cy="13.2309" rx="10.2778" ry="13.2309" fill="#FFD742" />
-</svg>
-</html:div>
-</html:div>
-</foreignObject>
-</g>
+</g><g transform="matrix(-0.97633834 0.13353194 -0.21382637 -0.48473666 248.58219 478.04717)"><ellipse cx="10.2778" cy="13.2309" rx="10.2778" ry="13.2309" fill="#FFD742" />
+</g></g>
 <path d="M276.728 519.27C276.728 527.857 244.454 534.818 204.641 534.818C164.828 534.818 132.554 527.857 132.554 519.27V470.102C132.554 468.973 132.843 467.856 133.659 467.076C137.323 463.574 152.022 454.249 204.641 454.25C257.259 454.25 271.958 463.574 275.623 467.076C276.44 467.856 276.728 468.974 276.728 470.102V519.27Z" stroke-width="2.82695" stroke-linejoin="round" stroke="black" mask="url(#stroke87_1402_142065)" />
 </g></g></g><g class="cheese-wheel-motion" style="--travel-delay:3s"><g transform="translate(-204.641 -534.818)"><g><ellipse cx="213.475" cy="515.382" rx="80.9216" ry="19.4353" fill="black" fill-opacity="0.5" />
 <g filter="url(#filter65_i_1402_142065)">
@@ -803,47 +771,15 @@
 </g>
 <path d="M276.728 469.797C276.728 478.384 244.454 482.519 204.641 482.519C164.828 482.519 132.554 478.384 132.554 469.797C132.554 461.21 164.828 454.249 204.641 454.249C244.454 454.249 276.728 461.21 276.728 469.797Z" fill="#FFF09B" />
 <g mask="url(#mask6_1402_142065)">
-<foreignObject x="0" y="0" width="402" height="874" overflow="visible" data-figma-3d="true">
-<html:div style="position:relative;width:402px;height:874px">
-<html:div style="position:absolute;left:0;top:0;margin:0;width:21.9089px;height:19.7887px;transform-origin:0 0;transform:matrix(1, 0, 0, 1, 203.9341, 472.6243) translate(50%, 50%) rotateX(59.7472deg) rotateY(5.0471deg) rotateZ(-8.3875deg) translate(-50%, -50%)">
-<svg width="21.9089" height="19.7887" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible">
-<g filter="url(#filter69_i_1402_142065)">
+<g transform="matrix(0.98546837 0.0016903784 0.14530163 0.50951242 202.65562 477.45884)"><g filter="url(#filter69_i_1402_142065)">
 <ellipse cx="10.9544" cy="9.89434" rx="10.9544" ry="9.89434" fill="#FFBE47" />
 </g>
-</svg>
-</html:div>
-</html:div>
-</foreignObject>
-<foreignObject x="0" y="0" width="402" height="874" overflow="visible" data-figma-3d="true">
-<html:div style="position:relative;width:402px;height:874px">
-<html:div style="position:absolute;left:0;top:0;margin:0;width:21.9089px;height:19.7887px;transform-origin:0 0;transform:matrix(0.9884, -0.1517, 0.1517, 0.9884, 149.5156, 452.6259) translate(50%, 50%) rotateX(59.7472deg) rotateY(5.0471deg) rotateZ(-8.3875deg) translate(-50%, -50%)">
-<svg width="21.9089" height="19.7887" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible">
-<ellipse cx="10.9544" cy="9.89434" rx="10.9544" ry="9.89434" fill="#FFDD5F" />
-</svg>
-</html:div>
-</html:div>
-</foreignObject>
-<foreignObject x="0" y="0" width="402" height="874" overflow="visible" data-figma-3d="true">
-<html:div style="position:relative;width:402px;height:874px">
-<html:div style="position:absolute;left:0;top:0;margin:0;width:9.2202px;height:11.8696px;transform-origin:0 0;transform:matrix(-0.9905, 0.1372, -0.1372, -0.9905, 183.4912, 470.6752) translate(50%, 50%) translateZ(-2.2805px) rotateX(59.7472deg) rotateY(5.0471deg) rotateZ(-8.3875deg) translate(-50%, -50%)">
-<svg width="9.22024" height="11.8696" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible">
-<g filter="url(#filter70_i_1402_142065)">
+</g><g transform="matrix(0.97429336 -0.14782478 0.22090917 0.48155981 148.98535 457.5983)"><ellipse cx="10.9544" cy="9.89434" rx="10.9544" ry="9.89434" fill="#FFDD5F" />
+</g><g transform="matrix(-0.97633834 0.13353194 -0.21382637 -0.48473666 183.88068 467.69051)"><g filter="url(#filter70_i_1402_142065)">
 <ellipse cx="4.61012" cy="5.93478" rx="4.61012" ry="5.93478" fill="#FFDD5F" />
 </g>
-</svg>
-</html:div>
-</html:div>
-</foreignObject>
-<foreignObject x="0" y="0" width="402" height="874" overflow="visible" data-figma-3d="true">
-<html:div style="position:relative;width:402px;height:874px">
-<html:div style="position:absolute;left:0;top:0;margin:0;width:20.5555px;height:26.4619px;transform-origin:0 0;transform:matrix(-0.9905, 0.1372, -0.1372, -0.9905, 247.7139, 484.7012) translate(50%, 50%) translateZ(4.87px) rotateX(59.7472deg) rotateY(5.0471deg) rotateZ(-8.3875deg) translate(-50%, -50%)">
-<svg width="20.5555" height="26.4619" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible">
-<ellipse cx="10.2778" cy="13.2309" rx="10.2778" ry="13.2309" fill="#FFD742" />
-</svg>
-</html:div>
-</html:div>
-</foreignObject>
-</g>
+</g><g transform="matrix(-0.97633834 0.13353194 -0.21382637 -0.48473666 248.58219 478.04717)"><ellipse cx="10.2778" cy="13.2309" rx="10.2778" ry="13.2309" fill="#FFD742" />
+</g></g>
 <path d="M276.728 519.27C276.728 527.857 244.454 534.818 204.641 534.818C164.828 534.818 132.554 527.857 132.554 519.27V470.102C132.554 468.973 132.843 467.856 133.659 467.076C137.323 463.574 152.022 454.249 204.641 454.25C257.259 454.25 271.958 463.574 275.623 467.076C276.44 467.856 276.728 468.974 276.728 470.102V519.27Z" stroke-width="2.82695" stroke-linejoin="round" stroke="black" mask="url(#stroke87_1402_142065)" />
 </g></g></g><g class="cheese-wheel-motion" style="--travel-delay:0s"><g transform="translate(-204.641 -534.818)"><g><ellipse cx="213.475" cy="515.382" rx="80.9216" ry="19.4353" fill="black" fill-opacity="0.5" />
 <g filter="url(#filter65_i_1402_142065)">
@@ -865,47 +801,15 @@
 </g>
 <path d="M276.728 469.797C276.728 478.384 244.454 482.519 204.641 482.519C164.828 482.519 132.554 478.384 132.554 469.797C132.554 461.21 164.828 454.249 204.641 454.249C244.454 454.249 276.728 461.21 276.728 469.797Z" fill="#FFF09B" />
 <g mask="url(#mask6_1402_142065)">
-<foreignObject x="0" y="0" width="402" height="874" overflow="visible" data-figma-3d="true">
-<html:div style="position:relative;width:402px;height:874px">
-<html:div style="position:absolute;left:0;top:0;margin:0;width:21.9089px;height:19.7887px;transform-origin:0 0;transform:matrix(1, 0, 0, 1, 203.9341, 472.6243) translate(50%, 50%) rotateX(59.7472deg) rotateY(5.0471deg) rotateZ(-8.3875deg) translate(-50%, -50%)">
-<svg width="21.9089" height="19.7887" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible">
-<g filter="url(#filter69_i_1402_142065)">
+<g transform="matrix(0.98546837 0.0016903784 0.14530163 0.50951242 202.65562 477.45884)"><g filter="url(#filter69_i_1402_142065)">
 <ellipse cx="10.9544" cy="9.89434" rx="10.9544" ry="9.89434" fill="#FFBE47" />
 </g>
-</svg>
-</html:div>
-</html:div>
-</foreignObject>
-<foreignObject x="0" y="0" width="402" height="874" overflow="visible" data-figma-3d="true">
-<html:div style="position:relative;width:402px;height:874px">
-<html:div style="position:absolute;left:0;top:0;margin:0;width:21.9089px;height:19.7887px;transform-origin:0 0;transform:matrix(0.9884, -0.1517, 0.1517, 0.9884, 149.5156, 452.6259) translate(50%, 50%) rotateX(59.7472deg) rotateY(5.0471deg) rotateZ(-8.3875deg) translate(-50%, -50%)">
-<svg width="21.9089" height="19.7887" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible">
-<ellipse cx="10.9544" cy="9.89434" rx="10.9544" ry="9.89434" fill="#FFDD5F" />
-</svg>
-</html:div>
-</html:div>
-</foreignObject>
-<foreignObject x="0" y="0" width="402" height="874" overflow="visible" data-figma-3d="true">
-<html:div style="position:relative;width:402px;height:874px">
-<html:div style="position:absolute;left:0;top:0;margin:0;width:9.2202px;height:11.8696px;transform-origin:0 0;transform:matrix(-0.9905, 0.1372, -0.1372, -0.9905, 183.4912, 470.6752) translate(50%, 50%) translateZ(-2.2805px) rotateX(59.7472deg) rotateY(5.0471deg) rotateZ(-8.3875deg) translate(-50%, -50%)">
-<svg width="9.22024" height="11.8696" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible">
-<g filter="url(#filter70_i_1402_142065)">
+</g><g transform="matrix(0.97429336 -0.14782478 0.22090917 0.48155981 148.98535 457.5983)"><ellipse cx="10.9544" cy="9.89434" rx="10.9544" ry="9.89434" fill="#FFDD5F" />
+</g><g transform="matrix(-0.97633834 0.13353194 -0.21382637 -0.48473666 183.88068 467.69051)"><g filter="url(#filter70_i_1402_142065)">
 <ellipse cx="4.61012" cy="5.93478" rx="4.61012" ry="5.93478" fill="#FFDD5F" />
 </g>
-</svg>
-</html:div>
-</html:div>
-</foreignObject>
-<foreignObject x="0" y="0" width="402" height="874" overflow="visible" data-figma-3d="true">
-<html:div style="position:relative;width:402px;height:874px">
-<html:div style="position:absolute;left:0;top:0;margin:0;width:20.5555px;height:26.4619px;transform-origin:0 0;transform:matrix(-0.9905, 0.1372, -0.1372, -0.9905, 247.7139, 484.7012) translate(50%, 50%) translateZ(4.87px) rotateX(59.7472deg) rotateY(5.0471deg) rotateZ(-8.3875deg) translate(-50%, -50%)">
-<svg width="20.5555" height="26.4619" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible">
-<ellipse cx="10.2778" cy="13.2309" rx="10.2778" ry="13.2309" fill="#FFD742" />
-</svg>
-</html:div>
-</html:div>
-</foreignObject>
-</g>
+</g><g transform="matrix(-0.97633834 0.13353194 -0.21382637 -0.48473666 248.58219 478.04717)"><ellipse cx="10.2778" cy="13.2309" rx="10.2778" ry="13.2309" fill="#FFD742" />
+</g></g>
 <path d="M276.728 519.27C276.728 527.857 244.454 534.818 204.641 534.818C164.828 534.818 132.554 527.857 132.554 519.27V470.102C132.554 468.973 132.843 467.856 133.659 467.076C137.323 463.574 152.022 454.249 204.641 454.25C257.259 454.25 271.958 463.574 275.623 467.076C276.44 467.856 276.728 468.974 276.728 470.102V519.27Z" stroke-width="2.82695" stroke-linejoin="round" stroke="black" mask="url(#stroke87_1402_142065)" />
 </g></g></g><g class="cheese-reduced-products"><ellipse cx="213.475" cy="515.382" rx="80.9216" ry="19.4353" fill="black" fill-opacity="0.5" />
 <g filter="url(#filter65_i_1402_142065)">
