@@ -1091,7 +1091,7 @@ h1>span img{width:4.6cqw;height:4.6cqw;display:block}
 
 /* Apple Factory Level 1: SVG scenery with live game controls above it. */
 .phone:not(.wardrobe-open){
- background:#4eb5ff url("img/svg/level-one-scene.svg?v=1.0.244") center / 100% 100% no-repeat;
+ background:#4eb5ff url("img/svg/level-one-scene.svg?v=1.0.272") center / 100% 100% no-repeat;
 }
 .phone>header{top:2.5%;left:4%;right:3%;height:9cqw;justify-content:space-between}
 .phone .nameplate{
@@ -1284,13 +1284,13 @@ h1>span img{width:4.6cqw;height:4.6cqw;display:block}
 /* Hiring Section artwork uses a 402 × 159 design grid. */
 .phone .building-shop{
  top:82.61%;border:0;border-radius:0;padding:0;overflow:visible;
- background:#edba69 url("img/svg/hiring/board.svg?v=1.0.244") center / 100% 100% no-repeat;
+ background:#edba69 url("img/svg/hiring/board.svg?v=1.0.272") center / 100% 100% no-repeat;
 }
 .phone .building-shop::before{display:none}
 .phone .building-shop .shop-head{position:absolute;inset:0 0 auto;height:18%;padding:0;z-index:6;pointer-events:none}
 .phone .building-shop .shop-head::before{
  content:'';position:absolute;left:35.82%;top:6.99%;width:28.36%;height:94.34%;
- background:url("img/svg/hiring/board-title.svg?v=1.0.244") center / 100% 100% no-repeat;
+ background:url("img/svg/hiring/board-title.svg?v=1.0.272") center / 100% 100% no-repeat;
 }
 .phone .building-shop h1{
  position:absolute;left:36.6%;top:11%;width:25.7%;height:82%;
@@ -1346,7 +1346,7 @@ h1>span img{width:4.6cqw;height:4.6cqw;display:block}
 .recruit-price{
  position:absolute;inset:87.1% 0 3.45%;
  display:flex;align-items:center;justify-content:center;gap:.7cqw;padding:.1cqw .8cqw 0;
- background:url("img/svg/hiring/price.svg?v=1.0.244") center / 100% 100% no-repeat;
+ background:url("img/svg/hiring/price.svg?v=1.0.272") center / 100% 100% no-repeat;
  font:700 2.75cqw/1 Itim,sans-serif;color:#211a13;white-space:nowrap;pointer-events:none;
 }
 .recruit-price img{width:2.4cqw;height:2.4cqw}
@@ -1357,7 +1357,7 @@ h1>span img{width:4.6cqw;height:4.6cqw;display:block}
 
 /* Scale the resident and its shadow together, keeping the floor contact in place. */
 .phone:not(.wardrobe-open) :is(.fish-character,.fish-character-shadow){
- left:3%;top:34.3%;width:48%;height:48%;
+ left:3%;top:34.3%;width:var(--resident-width);height:var(--resident-height);
 }
 
 /* Keep operating controls anchored above the recruitment board. */
@@ -1369,7 +1369,7 @@ h1>span img{width:4.6cqw;height:4.6cqw;display:block}
 
 /* The first farm upgrade reveals the juice factory. */
 .phone.farm-level-two:not(.wardrobe-open){
- background-image:url("img/svg/level-two-scene.svg?v=1.0.244");
+ background-image:url("img/svg/level-two-scene.svg?v=1.0.272");
 }
 .farm-level-two .factory-art .operating-factory-art,
 .farm-level-two .factory-art .golden-art,
@@ -1393,11 +1393,11 @@ h1>span img{width:4.6cqw;height:4.6cqw;display:block}
 
 /* Keep the Level 3 factory visible through later enhancements. */
 .phone.farm-level-three:not(.wardrobe-open){
- background-image:url("img/svg/level-three-scene.svg?v=1.0.244");
+ background-image:url("img/svg/level-three-scene.svg?v=1.0.272");
 }
 /* Match the resident's resting pose to the fishman at the right of the 402 × 874 design. */
 .phone.farm-level-three:not(.wardrobe-open) :is(.fish-character,.fish-character-shadow){
- left:49.73%;top:38.50%;width:66.53%;height:40%;
+ left:49.73%;top:38.50%;width:var(--resident-width);height:var(--resident-height);
 }
 .phone.farm-level-three:not(.wardrobe-open) .fish-character-shadow:before{top:54.1%}
 .computer-factory-art{
@@ -1470,7 +1470,7 @@ h1>span img{width:4.6cqw;height:4.6cqw;display:block}
  inset:50% auto auto 50%;width:96.52cqw;height:26.12cqw;
  transform:translate(-50%,-50%);
  border:0;border-radius:0;
- background:url('img/svg/build-guide-button.svg?v=1.0.244') center / 100% 100% no-repeat;
+ background:url('img/svg/build-guide-button.svg?v=1.0.272') center / 100% 100% no-repeat;
 }
 .phone.build-tutorial .build-factory > img{opacity:0;position:absolute;left:9%}
 .phone.build-tutorial .build-factory > span{
@@ -1481,19 +1481,19 @@ h1>span img{width:4.6cqw;height:4.6cqw;display:block}
 html:lang(ja) .phone.build-tutorial .build-factory > span{
  position:absolute;inset:0;color:transparent;-webkit-text-stroke:0;
  background:var(--build-label-art) center / 100% 100% no-repeat;
- --build-label-art:url('img/svg/build-label-progress.svg?v=1.0.244');
+ --build-label-art:url('img/svg/build-label-progress.svg?v=1.0.272');
 }
 html:lang(ja) .phone.build-tutorial .build-factory.build-not-started > span{
- --build-label-art:url('img/svg/build-label-start.svg?v=1.0.244');
+ --build-label-art:url('img/svg/build-label-start.svg?v=1.0.272');
 }
 html:lang(ja) .phone.build-tutorial.build-completed .build-factory > span{
  color:transparent;
- --build-label-art:url('img/svg/build-label-complete.svg?v=1.0.244');
+ --build-label-art:url('img/svg/build-label-complete.svg?v=1.0.272');
 }
-.build-guide-remaining{
+.build-guide-remaining,.milk-build-counter{
  position:absolute;z-index:2;left:44.03%;top:78.72%;
  width:12.44cqw;height:6.97cqw;display:grid;place-items:center;
- background:url('img/svg/build-guide-count.svg?v=1.0.244') center / contain no-repeat;
+ background:url('img/svg/build-guide-count.svg?v=1.0.272') center / contain no-repeat;
  color:#000;font-size:3.5cqw;font-weight:900;
 }
 .build-guide-tap{
@@ -1501,7 +1501,7 @@ html:lang(ja) .phone.build-tutorial.build-completed .build-factory > span{
  width:25.5cqw;height:auto;
 }
 .phone.build-tutorial.build-completed .build-factory::before{
- background-image:url('img/svg/build-guide-button-complete.svg?v=1.0.244');
+ background-image:url('img/svg/build-guide-button-complete.svg?v=1.0.272');
 }
 .phone.build-tutorial.build-completed .build-factory > span{color:#a7470d}
 .build-completed .build-guide-tap{display:none}
@@ -1663,7 +1663,7 @@ html:lang(ja) .phone.build-tutorial.build-completed .build-factory > span{
  display:block;position:absolute;left:8.5%;top:89.3%;width:12.5cqw;height:auto;
 }
 .phone:is([data-hire-step="hireFirst"],[data-hire-step="employee"],[data-hire-step="rateFlying"],[data-hire-step="rate"],[data-hire-step="hireSkills"],[data-hire-step="hireHelp"]) .building-shop{
- background-image:linear-gradient(rgb(70 70 70 / 48%),rgb(70 70 70 / 48%)),url("img/svg/hiring/board.svg?v=1.0.244");
+ background-image:linear-gradient(rgb(70 70 70 / 48%),rgb(70 70 70 / 48%)),url("img/svg/hiring/board.svg?v=1.0.272");
 }
 .phone:is([data-hire-step="hireFirst"],[data-hire-step="employee"],[data-hire-step="rateFlying"],[data-hire-step="rate"],[data-hire-step="hireSkills"],[data-hire-step="hireHelp"]) :is(.shop-head,.recruit-card:not([data-building="0"])){
  filter:brightness(.69) contrast(.725);
@@ -1754,7 +1754,7 @@ body:has(.phone[data-mission-step="11"]) .mission-upgrade-hint{display:block;fon
 /* Apple Rate.svg supplies the frame and apple, with the live production value overlaid. */
 .phone .rate{
  width:19.403cqw;height:6.965cqw;padding:0;border:0;border-radius:0;
- background:url('img/svg/apple-rate.svg?v=1.0.244') center / 100% 100% no-repeat;
+ background:url('img/svg/apple-rate.svg?v=1.0.272') center / 100% 100% no-repeat;
  box-shadow:none;gap:0;
 }
 .phone .rate .rate-unit{display:none}
@@ -1793,7 +1793,7 @@ body:has(.phone[data-mission-step="11"]) .mission-upgrade-hint{
 }
 body:has(.phone[data-mission-step="11"]) .mission-upgrade-hint::before{
  content:'';position:absolute;left:-44px;top:-12px;width:70px;height:70px;
- background:url('img/svg/build-guide-fish.svg?v=1.0.244') center / contain no-repeat;
+ background:url('img/svg/build-guide-fish.svg?v=1.0.272') center / contain no-repeat;
 }
 
 /* Mission 9–11 returns to a guided overlay after normal play. */
@@ -1814,7 +1814,7 @@ body:has(.phone[data-mission-step="11"]) #factoryUpgradeDialog::backdrop{backgro
  position:fixed;left:50%;top:var(--upgrade-panel-top,27vh);transform:translateX(-50%);
  margin:0;width:calc(var(--upgrade-game-width,402px) * 265 / 402);
  height:auto;aspect-ratio:265/188;max-height:none;padding:0;border:0;border-radius:0;
- overflow:visible;box-shadow:none;background:url('img/svg/next-level-panel.svg?v=1.0.244') center / 100% 100% no-repeat;
+ overflow:visible;box-shadow:none;background:url('img/svg/next-level-panel.svg?v=1.0.272') center / 100% 100% no-repeat;
 }
 #factoryUpgradeDialog :is(h2,#factoryStageCount,.farm-dialog-level,.upgrade-caption,#factoryNextEffect,#factoryNextHint,#openNewFactory){display:none}
 #factoryUpgradeDialog #factoryNext{position:absolute;inset:0}
@@ -1830,7 +1830,7 @@ body:has(.phone[data-mission-step="11"]) #factoryUpgradeDialog::backdrop{backgro
  padding:0;border:0;border-radius:30px;box-shadow:none;background:none;color:transparent;font-size:0;
 }
 #factoryUpgradeDialog.can-upgrade #confirmFactoryUpgrade{
- background:url('img/svg/level-up-ready.svg?v=1.0.244') center / 100% 100% no-repeat;
+ background:url('img/svg/level-up-ready.svg?v=1.0.272') center / 100% 100% no-repeat;
 }
 #factoryUpgradeDialog.can-upgrade #confirmFactoryUpgrade::after{content:none}
 #factoryUpgradeDialog #closeFactoryUpgrade{
@@ -1931,8 +1931,8 @@ html:lang(en) .action-caption{font-size:1.9cqw}
 html:lang(en) .grow-guide-dialogue{font-size:2.8cqw}
 html:lang(en) .build-guide-dialogue{font-size:2.7cqw}
 
-html:lang(en) #factoryUpgradeDialog{background-image:url('img/svg/next-level-panel-en.svg?v=1.0.244')}
-html:lang(zh-CN) #factoryUpgradeDialog{background-image:url('img/svg/next-level-panel-zh.svg?v=1.0.244')}
+html:lang(en) #factoryUpgradeDialog{background-image:url('img/svg/next-level-panel-en.svg?v=1.0.272')}
+html:lang(zh-CN) #factoryUpgradeDialog{background-image:url('img/svg/next-level-panel-zh.svg?v=1.0.272')}
 html:lang(en) .recruit-english{display:none}
 html:lang(en) .recruit-card:not(.locked) .recruit-name{inset:82% 1% 0;display:flex;align-items:center;justify-content:center;font-size:1.9cqw}
 html:lang(en) .mission-entry::after,html:lang(zh-CN) .mission-entry::after{content:'Missions';position:absolute;left:1%;right:1%;bottom:1%;height:18%;display:grid;place-items:center;background:#fff8db;border-radius:2cqw;color:#111;font:900 1.8cqw 'Futehodo Maru Gothic',sans-serif}
@@ -1982,10 +1982,10 @@ body:has(.milk-preview-active) :is(#fx,#frenzyGlowLayer){visibility:hidden}
 .milk-build-scene>svg,.milk-build-scene>img{display:block;width:100%;height:100%}
 .milk-build-controls{pointer-events:none}
 .milk-build-guide{top:65.4%;font-family:var(--game-font)}
-.milk-build-button{position:absolute;left:6.846%;top:72.319%;width:86.07%;height:7.388%;padding:0;border:0;background:url('img/svg/build-guide-button.svg?v=1.0.244') center/112% 140% no-repeat;box-shadow:none;pointer-events:auto}
+.milk-build-button{position:absolute;left:6.846%;top:72.319%;width:86.07%;height:7.388%;padding:0;border:0;background:url('img/svg/build-guide-button.svg?v=1.0.272') center/112% 140% no-repeat;box-shadow:none;pointer-events:auto}
 .milk-build-button>span{color:#004a86;font:900 6.1cqw 'Futehodo Maru Gothic',var(--game-font);-webkit-text-stroke:1.2cqw white;paint-order:stroke fill}
 .milk-build-button:disabled{opacity:1;cursor:default}
-.milk-build-button.milk-build-ready{background-image:url('img/svg/build-guide-button-complete.svg?v=1.0.244')}
+.milk-build-button.milk-build-ready{background-image:url('img/svg/build-guide-button-complete.svg?v=1.0.272')}
 .milk-build-button.milk-build-ready>span{color:#a7470d}
 .milk-build-counter{position:absolute;top:79.2%;left:43%;width:14%;padding:.7cqw;border:1px solid #111;border-radius:5cqw;background:white;color:#111;text-align:center;font-size:3cqw}
 .milk-build-finger{position:absolute;left:75%;top:72.5%;width:23%;height:auto;transform-origin:30% 25%}
@@ -2058,18 +2058,18 @@ html:lang(zh-CN) .milk-build-button>span{font-family:'Lemi Yuanqi Tuantuan',KNMa
 .milk-live-hud>.milk-level{position:absolute;left:3%;top:9%;width:34%;height:75%;padding:0;background:none;border:0;border-radius:0;box-shadow:none}
 .milk-live-hud>.milk-coins,.milk-live-hud>.milk-stock{position:absolute;top:39.2692%;height:27.6154%;margin:0;padding:0;background:none;border:0;box-shadow:none;border-radius:0;font:900 3cqw 'Futehodo Maru Gothic',var(--game-font);color:#111;-webkit-text-stroke:.65cqw white;paint-order:stroke fill;text-align:center;line-height:1;display:flex;align-items:center;justify-content:center}
 .milk-live-hud>.milk-coins{left:44.7761%;width:13.2338%}.milk-live-hud>.milk-stock{left:69.6517%;width:15.9701%}
-.milk-live-produce{left:5.9701%;top:65.103%;width:87.0647%;height:6.1785%;display:block;gap:0;padding:0;border:0;border-radius:0;background:url('img/svg/milk-produce-frame.svg?v=1.0.244') center/100% 100% no-repeat;box-shadow:none}
+.milk-live-produce{left:5.9701%;top:65.103%;width:87.0647%;height:6.1785%;display:block;gap:0;padding:0;border:0;border-radius:0;background:url('img/svg/milk-produce-frame.svg?v=1.0.272') center/100% 100% no-repeat;box-shadow:none}
 .milk-produce-title{position:absolute;left:43.5%;top:12%;width:34%;text-align:center;font:900 3.65cqw 'Futehodo Maru Gothic',var(--game-font);line-height:1.2;color:#111;-webkit-text-stroke:.7cqw white;paint-order:stroke fill}
 .milk-produce-caption{position:absolute;left:36%;top:58%;width:48%;font-size:2.1cqw;font-weight:900;line-height:1.1;color:#111}
-.milk-live-sell{left:5.9701%;top:70.7094%;width:91.0448%;height:9.4966%;display:block;gap:0;padding:0;border:0;border-radius:0;background:url('img/svg/milk-sell-frame.svg?v=1.0.244') center/100% 100% no-repeat;box-shadow:none;text-align:center}
+.milk-live-sell{left:5.9701%;top:70.7094%;width:91.0448%;height:9.4966%;display:block;gap:0;padding:0;border:0;border-radius:0;background:url('img/svg/milk-sell-frame.svg?v=1.0.272') center/100% 100% no-repeat;box-shadow:none;text-align:center}
 .milk-live-sell:disabled{filter:none;opacity:1}
 .milk-sale-title{position:absolute;left:22%;top:36%;width:15%;font-size:2.25cqw;font-weight:900;line-height:1;color:#111;-webkit-text-stroke:.65cqw white;paint-order:stroke fill}
 .milk-sale-progress{position:absolute;left:19.7%;top:57%;width:17%;font-size:2.6cqw;line-height:1;white-space:nowrap;font-weight:900;color:#111;-webkit-text-stroke:.65cqw white;paint-order:stroke fill}
 .milk-reward-title{position:absolute;left:47%;top:36%;width:17%;font-size:2.3cqw;line-height:1;font-weight:900;color:#111;-webkit-text-stroke:.65cqw white;paint-order:stroke fill}
 .milk-sale-reward{position:absolute;left:52%;top:57%;width:11%;font-size:3cqw;font-weight:900;line-height:1;color:#111;-webkit-text-stroke:.65cqw white;paint-order:stroke fill}
 .milk-live-sell strong{position:absolute;left:68%;top:40%;width:23%;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:900 5cqw 'Futehodo Maru Gothic',var(--game-font);line-height:1;color:#d45200;-webkit-text-stroke:1cqw white;paint-order:stroke fill}
-html:lang(ja) .milk-live-produce{background-image:url('img/svg/milk-produce-ja.svg?v=1.0.244')}
-html:lang(ja) .milk-live-sell{background-image:url('img/svg/milk-sell-ja.svg?v=1.0.244')}
+html:lang(ja) .milk-live-produce{background-image:url('img/svg/milk-produce-ja.svg?v=1.0.272')}
+html:lang(ja) .milk-live-sell{background-image:url('img/svg/milk-sell-ja.svg?v=1.0.272')}
 html:lang(ja) :is(.milk-produce-title,.milk-produce-caption,.milk-sale-title,.milk-reward-title,.milk-live-sell strong){visibility:hidden}
 .milk-live-sell:disabled::after{content:'';position:absolute;left:65.5%;top:26.5%;width:27%;height:59%;border-radius:7cqw;background:#bbb;mix-blend-mode:color;pointer-events:none}
 .milk-feed-hay{position:absolute;left:0;top:0;width:14%;height:auto;z-index:9;pointer-events:none;will-change:transform,opacity}
@@ -2114,7 +2114,7 @@ html:lang(zh-CN) :is(.milk-produce-title,.milk-sale-title,.milk-reward-title){fo
 .phone .milk-farm-preview[data-milk-guide-kind="hire"] .milk-tutorial-dialogue{left:var(--milk-hire-left);top:var(--milk-hire-top);width:var(--milk-hire-width)}
 .milk-farm-preview[data-milk-guide-kind="grow"] .milk-live-produce{animation:grow-guide-glow .9s ease-in-out infinite alternate}
 .milk-farm-preview:is([data-milk-tutorial="growComplete"],[data-milk-tutorial="start"]) .milk-live-produce{animation:none}
-.milk-farm-preview:is([data-milk-tutorial="hireFirst"],[data-milk-tutorial="employee"],[data-milk-tutorial="rateFlying"],[data-milk-tutorial="rate"],[data-milk-tutorial="hireSkills"],[data-milk-tutorial="hireHelp"]) .milk-live-hiring{background-image:linear-gradient(rgb(70 70 70 / 48%),rgb(70 70 70 / 48%)),url('img/svg/hiring/board.svg?v=1.0.244')}
+.milk-farm-preview:is([data-milk-tutorial="hireFirst"],[data-milk-tutorial="employee"],[data-milk-tutorial="rateFlying"],[data-milk-tutorial="rate"],[data-milk-tutorial="hireSkills"],[data-milk-tutorial="hireHelp"]) .milk-live-hiring{background-image:linear-gradient(rgb(70 70 70 / 48%),rgb(70 70 70 / 48%)),url('img/svg/hiring/board.svg?v=1.0.272')}
 .milk-farm-preview:is([data-milk-tutorial="hireFirst"],[data-milk-tutorial="employee"],[data-milk-tutorial="rateFlying"],[data-milk-tutorial="rate"],[data-milk-tutorial="hireSkills"],[data-milk-tutorial="hireHelp"]) :is(.milk-live-hiring .shop-head,.milk-live-hiring .recruit-card:not([data-building="0"])){filter:brightness(.69) contrast(.725)}
 .milk-farm-preview[data-milk-tutorial="click"] .milk-tutorial-finger{left:75%!important;top:64%!important;width:22.5cqw}
 .milk-farm-preview:is([data-milk-tutorial="balance"],[data-milk-tutorial="sellGoal"]) .milk-tutorial-finger{left:77%!important;top:64.5%!important;width:19cqw}
@@ -2209,12 +2209,12 @@ html:lang(en) .phone .milk-full-mission-board .milk-mission-task .mission-row-co
 .phone .milk-mission-task[data-mission=unlock] .milk-money-prize>span{font-size:2cqw;left:43%;right:7%;letter-spacing:0;-webkit-text-stroke:.223cqw #000}
 
 /* The Dairy upgrade panel shares Apple's original 265 × 188 SVG layout. */
-.milk-upgrade-panel{left:17.0398%;top:25.6293%;width:65.9204%;height:auto;aspect-ratio:265/188;padding:0;border:0;border-radius:0;box-shadow:none;overflow:visible;background:url('img/svg/next-level-panel.svg?v=1.0.244') center/100% 100% no-repeat}
+.milk-upgrade-panel{left:17.0398%;top:25.6293%;width:65.9204%;height:auto;aspect-ratio:265/188;padding:0;border:0;border-radius:0;box-shadow:none;overflow:visible;background:url('img/svg/next-level-panel.svg?v=1.0.272') center/100% 100% no-repeat}
 .milk-upgrade-panel>p{display:none}
 .milk-upgrade-panel>strong{position:absolute;left:40.8%;top:36.5%;width:35%;height:15.7%;display:flex;align-items:center;justify-content:center;gap:0;font-family:'Futehodo Maru Gothic',sans-serif;font-size:5.2cqw;font-weight:900;line-height:1;color:#ffe244;-webkit-text-stroke:.5cqw #111;paint-order:stroke fill}
 .milk-upgrade-panel>strong img{display:none}
 .milk-upgrade-panel .milk-level-ready{position:absolute;left:11.17%;top:62.02%;width:73.21%;height:25.8%;margin:0;padding:0;border:0;box-shadow:none;border-radius:30px;background:none;color:transparent;font-size:0;opacity:1}
-.milk-upgrade-panel.milk-upgrade-ready .milk-level-ready{background:url('img/svg/level-up-ready.svg?v=1.0.244') center/100% 100% no-repeat}
+.milk-upgrade-panel.milk-upgrade-ready .milk-level-ready{background:url('img/svg/level-up-ready.svg?v=1.0.272') center/100% 100% no-repeat}
 .milk-upgrade-panel>.milk-panel-close{left:83.47%;right:auto;top:2.77%;width:14.57%;height:20.53%;opacity:0}
 #factoryUpgradeDialog #factoryNextPrice{-webkit-text-stroke:calc(var(--upgrade-game-width,402px) * .005) #111}
 
@@ -2257,3 +2257,149 @@ html:lang(en) .phone .milk-full-mission-board .milk-mission-task .mission-row-co
 .milk-live-produce,.milk-live-sell{background:none!important}
 .farm-button-art{position:absolute;inset:0;display:block;pointer-events:none}
 .farm-button-art>svg,.farm-button-art>img{display:block;width:100%;height:100%}
+
+/* Never reveal recruitment before the farm's first sale. */
+.milk-farm-preview .milk-live-hiring[hidden]{display:none!important}
+
+/* The build button must stay above full-screen tutorial touch layers. */
+.milk-construction-active .milk-build-controls{z-index:10}
+.milk-construction-active .milk-build-button{touch-action:manipulation}
+
+/* A file URL cannot fetch the editable SVG scenes. Explain instead of failing silently. */
+.local-file-notice{position:fixed;z-index:1000;left:50%;top:20px;transform:translateX(-50%);width:min(90vw,420px);padding:18px;border:2px solid #29323e;border-radius:16px;background:#fff9d2;color:#263656;font:16px/1.6 system-ui,sans-serif;box-shadow:0 4px 16px #0004;text-align:center}
+.local-file-notice[hidden]{display:none}
+.local-file-notice p{margin:0 0 12px}
+.local-file-notice a{display:block;padding:10px;border-radius:10px;background:#004a86;color:#fff;text-decoration:none;font-weight:700}
+
+/* Apple side activities become available after its tutorial ends. */
+.phone.apple-tutorial-active:not(.milk-preview-active) :is(#openShop,#openGacha){visibility:hidden!important;pointer-events:none!important}
+
+/* Claimed rewards retain their icon and value, with one shared dark-grey state. */
+.mission-list-row.task-claimed .mission-row-reward{filter:grayscale(1) brightness(.6);color:#eee}
+.milk-mission-task.task-claimed .milk-money-prize-art{filter:none}
+.phone .milk-mission-task.task-claimed .milk-money-prize>span{font-size:3.423cqw;color:#fff;-webkit-text-stroke:.3814cqw #000;letter-spacing:0}
+.phone .milk-mission-task.task-claimed[data-mission=unlock] .milk-money-prize>span{font-size:2cqw;-webkit-text-stroke:.223cqw #000}
+
+/* Match Apple's construction countdown without changing the ten-step sequence. */
+.milk-build-counter{z-index:2;left:44.03%;top:78.72%;width:12.44cqw;height:6.97cqw;display:grid;place-items:center;padding:0;border:0;border-radius:0;background:url('img/svg/build-guide-count.svg?v=1.0.272') center/contain no-repeat;font-family:var(--game-font);font-size:3.5cqw;font-weight:900}
+.milk-construction-active .milk-header-art{clip-path:inset(0 63% 0 0)}
+.milk-construction-active .milk-live-hud :is(.milk-coins,.milk-stock){display:none}
+
+/* Disabled production stays opaque; tutorial shading controls its brightness. */
+.milk-live-produce:disabled{opacity:1}
+.phone .milk-tutorial-dialogue{align-items:center;justify-content:center;text-align:center}
+.phone .milk-tutorial-dialogue>span{text-align:center}
+
+/* Isolated Lv.2 scene preview, using the supplied vector coordinates. */
+.milk-product-preview{position:absolute;inset:0;z-index:1;pointer-events:none}
+.dairy-scene,.dairy-scene>svg,.dairy-scene>img{position:absolute;inset:0;width:100%;height:100%}
+.milk-product-active #milkLevelScene{visibility:hidden}
+.dairy-produce{position:absolute;left:6.71642%;top:65.44622%;width:85.46642%;height:5.49199%;padding:0;border:0;background:none;box-shadow:none;pointer-events:auto;color:#111}
+.dairy-produce>svg{position:absolute;inset:0;width:100%;height:100%}
+.dairy-produce>img{position:absolute;left:22%;top:7%;width:6%;height:85%;object-fit:contain}
+.dairy-produce>span{position:absolute;left:31%;top:13%;width:55%;text-align:center;font:900 3.4cqw/1.2 var(--game-font);-webkit-text-stroke:.7cqw white;paint-order:stroke fill}
+.dairy-produce>small{position:absolute;left:38.187%;top:60.41667%;width:34.344%;text-align:center;font:900 2cqw/1.2 var(--game-font);font-size:1.99005cqw;line-height:1.2;white-space:nowrap}
+.dairy-input-flight{position:absolute;left:0;top:0;width:6.22%;height:auto;z-index:5;pointer-events:none}
+.dairy-pot-splash{position:absolute;left:47%;top:29.5%;width:12%;height:3%;border:2px solid #fff5ca;border-radius:50%;animation:dairy-splash .5s ease-out forwards}
+@keyframes dairy-splash{to{transform:scale(1.7);opacity:0}}
+
+/* Dairy Lv.2 uses live controls; decorative source UI is removed from its scene. */
+.milk-product-active .milk-tutorial-ui{display:block!important}
+.milk-product-active .milk-tutorial-ui>:not(.milk-live-hiring):not(.milk-live-rate):not(.milk-mission-entry):not(.milk-mission-board):not(.milk-upgrade-panel):not(.milk-wardrobe-entry){display:none!important}
+.dairy-hud{position:absolute;left:0;top:0;width:100%;height:7.437%;pointer-events:none}
+.dairy-header-art{position:absolute;inset:0;width:100%;height:100%}
+.dairy-level-title{position:absolute;left:18%;top:39.27%;width:12%;height:27.62%;display:flex;align-items:center;justify-content:center;background:#ff91c4;text-align:center;color:white;font:900 3cqw/1 'Futehodo Maru Gothic',sans-serif;-webkit-text-stroke:.5cqw #111;paint-order:stroke fill}
+.dairy-coins,.dairy-stock{position:absolute;top:39.27%;height:27.62%;display:flex;align-items:center;justify-content:center;color:#111;font:900 3cqw/1 'Futehodo Maru Gothic',sans-serif;-webkit-text-stroke:.65cqw white;paint-order:stroke fill}
+.dairy-coins{left:44.78%;width:13.23%}.dairy-stock{left:69.65%;width:15.97%}
+.dairy-produce>.dairy-produce-title{left:38.129%;top:16.66667%;width:34.926%;font-size:3.48259cqw;line-height:1.2;white-space:nowrap}
+.dairy-sell{position:absolute;left:6.71642%;top:72.31865%;width:86.32910%;height:7.38793%;padding:0;border:0;background:none;box-shadow:none;pointer-events:auto;color:#111}
+.dairy-sale-art,.dairy-sale-art>svg,.dairy-sale-art>img{position:absolute;inset:0;width:100%;height:100%}
+.dairy-sale-stack{position:absolute;left:4.8985%;top:26.2426%;width:11.52595%;height:49.55823%}
+.dairy-sale-stack>img{position:absolute;left:0;width:100%;height:40%;object-fit:contain}
+.dairy-sale-stack>img:nth-child(1){bottom:0}.dairy-sale-stack>img:nth-child(2){bottom:25%}.dairy-sale-stack>img:nth-child(3){bottom:50%}
+.dairy-sale-title{position:absolute;left:23.91635%;top:29.24247%;width:13.83114%;font:900 2.25cqw/1 var(--game-font);-webkit-text-stroke:.6cqw white;paint-order:stroke fill;font-size:1.99005cqw;white-space:nowrap;text-align:center}
+.dairy-sale-count{position:absolute;left:18.72967%;top:52.55496%;width:17.28901%;text-align:center;font:900 2.5cqw/1 var(--game-font);-webkit-text-stroke:.6cqw white;paint-order:stroke fill;white-space:nowrap;font-size:2.48756cqw}
+.dairy-sale-unit{position:absolute;left:37.74748%;top:54.10365%;width:6.62742%;height:12.38956%;object-fit:contain}
+.dairy-sale-reward-title{position:absolute;left:49.56158%;top:29.3230%;width:13.25484%;font:900 2.25cqw/1 var(--game-font);-webkit-text-stroke:.6cqw white;paint-order:stroke fill;font-size:1.99005cqw;white-space:nowrap;text-align:center}
+.dairy-sale-reward{position:absolute;left:49.84973%;top:54.10365%;width:15.56003%;display:flex;align-items:center;justify-content:flex-start;gap:.74627cqw;font:900 2.5cqw/1 var(--game-font);-webkit-text-stroke:.6cqw white;paint-order:stroke fill;font-size:1.99005cqw}
+.dairy-sale-reward>img{width:2.48756cqw;height:2.48756cqw}
+.dairy-sale-cta{position:absolute;left:68.67161%;top:13.11744%;width:28.27321%;height:74.44655%}
+.dairy-sale-cta>svg,.dairy-sale-cta>img{width:100%;height:100%;display:block}
+.dairy-sell:disabled{opacity:1}.dairy-sell:disabled .dairy-sale-cta{filter:grayscale(1)}
+.dairy-produce>.farm-button-art{inset:0;width:100%;height:100%;font-size:0;-webkit-text-stroke:0}
+
+.dairy-produce>.dairy-material-icon{left:21.247%;top:10.41667%;width:15.135%;height:75%}
+
+/* Lv.3 shares the source control coordinates with Lv.2. */
+.dairy-startup-prompt{position:absolute;left:17%;top:56.8%;width:71%;min-height:6%;box-sizing:border-box;margin:0;padding:2cqw 2cqw 2cqw 8cqw;border:1px solid #111;border-radius:2cqw;background:white;color:#111;display:flex;align-items:center;justify-content:center;text-align:center;font:900 2.7cqw/1.4 var(--game-font)}
+.dairy-startup-prompt>img{position:absolute;left:-13cqw;bottom:-1cqw;width:22cqw;height:22cqw}
+.milk-hired-worker>iframe{display:block;width:100%;height:100%;border:0;background:transparent;pointer-events:none}
+
+.milk-product-preview[data-product="cheese"] .dairy-sale-stack>img:nth-child(1){bottom:0}
+.milk-product-preview[data-product="cheese"] .dairy-sale-stack>img:nth-child(2){bottom:40%}
+.milk-product-preview[data-product="cheese"] .dairy-sale-stack>img:nth-child(3){display:none}
+.milk-product-preview[data-product="cheese"] .dairy-sale-stack>img{height:60%}
+
+/* Live advanced-farm navigation uses the original SVG icon artwork. */
+.dairy-level-entry{position:absolute;left:3%;top:9%;width:34%;height:75%;padding:0;background:none;border:0;border-radius:0;box-shadow:none;pointer-events:auto}
+.dairy-level-title{pointer-events:none}
+.dairy-outdoor,.dairy-wardrobe{position:absolute;padding:0;border:0;background:none;box-shadow:none;pointer-events:auto;color:#111}
+.dairy-outdoor{left:81.3433%;top:6.6362%;width:16.4179%;height:8.5812%}
+.dairy-wardrobe{left:84.0796%;top:16.8192%;width:12.1891%;height:7.2082%}
+.dairy-outdoor>img{display:block;width:100%;height:78.6667%;object-fit:contain}
+.dairy-wardrobe>img{display:block;width:100%;height:71.4286%;object-fit:contain}
+.dairy-outdoor>span,.dairy-wardrobe>span{display:block;background:#ffffffcc;border-radius:2cqw;text-align:center;white-space:nowrap;font:900 2.3cqw/1.4 var(--game-font)}
+.dairy-sale-title,.dairy-sale-reward-title{font-family:var(--game-font);font-size:2.45cqw;font-weight:900;-webkit-text-stroke:.7cqw white}
+.dairy-sale-count{font-size:2.8cqw;font-weight:900;-webkit-text-stroke:.7cqw white}
+.dairy-sale-reward{font-size:2.6cqw;font-weight:900;-webkit-text-stroke:.7cqw white}
+.milk-upgrade-panel.milk-level-max>p{display:grid;place-items:center;position:absolute;left:10%;top:10%;width:75%;height:49%;margin:0;background:#fffdee;font:900 4cqw/1.4 var(--game-font)}
+.milk-upgrade-panel.milk-level-max>strong{display:none}
+.milk-upgrade-panel.milk-level-max .milk-level-ready::after{content:'MAX LEVEL';position:absolute;inset:0;display:grid;place-items:center;border-radius:8cqw;background:#ddd;color:#777;font:900 4cqw/1 var(--game-font)}
+
+.dairy-outdoor>img,.dairy-wardrobe>img{height:100%;width:100%;object-fit:contain}
+.dairy-outdoor>span,.dairy-wardrobe>span{display:none}
+.milk-special-layer{position:absolute;inset:0;pointer-events:none;z-index:20}
+.milk-frenzy-timer{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:51%;box-sizing:border-box;padding:1.5cqw 2cqw;border-radius:2.5cqw;background:#fff3a5;border:1px solid #805800;color:#3d2700;box-shadow:0 .45cqw #805800;pointer-events:none;font:900 2.3cqw/1.3 var(--game-font)}
+.milk-frenzy-heading{display:flex;align-items:center;justify-content:space-between;gap:1cqw;white-space:nowrap}
+.milk-frenzy-timer small{display:block;margin:.6cqw 0;font:900 2.3cqw/1.2 var(--game-font)}
+.milk-frenzy-timer progress{display:block;width:100%;height:1.5cqw;appearance:none;border:0;border-radius:1cqw;overflow:hidden;background:#ead9ab;color:#bd7c00}
+.milk-frenzy-timer progress::-webkit-progress-bar{background:#ead9ab}
+.milk-frenzy-timer progress::-webkit-progress-value{background:#bd7c00}
+.milk-frenzy-timer progress::-moz-progress-bar{background:#bd7c00}
+
+.milk-golden-frenzy :is(.dairy-produce,.milk-live-produce){filter:drop-shadow(0 0 8px #ffd633)}
+
+/* One interactive resident and wardrobe are shared by every farm. */
+.phone{--resident-width:48%;--resident-height:48%}
+.phone.farm-level-three:not(.milk-preview-active),.phone.milk-preview-active[data-active-farm-level="3"]{--resident-width:66.53%;--resident-height:40%}
+.phone.milk-preview-active.milk-resident-active:not(.wardrobe-open) :is(#residentCharacter,#residentShadow){left:-10%;top:38%;width:var(--resident-width);height:var(--resident-height);visibility:visible!important;opacity:1;scale:1;z-index:3!important}
+.phone.milk-preview-active.milk-resident-active:not(.wardrobe-open) #residentCharacter{pointer-events:auto!important}
+.phone.milk-preview-active.milk-resident-active[data-active-farm-level="3"]:not(.wardrobe-open) :is(#residentCharacter,#residentShadow){left:-18%;top:42.5%}
+.phone.milk-resident-active [data-milk-step="11"]{display:none!important}
+.milk-product-preview{z-index:auto}
+.dairy-scene{z-index:1}
+.dairy-hud,.dairy-produce,.dairy-sell,.dairy-outdoor,.dairy-wardrobe,.dairy-startup-prompt{z-index:4}
+.milk-tutorial-ui{z-index:6}
+#factoryStartupPrompt.factory-startup-dialogue{position:absolute;left:17%;top:56.8%;width:71%;min-height:6%;box-sizing:border-box;margin:0;padding:2cqw 2cqw 2cqw 8cqw;border:1px solid #111;border-radius:2cqw;background:white;color:#111;display:flex;align-items:center;justify-content:center;text-align:center;font:900 2.7cqw/1.4 var(--game-font);z-index:30}
+#factoryStartupPrompt.factory-startup-dialogue>img{position:absolute;left:-13cqw;bottom:-1cqw;width:22cqw;height:22cqw}
+#factoryStartupPrompt .speech-text{position:static;display:block;width:auto;max-width:none;transform:none;font:inherit}
+
+.phone.milk-preview-active.wardrobe-open>#residentCharacter{visibility:visible!important;pointer-events:auto!important;opacity:1}
+.phone.milk-preview-active.wardrobe-open>#residentShadow{visibility:visible!important}
+/* Let the common resident sit between the dairy scene and its live controls. */
+.phone.milk-preview-active.milk-resident-active #milkFarmPreview{z-index:auto;background:transparent}
+.phone.milk-preview-active:not(.wardrobe-open)>.actions *{visibility:hidden!important;pointer-events:none!important}
+
+/* Dairy shares event visuals with Apple while keeping its own rewards and clocks. */
+body:has(.phone.milk-preview-active) #fx{visibility:visible}
+.phone.milk-preview-active.golden-frenzy:not(.wardrobe-open)>:is(#goldRain,.button-aura,.gold-edge-glow,.gold-waterfall){display:block!important;visibility:visible!important;pointer-events:none!important}
+.phone.milk-preview-active>#goldRain,.phone.milk-preview-active>.gold-edge-glow{z-index:5}
+.phone.milk-preview-active>:is(.button-aura,.gold-waterfall){z-index:2}
+
+/* A complete gold scene makes the active frenzy state clear at every dairy level. */
+.milk-golden-frenzy :is(.milk-build-scene,.dairy-scene){filter:sepia(1) saturate(2.3) brightness(1.12)}
+.phone.milk-preview-active.golden-frenzy>.gold-edge-glow{opacity:.6}
+
+/* Farm navigation unlocks only after the dairy tutorial is finished. */
+.milk-farm-preview:not(.milk-navigation-unlocked) [data-milk-side-ui]{visibility:hidden!important;pointer-events:none!important}
+.milk-farm-preview:not(.milk-navigation-unlocked) :is(.milk-wardrobe-entry,.dairy-outdoor,.dairy-wardrobe){display:none!important}
