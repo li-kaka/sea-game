@@ -170,3 +170,8 @@
 .wardrobe-rarity-filters,.wardrobe-unlock-row,.wardrobe-item .rarity-badge{display:none!important}
 
 .phone.wardrobe-open .wardrobe-back>svg,.phone.wardrobe-open .wardrobe-gacha>svg,.closet-quick-actions button>svg{display:block;width:100%;height:100%;max-width:none;max-height:none;pointer-events:none}
+
+/* Original New Item Alert.svg badge; never inherit category-icon tinting. */
+.closet-category-tabs button{position:relative}
+.closet-category-alert{position:absolute;right:.65cqw;top:.8cqw;width:3cqw;height:3cqw;pointer-events:none}
+.closet-category-alert>:is(svg,img){display:block;width:100%;height:100%;filter:none!important}

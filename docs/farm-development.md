@@ -1,38 +1,160 @@
-# Farm development boundaries
+# 工場共用開發規格
 
-## Current scope
-Build and verify animation, controls, tutorials, recruitment and missions first.
-Accounts and database persistence come later. Current sessions restart on reload.
+確認基準：使用者於 2026-12-01 接受的 v1.0.280。之後新指示優先；本文件是後續工場的起點，不從空白重新製作。
 
-## Ownership
-- Each farm instance owns construction, level, products, recruited Sakajin,
-  sales totals, missions and tutorial progress. Never copy these when opening
-  another farm, including a new farm of the same type.
-- The player owns the shared wardrobe collection. Farm RESET preserves it.
-- Whether currency can move between farms remains undecided. Keep balances
-  separate for now; do not implement automatic transfers.
+## 開發原則
 
-## Shared behavior
-Use shared SVG loading (`setActionArt` / `renderButtonArt`) and common recruitment
-prices and limits. Keep scene geometry and product-specific animation local.
-Scope DOM queries to the intended farm; cloned boards must not match Apple-only
-selectors. Tutorial dialogue capture must not consume construction clicks.
-Avoid a large rewrite during visual production. Extract shared behavior when
-another farm needs it, rather than duplicating entire controllers.
+每種工場沿用已確認的操作、教學、Header、按鈕、招募、任務板、衣櫃、設定及特殊事件。
+新工場主要替換：產品名稱與圖案、原料、場景／生產動畫、任務內容及獎勵。
+不要再次逐項重做相同 UI 或複製整份控制器。先使用既有共用函式；確實需要新增支援時，做小幅共用抽取。
+目前有共用函式與牛奶產品設定，但尚未完成所有工場共用的單一控制器；不能宣稱新工場只填設定便已全部完成。
 
-## Local preview
-Run `python3 -m http.server 8765 --bind 127.0.0.1` from the game folder.
-Open http://127.0.0.1:8765/ rather than double-clicking index.html.
-Editable SVG scenes and inline UI use fetch and cannot load through file URLs.
+## 資料歸屬及未決事項
 
-## Regression checklist
-- Normal tutorial: opening, exactly ten build taps, first production and sale.
-- Recruitment remains hidden before the first sale in both farms.
-- Switch farms and return: products and Sakajin remain isolated.
-- RESET affects only the current farm; shared wardrobe remains available.
-- Check controls while dialogue is typing and in mobile dimensions.
-- Inspect failed asset requests and console errors before declaring a fix.
+- 未來使用者會有帳戶，可選擇農場，也可再開設另一座新農場。
+- 每座農場實例獨立保存建設、教學、等級、產品庫存／銷售統計、魚人、任務及領獎狀態；同種類的新農場也不繼承前一座進度。
+- 衣櫃收藏屬於使用者，可跨農場使用；進入衣櫃顯示目前穿著，換裝後以新造型回到工場。
+- 金錢是否能跨農場攜帶尚未決定。目前保留分開的餘額，不自行加入轉移功能。
+- 同一座農場升級時沿用該農場的金錢／魚人，各產品庫存與銷售統計分開。
+- 目前先完成內容與動畫；帳戶、DATABASE、完整多農場實例及長期儲存之後再做。現有預覽／session 行為不等於帳戶儲存。
+- 不沿用舊程式中任何與上述規則相反的產能／魚人繼承介面作為新規格。
 
-## Known unfinished work
-Milk Lv.2/3 currently display preview artwork; their full production and level-up
-behavior still need implementation. Multi-instance farm creation is not built yet.
+## 共用遊玩及教學流程
+
+1. 首次進入該農場才播放其教學；其他農場是否玩過，不影響此農場。
+2. 建設共 10 次點擊，計數、按鈕樣式和對白沿用現有流程。第一步已有一件場景零件，不從全空白開始。
+3. 建設期間背景保持調暗，聚焦當前零件與必要的教學對白／建設操作；完成後才恢復整個場景亮度。
+4. 教學中隱藏「お出掛け／着替え」，整段教學完成後才顯示。設定仍可用。
+5. 先手動生產 30，再完成第一次賣貨，之後才顯示招募板並接續任務引導；不得提早出現招募板。
+6. 雇用第一位バイト魚人後才顯示每秒生產量 BAR，所有級數遵循相同條件。
+7. 教學對白置中於文字框可用區域；文字打字效果與點擊下一句不能攔截建設／生產按鈕。
+8. 任務達標時提供閃爍／提示，未達成不能領取，已領取不能重複領。
+9. Lv.2／Lv.3 需要啟動的工場，沿用 5 次點擊投入原料及魚人對白；第 5 次後對白消失，機器依啟動時序運作。
+10. 升級場景沿用煙霧、工場彈出轉場；不要只直接替換靜態圖。
+
+## RESET
+
+只重設目前農場：回 Lv.1、資源／魚人／升級／任務／銷售紀錄從 0 開始，保留玩家衣櫃收藏。
+該農場不再播放教學對白、遮罩、教學等待時間；仍須建設工場、先生產 30 並賣出，才解鎖招募／任務。
+另一農場尚未玩過時，仍須保留其自己的首次教學。RESET 不可使用全域教學完成旗標。
+
+## 生產、賣貨及升級
+
+- 點擊後顯示原料飛入／產品彈出，不能只有數字增加；依工場設定在正確時點增加庫存，避免動畫與數值重複入帳。
+- 只有足夠一箱且工場已可出貨，賣貨才啟用；扣除完整箱數，餘數保留，金幣和任務銷售進度同步更新。
+- 賣貨箱數量詞一律「箱」，不是「個／台／かご」。任務中的產品實際單位可按任務文案處理。
+- 以下是現有數值基準，優先引用程式常數，不在新 UI 寫死另一份：
+
+| 級數／產品 | 每箱數量 | 基本金幣 |
+| --- | --- | --- |
+| Lv.1 蘋果／牛奶 | 首次 30，之後 50 | 50 |
+| Lv.2 蘋果汁／牛油 | 40 | 100 |
+| Lv.3 蘋果電腦／芝士 | 50 | 50 |
+
+- 目前升級基本價格：Lv.1→2 為 400；Lv.2→3 為 800。Apple 有既有早期升級抵扣，須保留其計算，不另外寫死顯示值。
+- Lv.3 為最高等級，只顯示等級，不顯示「＋」也不能開啟升級操作。
+
+## Header、文字與 SVG 規則
+
+- 全農場使用同一個 `renderLevelBadge()`，不要另外繪製等級 BAR。
+- 沿用提供的 Level.svg／Level Up.svg：未就緒白色＋，可升級黃色＋閃爍；Lv.3 使用不含＋的版本。
+- Header 數字／等級：白字黑框，相同字體、字重、大小和描邊。圖示、文字框及 BAR 必須一起對齊。
+- 現有蘋果 Lv.1～3 使用 Apple.svg 的蘋果圖示；牛奶 Lv.2／3 使用 Milk.svg 奶瓶數量 BAR。
+- 外出／衣櫃採用原始 SVG 內的日文字樣：`dairy-submarine.svg`、`dairy-mirror.svg`，不要另疊不同字體的 caption。
+- 賣物標題、數量、獲得金幣使用共用文字配置。以「Cow Level 1.svg」彩色膠囊內框為座標基準，不能直接把不同 viewBox 的百分比互抄。
+- 賣物共用字體為 Futehodo Maru Gothic Black（900）、黑字白描邊；長數字使用 `setSellLabel()` 縮字。
+- 共用賣物 CSS 座標：`--sale-x/y/w/h` 定義各素材彩色內框；標題列中心約內框高 35%，數量／金幣列中心約 59%。不要逐產品調偏移來補救。
+- 新賣物 caption 採可更新文字，不與 SVG 裡的舊文字重疊。重新匯出素材後執行 `scripts/normalize-sale-captions.py`，並檢查各語言。
+- 生產及賣物按鈕在前景，不可被場景、魚人或教學遮罩意外蓋住；非指定狀態不得半透明。
+
+### 避免手機模糊及黑線
+
+- 按鈕使用 `setActionArt()`／`renderButtonArt()` 直接顯示向量，避免低解析 PNG、重複圖片及整張 SVG 背景縮放。
+- 保留原 SVG 圖案／文字；不自行生成替代產品圖。
+- Figma `foreignObject` 3D 文字容易模糊／錯位：參考 `scripts/svg-vector-transforms.py` 轉成原生 SVG matrix，保留原字形。
+- 同頁多個 inline SVG 的 mask/filter/clipPath/use ID 必須隔離；隱藏場景也可能干擾可見圖示。等級元件已有各實例獨立 ID。
+- 不對整個 UI 使用縮放、濾鏡或 opacity 來模擬文字樣式；先檢查真正的顯示框與實際 SVG 邊界。
+
+## 魚人招募及角色
+
+| 顯示順序 | 角色 | Lv.1 基礎價格 | 解鎖條件 |
+| --- | --- | --- | --- |
+| 1 | バイト魚人 | 30 | 首次賣貨後 |
+| 2 | 農家魚人 | 50 | 累計賣出該農場 Lv.1 產品 150 |
+| 3 | 料理魚人 | 100 | 農場 Lv.2 |
+| 4 | 会社員魚人 | 500 | 累計獲得 10,000 金幣 |
+| 5 | 王様魚人 | 1,000 | 農場 Lv.3 |
+
+- 實際招募價格會隨購買次數增加；使用現有價格／上限／技能函式，不把基礎價當作永久固定價。
+- 不用陣列索引猜角色顯示順序：既有順序 `RECRUITABLE_BUILDING_IDS=[0,1,2,4,3]`。
+- バイト自動生產；農家增加點擊產量；料理增加每箱收益；会社員與王様技能沿用現有角色函式，不新建另一套數值。
+- 每個角色以自己的服裝造型出場，進場、揮手、離場；不能全部使用灰色基底魚人。
+- 場內角色沿用 Apple 的共用互動角色引擎與尺寸變數，可拖曳手腳；衣櫃與遊戲使用同一份穿著狀態。
+
+## 任務板
+
+共用六項結構：建設完成、雇用 5 名魚人、Lv.1 產品配送、Lv.2 產品配送、Lv.3 產品配送、解鎖所有魚人。
+具體配送對象、文字、門檻及獎勵屬於工場設定，依新工場需求替換。
+
+- 第 1／2／6 項沿用共用建設、招募、解鎖文案與魚人圖示。
+- 產品任務使用所屬產品圖示；Apple 產品任務沿用提供的 Apple.svg。
+- 標題有情境且保持單行，例如「カフェに牛乳を150本届ける」，不縮成毫無內容的短字。
+- 進度必須依實際累計售出／配送數更新，不用目前庫存冒充任務進度。
+- 狀態：未完成、可領獎、已領獎。已領獎深灰顯示，不寫「受取済み」。
+- 金幣獎勵用 Prize.svg 樣式；服裝獎勵沿用 Mission(in progress／complete／done) 的 SVG，不混用。
+- 衣服獎勵解鎖到玩家共用收藏，不因切農場或 RESET 消失。
+- Lv.2／Lv.3 可完整查看六項任務，不因教學版任務板裁切。
+
+目前基準：兩農場產品任務目標均為 150／120／10；建設獎 50、招募獎 100、全解鎖獎 10,000。
+Apple 三項產品任務獎勵為 100／200／500 金幣；牛奶則為咖啡店員／麵包師／披薩師服裝。不要把牛奶獎勵硬套成金幣。
+
+## 衣櫃新衣服提示
+
+扭蛋開出尚未擁有的衣服時，對應分類顯示 New Item Alert.svg 紅點；重複衣服不新增提示。
+查看分類、立即穿上或單純關閉扭蛋都不清除紅點；離開衣櫃後再次進入時，才清除上一輪的全部分類提示。
+提示與衣櫃收藏同屬玩家，跨農場／RESET 保留，暫以 localStorage 保存，帳戶儲存日後接入。
+
+## 特殊事件
+
+- 金蘋果每 120 秒出現；Lucky apple 隨機出現，目前牛奶間隔為 45～120 秒。
+- 金色狂熱持續 20 秒：產量 ×7、生產動畫速度 ×2；啟動與相關生產計時同步加速，結束恢復原速。
+- 包含金色場景、金蘋果雨、點擊爆開、角色跳舞；不能只加數字倍率。
+- 狂熱倒數／進度框放畫面正中央；一般遊戲事件不能覆蓋農場專屬數值。
+- DEMO 能測 Lucky／Golden，各農場都有效；衣櫃暫停工場事件，關閉後回原工場。
+
+## 程式與素材入口
+
+| 共用能力 | 現有入口 |
+| --- | --- |
+| SVG 載入／按鈕 | `game.js`: setActionArt、renderButtonArt |
+| Header 等級 | `game.js`: renderLevelBadge |
+| 數量及收益文字 | `game.js`: setSellLabel；`style.css` 共用 sale 座標 |
+| Apple 教學／生產／任務 | `game.js`，作為流程基準 |
+| 牛奶教學／招募／任務 | `milk-tutorial.js` |
+| 牛油／芝士產品差異設定 | `milk-products.js`: configs |
+| 牛奶 Lucky／Golden | `milk-events.js`；共享 game.js 視覺效果 |
+| 衣櫃／扭蛋 | `wardrobe-ui.js`、`gacha.js`、角色引擎 |
+| 牛油／芝士場景匯出 | `scripts/build-butter-animation.py`、`build-cheese-animation.py` |
+| SVG 3D 字形及 caption 處理 | `scripts/svg-vector-transforms.py`、`normalize-sale-captions.py` |
+
+## 新工場只需先補齊的差異清單
+
+1. 工場 ID、各級產品／原料名稱及多語言文案。
+2. 場景 SVG、產品／原料／任務圖示、原料投入口座標。
+3. 各級動畫分層、前後遮擋、啟動與出貨時序。
+4. 箱容量、售價、任務目標及獎勵：沿用既有基準，除非使用者指定差異。
+5. 任務配送對象／文案及服裝獎勵。
+6. 農場預設工作服與個別視覺差異。
+
+完成差異表後直接套用上述共用流程，不再詢問或重做已確認的按鈕、教學、RESET、衣櫃及任務狀態規則。
+
+## 開發及驗收流程
+
+- 實際原始碼：`/Users/kaka/Documents/HAL/SeaGame/sea-game-main`。先讀本文件及 VERSION；不要把 Codex 的連結當成另一份程式。
+- v1.0.280 為本機確認版本；截至本次記錄，發布副本／GitHub 最近推送為 v1.0.273。之後仍須查實際狀態，不以本行判斷最新部署。
+- localhost 先驗收；使用者要求推送才同步發布副本並推送 GitHub。文檔／記憶更新不另加遊戲版本。
+- `python3 -m http.server 8765 --bind 127.0.0.1`，從遊戲目錄開 `http://127.0.0.1:8765/`；不要用 file://。
+- 每次完成遊戲修改遞增一次版本、首頁及資源 cache 參數；本輪內 QA 修正不重複加版本。
+
+每座新工場都驗證：首次 10 次建設→生產 30→首次賣出→招募→任務→升級；個別 RESET／切場隔離；每秒 BAR 解鎖；Lv.3 無＋；衣櫃換裝及返回；Lucky／Golden 觸發及結束；所有任務狀態；402×874 手機與桌面排版／文字／清晰度。
+原始 SVG 比例、管道接點、輸送方向與角色造型必須另做視覺檢查。不得以「語法檢查通過」代替實際遊玩或手機實機效能確認。

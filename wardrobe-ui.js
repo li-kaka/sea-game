@@ -1,10 +1,42 @@
 // Live wardrobe controls over the room and category artwork supplied in Closet.svg.
 const wardrobeCategoryOrder=['suit','skin','helmet','neck','shirt','outerwear','pants','gloves','cape','shoes'];
+// Unread discoveries belong to the shared wardrobe, not an individual farm.
+const WARDROBE_ALERT_KEY='sea-game-wardrobe-unseen-categories-v1';
+const wardrobeNewCategories=new Set();
+try{
+ const saved=JSON.parse(localStorage.getItem(WARDROBE_ALERT_KEY));
+ if(Array.isArray(saved))for(const id of saved)if(wardrobeCategoryOrder.includes(id))wardrobeNewCategories.add(id);
+}catch{}
+function saveWardrobeCategoryAlerts(){
+ try{localStorage.setItem(WARDROBE_ALERT_KEY,JSON.stringify([...wardrobeNewCategories]))}catch{}
+}
+function markGachaCategoryNew(category){
+ if(!wardrobeCategoryOrder.includes(category))return;
+ wardrobeNewCategories.add(category);saveWardrobeCategoryAlerts();
+}
+function updateWardrobeAlertVisit(open){
+ const returnKey=WARDROBE_ALERT_KEY+'-return';
+ if(!open){
+  try{localStorage.setItem(returnKey,'true')}catch{}
+  wardrobeAlertsClearOnReturn=true;
+  return;
+ }
+ if(!wardrobeAlertsClearOnReturn)return;
+ wardrobeNewCategories.clear();saveWardrobeCategoryAlerts();wardrobeAlertsClearOnReturn=false;
+ try{localStorage.removeItem(returnKey)}catch{}
+}
+let wardrobeAlertsClearOnReturn=false;
+try{wardrobeAlertsClearOnReturn=localStorage.getItem(WARDROBE_ALERT_KEY+'-return')==='true'}catch{}
 function renderWardrobeCategoryTabs(category){
  const nav=$('wardrobeCategoryTabs');if(!nav)return;
  nav.querySelectorAll('button').forEach(button=>{
   const selected=button.dataset.category===category;
   button.setAttribute('aria-pressed',String(selected));
+  const hasNew=wardrobeNewCategories.has(button.dataset.category);
+  button.querySelector('.closet-category-alert').hidden=!hasNew;
+  const group=WARDROBE_CATEGORIES.find(item=>item.id===button.dataset.category);
+  const notice={ja:'新しいアイテムあり',en:'New items',zh:'有新衣服'}[GameI18n.language];
+  button.setAttribute('aria-label',t(group.name)+(hasNew?'、'+notice:''));
  });
  $('wardrobeUndo').disabled=wardrobeHistory.length===0;
  const unlockedFilter=$('wardrobeUnlockedOnly');if(unlockedFilter)unlockedFilter.setAttribute('aria-pressed',String(wardrobeUnlockedOnly));
@@ -20,8 +52,10 @@ const wardrobeNav=document.createElement('nav');wardrobeNav.id='wardrobeCategory
 for(const id of wardrobeCategoryOrder){
  const group=WARDROBE_CATEGORIES.find(group=>group.id===id);if(!group)continue;
  const button=document.createElement('button');button.type='button';button.dataset.category=id;button.setAttribute('aria-label',t(group.name));button.title=t(group.name);button.setAttribute('aria-pressed','false');
- const img=document.createElement('img');img.alt='';img.src=`img/closet/tab-${id}.svg?v=1.0.273`;img.draggable=false;
- button.append(img);button.onclick=()=>chooseWardrobeCategory(id);wardrobeNav.append(button);
+ const img=document.createElement('img');img.alt='';img.src=`img/closet/tab-${id}.svg?v=1.0.282`;img.draggable=false;
+ const alert=document.createElement('span');alert.className='closet-category-alert';alert.hidden=true;alert.setAttribute('aria-hidden','true');
+ setActionArt(alert,'img/closet/new-item-alert.svg?v=1.0.282',false);
+ button.append(img,alert);button.onclick=()=>chooseWardrobeCategory(id);wardrobeNav.append(button);
 }
 $('wardrobeScroll').before(wardrobeNav);
 const rarityFilters=document.createElement('div');rarityFilters.className='wardrobe-rarity-filters';rarityFilters.setAttribute('role','group');rarityFilters.setAttribute('aria-label',t('服装等级'));
@@ -70,7 +104,7 @@ undo.onclick=()=>{
  const fish=document.querySelector('.fish-character')?.contentWindow;if(!fish?.characterWardrobeReady?.()||!wardrobeHistory.length)return;
  state.outfit=fish.restoreCharacterOutfit(sanitizeWardrobeOutfit(wardrobeHistory.pop()));wardrobeSelected=null;save();renderWardrobe();
 };
-$('wardrobeGacha').querySelector('img').src='img/gacha/machine.svg?v=1.0.273';
+$('wardrobeGacha').querySelector('img').src='img/gacha/machine.svg?v=1.0.282';
 renderWardrobe();
 
 // Keep touch swiping native; add the same left/right dragging for a mouse.
@@ -103,5 +137,5 @@ wardrobeNav.addEventListener('keydown',event=>{
  button.focus();button.scrollIntoView({block:'nearest',inline:'nearest'});
 });
 for(const [id,asset]of [['wardrobeBack','back'],['wardrobeShuffle','shuffle'],['clearWardrobe','clear'],['wardrobeUndo','undo'],['wardrobeGacha','gacha']]){
- setActionArt($(id),`img/closet/${asset}-button.svg?v=1.0.273`,false);
+ setActionArt($(id),`img/closet/${asset}-button.svg?v=1.0.282`,false);
 }
