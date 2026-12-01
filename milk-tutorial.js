@@ -6,15 +6,15 @@ window.MilkTutorial=(()=>{
  const ui=document.createElement('div');ui.className='milk-tutorial-ui';
  ui.innerHTML=`
   <div class="milk-live-hud">
-   <img class="milk-header-art" src="img/svg/milk-hud-art.svg?v=1.0.283" alt="">
+   <img class="milk-header-art" src="img/svg/milk-hud-art.svg?v=1.0.301" alt="">
    <button class="milk-level" data-milk-action="upgrade" aria-label="Lv.1 ＋"></button>
    <span class="milk-coins"><b>0</b></span>
    <span class="milk-stock"><b>0</b></span>
   </div>
-  <div class="milk-guide-stock"><img src="img/svg/milk-guide-stock.svg?v=1.0.283" alt=""><b>0</b></div>
-  <div class="milk-guide-coins"><img src="img/svg/milk-guide-coins.svg?v=1.0.283" alt=""><b>0</b></div>
-  <div class="milk-live-rate"><img src="img/svg/milk-bottle.svg?v=1.0.283" alt=""><b>+0/s</b></div>
-  <button class="milk-wardrobe-entry" data-milk-action="wardrobe" aria-label="着替え" hidden></button>
+  <div class="milk-guide-stock"><img src="img/svg/milk-guide-stock.svg?v=1.0.301" alt=""><b>0</b></div>
+  <div class="milk-guide-coins"><img src="img/svg/milk-guide-coins.svg?v=1.0.301" alt=""><b>0</b></div>
+  <div class="milk-live-rate"><img src="img/svg/milk-bottle.svg?v=1.0.301" alt=""><b>+0/s</b></div>
+  <button class="milk-wardrobe-entry" data-tutorial-art="img/svg/dairy-mirror.svg" data-milk-action="wardrobe" aria-label="着替え" hidden></button>
   <button class="milk-mission-entry" data-milk-action="mission"><img src="img/svg/mission-icon.svg" alt=""><i hidden></i></button>
   <button class="milk-live-produce" data-milk-action="produce"><span class="milk-produce-title"></span><small class="milk-produce-caption"></small></button>
   <button class="milk-live-sell" data-milk-action="sell"><span class="milk-sale-title"></span><span class="milk-sale-progress"></span><span class="milk-reward-title"></span><b class="milk-sale-reward"></b><strong></strong></button>
@@ -23,7 +23,7 @@ window.MilkTutorial=(()=>{
   <div class="milk-tutorial-dialogue build-guide-dialogue" hidden><img src="img/svg/build-guide-fish.svg" alt=""><span role="status" data-translated></span></div>
   <img class="milk-tutorial-finger" src="img/svg/build-guide-tap.svg" alt="" hidden>
   <div class="milk-mission-board" role="dialog" aria-label="Mission Board" hidden>
-   <img class="mission-close-tap milk-mission-close-finger" src="img/svg/sell-guide-tap.svg?v=1.0.283" alt="" hidden>
+   <img class="mission-close-tap milk-mission-close-finger" src="img/svg/sell-guide-tap.svg?v=1.0.301" alt="" hidden>
    <div class="milk-mission-art" aria-hidden="true"></div>
    <button class="milk-panel-close" data-milk-action="closeMission" aria-label="关闭任务板">×</button>
    <div class="milk-mission-tasks"></div>
@@ -45,7 +45,7 @@ window.MilkTutorial=(()=>{
   ...Object.fromEntries(Object.entries(HIRE_DELAYS).map(([key,value])=>[key,value[1]])),
   employee:'rateFlying',rateFlying:'rate'};
  const feedFlights=new Map(),hiredWorkers=new Map();
- let modal=milkBuild.tutorial?.panel||null,boardEntered=false;
+ let modal=milkBuild.tutorial?.panel||null,boardEntered=false,rewardReceiptTime=0;
  function progress(){
   if(!milkBuild.tutorial)milkBuild.tutorial={step:'opening0',stock:0,coins:0,earned:0,sold:0,owned:BUILDINGS.map(()=>0),reward:false,buildReward:false};
   const data=milkBuild.tutorial;
@@ -80,21 +80,13 @@ window.MilkTutorial=(()=>{
   const s=step();
   if(s==='opening0')return 'opening1';
   if(s==='opening1')return 'building';
-  if(s==='mission13')return 'done';
   if(/^mission\d+$/.test(s)){
-   const n=Number(s.slice(7));return [3,7,8,10,11,16].includes(n)?null:'mission'+(n+1);
+   return nextMissionGuideStep(Number(s.slice(7)));
   }
   return manualNext[s]||null;
  }
  function setStep(value){
-  progress().step=value;guideTyping.delete(text);
-  if(value==='shop'&&!boardEntered){
-   boardEntered=true;
-   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    board.animate([{transform:'translateY(100%)'},{transform:'translateY(0)'}],{duration:400,easing:'ease-out'});
-    [...board.querySelectorAll('.recruit-card')].forEach((card,index)=>card.animate([{transform:'translateX(105cqw) rotate(-3deg)'},{transform:'translateX(0) rotate(2deg)',offset:.8},{transform:'none'}],{duration:850,delay:400+index*105,fill:'backwards',easing:'ease-out'}));
-   }
-  }
+  progress().step=value;rewardReceiptTime=0;guideTyping.delete(text);
   render();
  }
  const feedingLines={
@@ -122,7 +114,8 @@ window.MilkTutorial=(()=>{
   if(s==='saleReward'||s==='saleCoins'||s==='hireCoins')return 'coins';
   if(hireGuide[s])return ['employee','rateFlying','rate'].includes(s)?'rate':'hire';
   if(['mission3','mission16'].includes(s))return 'mission';
-  if(['mission10','mission12','mission13'].includes(s))return 'level';
+  if(s==='mission9')return 'coins';
+  if(['mission10','mission17'].includes(s))return 'level';
   return '';
  }
  function canProduce(){return ['click','appleFlight','balance','sellGoal','waitRecruit','done'].includes(step())&&(!growGuideLines[step()]||progress().stock+feedFlights.size<30)}
@@ -163,7 +156,7 @@ window.MilkTutorial=(()=>{
   if(id==='build')data.buildReward=true;
   if(id==='hire'){
    data.reward=true;
-   if(step()==='mission8'){modal=null;setStep('mission9')}
+   if(step()==='mission8')setStep('mission18')
   }
  }
  function updateCards(){
@@ -173,7 +166,7 @@ window.MilkTutorial=(()=>{
    const price=Math.ceil(BUILDINGS[i].price*Math.pow(1.15,data.owned[i]));
    const ready=unlocked&&data.coins>=price&&data.owned[i]<RECRUIT_LIMITS[i];
    card.classList.toggle('locked',!unlocked);card.classList.toggle('unaffordable',unlocked&&!ready);
-   card.querySelector('.recruit-art').src=`img/svg/hiring/${RECRUIT_CARDS[i].art}${unlocked?'':'-locked'}.svg?v=1.0.283`;
+   card.querySelector('.recruit-art').src=`img/svg/hiring/${RECRUIT_CARDS[i].art}${unlocked?'':'-locked'}.svg?v=1.0.301`;
    card.querySelector('.recruit-count').textContent=data.owned[i]||'';
    card.querySelector('.recruit-name').textContent=unlocked?t(BUILDINGS[i].name):'？？？';
    card.querySelector('.recruit-price span').textContent=data.owned[i]>=RECRUIT_LIMITS[i]?'MAX':number(price);
@@ -187,24 +180,24 @@ window.MilkTutorial=(()=>{
  function renderMission(){
   const data=progress(),tasks=q('.milk-mission-tasks'),full=fullMissionBoard(),copy=missionCopy[GameI18n.language];
   q('.milk-mission-board').classList.toggle('milk-full-mission-board',full);
-  setActionArt(q('.milk-mission-art'),'img/svg/'+(full?'mission-board-full':'mission-board')+'.svg?v=1.0.283',false);
+  setActionArt(q('.milk-mission-art'),'img/svg/'+(full?'mission-board-full':'mission-board')+'.svg?v=1.0.301',false);
   const definitions=full?dairyMissions():dairyMissions().filter(item=>item.id==='hire');
   tasks.replaceChildren(...definitions.map(mission=>{
    const {id,target}=mission,value=Math.min(target,Math.max(0,mission.value)),claimed=data.claimedMissions.includes(id);
    const row=document.createElement('article');row.className='mission-list-row milk-mission-task';row.dataset.mission=id;
    const ready=!claimed&&value>=target&&(step()==='mission8'||full);
    row.classList.toggle('task-ready',ready);row.classList.toggle('task-claimed',claimed);
-   const fish=document.createElement('img');fish.className='mission-row-fish';fish.src=`img/svg/mission-task-${mission.coins?'fish':'cow'}.svg?v=1.0.283`;fish.alt='';
+   const fish=document.createElement('img');fish.className='mission-row-fish';fish.src=`img/svg/mission-task-${mission.coins?'fish':'cow'}.svg?v=1.0.301`;fish.alt='';
    const words=document.createElement('div');words.className='mission-row-copy';
    const name=document.createElement('b');const sharedMission=MISSIONS.find(item=>item.id===id);
-   const title=['build','hire','unlock'].includes(id)?t(sharedMission.label):(full?missionTitleCopy[GameI18n.language][id]:milkCopy('雇用5名员工！'));
+   const title=!full?milkCopy('雇用5名员工！'):['build','hire','unlock'].includes(id)?t(sharedMission.label):missionTitleCopy[GameI18n.language][id];
    name.textContent=title;name.title=title;name.setAttribute('aria-label',title);name.setAttribute('data-translated','');
    const track=document.createElement('div');track.className='mission-row-track';track.setAttribute('role','progressbar');
    track.setAttribute('aria-label',copy[id]);track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax',String(target));track.setAttribute('aria-valuenow',String(value));
    const fill=document.createElement('i');fill.style.width=value/target*100+'%';
    const amount=document.createElement('span');amount.textContent=value+'/'+target;track.append(fill,amount);words.append(name,track);
    const prize=document.createElement('button');prize.className='mission-row-reward';prize.dataset.milkAction='claim-'+id;prize.disabled=!ready;
-   if(mission.coins){prize.classList.add('milk-money-prize');const coin=document.createElement('div');coin.className='milk-money-prize-art';coin.setAttribute('aria-hidden','true');setActionArt(coin,'img/svg/milk-money-prize.svg?v=1.0.283',false);prize.append(coin)}
+   if(mission.coins){prize.classList.add('milk-money-prize');const coin=document.createElement('div');coin.className='milk-money-prize-art';coin.setAttribute('aria-hidden','true');setActionArt(coin,'img/svg/milk-money-prize.svg?v=1.0.301',false);prize.append(coin)}
    else{
     prize.classList.add('milk-outfit-reward');
     const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 32 32');icon.setAttribute('aria-hidden','true');
@@ -215,7 +208,7 @@ window.MilkTutorial=(()=>{
    if(mission.outfit){
     row.classList.add('milk-outfit-task');
     const art=document.createElement('div');art.className='milk-outfit-task-art';art.setAttribute('aria-hidden','true');
-    setActionArt(art,`img/svg/milk-outfit-mission-${claimed?'done':ready?'complete':'progress'}.svg?v=1.0.283`,false);
+    setActionArt(art,`img/svg/milk-outfit-mission-${claimed?'done':ready?'complete':'progress'}.svg?v=1.0.301`,false);
     row.append(art);
    }
    row.append(fish,words,prize);return row;
@@ -240,7 +233,7 @@ window.MilkTutorial=(()=>{
   for(const id of ['testLucky','testGolden'])$(id).disabled=milkBuild.phase!=='complete';
   if(milkBuild.skipTutorial){data.step=milkBuild.phase==='complete'?'done':'building';data.fullMissionListUnlocked=data.sold>0}
   const s=step(),complete=milkBuild.phase==='complete',root=$('milkBuildScene').querySelector('svg');
-  const navigationUnlocked=complete&&(milkBuild.skipTutorial||s==='done');
+  const navigationUnlocked=complete&&(milkBuild.skipTutorial||s==='done'||!!data.closetTutorial);
   host.classList.toggle('milk-navigation-unlocked',navigationUnlocked);
   document.querySelector('.phone').classList.toggle('milk-resident-active',complete);
   if(complete)document.querySelector('.fish-character').inert=false;
@@ -262,7 +255,9 @@ window.MilkTutorial=(()=>{
   q('.milk-guide-stock').hidden=!complete||fullHeader;
   q('.milk-guide-coins').hidden=!complete||fullHeader||at<TUTORIAL_ORDER.indexOf('sell')||s==='sellIntro';
   q('.milk-live-rate').hidden=!complete||data.owned[0]===0;
-  board.hidden=!complete||data.sold===0;
+  const recruitmentRevealed=milkBuild.skipTutorial||at>=TUTORIAL_ORDER.indexOf('hireCoins');
+  board.hidden=!complete||data.sold===0||!recruitmentRevealed;
+  if(!board.hidden&&!boardEntered){boardEntered=true;animateRecruitBoard(board)}
   const missionVisible=complete&&(!milkBuild.skipTutorial||data.sold>0)&&(s==='waitRecruit'||s==='done'||/^mission\d+$/.test(s));
   q('.milk-mission-entry').hidden=!missionVisible;
   q('.milk-mission-entry').setAttribute('aria-label',t('查看任务'));
@@ -275,8 +270,8 @@ window.MilkTutorial=(()=>{
   q('.milk-live-rate b').textContent='+'+precise(data.owned[0]*.2*(window.MilkEvents?.multiplier()||1))+'/s';
   const produce=q('.milk-live-produce'),sell=q('.milk-live-sell');
   const artworkLanguage=GameI18n.language==='ja'?'ja':'frame';
-  renderButtonArt(produce,`img/svg/milk-produce-${artworkLanguage}.svg?v=1.0.283`);
-  renderButtonArt(sell,`img/svg/milk-sell-${artworkLanguage}.svg?v=1.0.283`);produce.hidden=sell.hidden=!complete;
+  renderButtonArt(produce,`img/svg/milk-produce-${artworkLanguage}.svg?v=1.0.301`);
+  renderButtonArt(sell,`img/svg/milk-sell-${artworkLanguage}.svg?v=1.0.301`);produce.hidden=sell.hidden=!complete;
   produce.disabled=!canProduce();sell.disabled=!canSell();
   sell.style.zIndex=canSell()&&['growComplete','sellIntro'].includes(s)?'8':'';
   produce.querySelector('.milk-produce-title').textContent=label('produce');
@@ -298,31 +293,34 @@ window.MilkTutorial=(()=>{
    dialogue.style.setProperty('--milk-hire-left',x/402*100+'%');dialogue.style.setProperty('--milk-hire-top',y/874*100+'%');dialogue.style.setProperty('--milk-hire-width',width/402*100+'%');
   }
   dialogue.hidden=!active||milkBuild.skipTutorial===true;
-  q('.milk-tutorial-shade').hidden=!(modal!==null||active&&!['mission1','mission12','mission13'].includes(s));
+  q('.milk-tutorial-shade').hidden=!(modal!==null||active&&!['mission1','mission12','mission13','mission19','mission20','mission21','mission22'].includes(s));
   q('.milk-dialogue-touch').hidden=!active;
   q('.milk-dialogue-touch').style.pointerEvents=next()?'auto':'none';
   q('.milk-dialogue-touch').style.zIndex=next()?'7':'4';
   q('.milk-dialogue-touch').setAttribute('aria-label',label('continue'));
+  dialogue.querySelector('img').src='img/svg/'+(s==='mission22'?'tutorial-end-fish':'build-guide-fish')+'.svg?v=1.0.301';
   if(active)setTypedGuide(text,milkCopy(line()),true);
   // The construction controls have their own layer above dialogue touch areas.
   $('milkBuildControls').style.zIndex='';
   q('.milk-mission-board').hidden=modal!=='mission';
   q('.milk-mission-close-finger').hidden=modal!=='mission'||s!=='mission7';q('.milk-upgrade-panel').hidden=modal!=='upgrade';
   const finger=q('.milk-tutorial-finger');
-  const target=({produce:'.milk-live-produce',sell:'.milk-live-sell',hire:'.recruit-card[data-building="0"]',mission:'.milk-mission-entry',level:'.milk-level'})[focus()]||
-   (s==='mission7'?'.milk-mission-board .milk-panel-close':s==='mission8'?'.milk-mission-task .mission-row-reward':s==='mission11'?'.milk-upgrade-panel .milk-panel-close':null);
-  finger.hidden=s==='mission7'||!target||!['click','balance','sellGoal','growComplete','sell','hireFirst','mission3','mission7','mission8','mission10','mission11','mission16'].includes(s);
+  const pointer=tutorialPointer(s);
+  const target=({produce:'.milk-live-produce',sell:'.milk-live-sell',hire:'.recruit-card[data-building="0"]'})[pointer];
+  finger.hidden=!target;
+  finger.src='img/svg/'+(['sell','hire'].includes(pointer)?'sell-guide-tap':'build-guide-tap')+'.svg';
+  finger.style.animation=s==='growComplete'?'none':'';
   if(!finger.hidden){
    const a=q(target)?.getBoundingClientRect(),b=host.getBoundingClientRect();
    if(a){finger.style.left=Math.min(80,Math.max(0,(a.right-b.left)/b.width*100-7))+'%';finger.style.top=Math.min(87,(a.top-b.top)/b.height*100+1)+'%'}
   }
-  renderUpgradeArt(q('.milk-upgrade-panel'),q('.milk-level-ready'));
   const level=milkBuild.previewLevel||1,price=FARM_LEVEL_UP_PRICES[level],maxLevel=level>=3;
   const panel=q('.milk-upgrade-panel');panel.classList.toggle('milk-level-max',maxLevel);
   panel.querySelector('p').textContent=maxLevel?({ja:'Lv.3 最高レベル',en:'Lv.3 · MAX LEVEL',zh:'Lv.3 · 最高等級'})[GameI18n.language]:t('距离下一级');
   q('.milk-next-price').textContent=maxLevel?'':number(price);
   q('.milk-level-ready').disabled=maxLevel||data.coins<price;q('.milk-level-ready').setAttribute('aria-label',maxLevel?'MAX LEVEL':'LEVEL UP!');
   panel.classList.toggle('milk-upgrade-ready',!maxLevel&&data.coins>=price);
+  renderUpgradeArt(panel,q('.milk-level-ready'));
   updateCards();if(modal==='mission')renderMission();
  }
  function update(dt){
@@ -335,6 +333,7 @@ window.MilkTutorial=(()=>{
    data.stock+=data.owned[0]*.2*dt*(window.MilkEvents?.multiplier()||1);
    if(count()>=5&&step()==='waitRecruit')setStep('mission16');
   }
+  if(step()==='mission18'){rewardReceiptTime+=dt;if(rewardReceiptTime>=1.1){modal=null;setStep('mission9')}}
   const copy=milkBuild.skipTutorial?'':line();if(copy)setTypedGuide(text,milkCopy(copy),true);
   if(Math.floor(data.stock)!==previousStock||packedBottleCount()!==previousPacked)render();
   // Updating values does not replace an active dialogue or reset its typing clock.
@@ -343,7 +342,7 @@ window.MilkTutorial=(()=>{
  function feedCow(){
   const data=progress(),session=milkBuild;
   data.feeds=(data.feeds||0)+1;
-  const hay=document.createElement('img');hay.className='milk-feed-hay';hay.src='img/svg/cow-food.svg?v=1.0.283';hay.alt='';host.append(hay);
+  const hay=document.createElement('img');hay.className='milk-feed-hay';hay.src='img/svg/cow-food.svg?v=1.0.301';hay.alt='';host.append(hay);
   const width=host.clientWidth,height=host.clientHeight;
   const button=q('.milk-live-produce').getBoundingClientRect();
   const counter=q('.milk-guide-stock').hidden?q('.milk-stock'):q('.milk-guide-stock');

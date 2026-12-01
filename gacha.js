@@ -2,6 +2,22 @@
 const GACHA_PRICE=100;
 const gachaPool=WARDROBE_CATEGORIES
  .flatMap(group=>group.items.filter(item=>item.id).map(item=>({...item,category:group.id,key:wardrobeItemKey(group.id,item.id)})));
+const GACHA_SUIT_GUARANTEE=4;
+const GACHA_PITY_KEY='sea-game-gacha-suit-pity-v1';
+function readGachaSuitMisses(){
+ try{const value=JSON.parse(localStorage.getItem(GACHA_PITY_KEY));return Number.isInteger(value)&&value>=0&&value<GACHA_SUIT_GUARANTEE?value:0}catch{return 0}
+}
+function selectGachaReward(pool,misses,random=Math.random){
+ const guaranteed=misses>=GACHA_SUIT_GUARANTEE-1;
+ let candidates=guaranteed?pool.filter(item=>item.category==='suit'):pool;
+ // The gift prefers unowned items, but a suit guarantee must still hold.
+ if(guaranteed&&!candidates.length)candidates=gachaPool.filter(item=>item.category==='suit');
+ const item=candidates[Math.floor(random()*candidates.length)];
+ return {item,guaranteed,before:misses,misses:item.category==='suit'?0:misses+1};
+}
+function commitGachaSuitPity(result){
+ try{localStorage.setItem(GACHA_PITY_KEY,JSON.stringify(result.misses))}catch{}
+}
 const gachaCopy=(zh,ja,en)=>GameI18n.language==='ja'?ja:GameI18n.language==='en'?en:zh;
 let gachaStage='machine',gachaReward=null,gachaRevealTimer=0,gachaSpinTimer=0;
 const GACHA_OPEN_DURATION=850;
@@ -24,14 +40,24 @@ function openGacha(){
  renderGacha();if(!$('gachaDialog').open)$('gachaDialog').showModal();
 }
 function closeGacha(){
+ if(window.PresentTutorial&&!PresentTutorial.canClose())return;
  clearTimeout(gachaRevealTimer);clearTimeout(gachaSpinTimer);
  if(gachaStage==='spinning')gachaStage='capsule';
  if(gachaStage==='opening')gachaStage='result';
- $('gachaDialog').close();$('wardrobeGacha').focus({preventScroll:true});
+ $('gachaDialog').close();
+ const returnTarget=wardrobeOpen?$('wardrobeGacha'):previewFarm==='milk'?document.querySelector('.milk-wardrobe-entry'):$('openGacha');
+ returnTarget?.focus({preventScroll:true});
 }
 function setGachaButtonArt(button,asset,label){
  button.setAttribute('aria-label',label);
- setActionArt(button,asset+'?v=1.0.283',false);
+ setActionArt(button,asset+'?v=1.0.301',false);
+}
+// Suit thumbnails show the complete dressed Sakajin; accessories keep their own art.
+function renderGachaRewardArt(item){
+ const image=$('gachaItemArt');
+ image.parentElement.classList.toggle('gacha-skin-swatch',item.category==='skin');
+ if(image.getAttribute('src')!==item.icon)image.src=item.icon;
+ image.alt=item.name;
 }
 function renderGacha(){
  const spinning=gachaStage==='spinning',machine=gachaStage==='machine',capsule=gachaStage==='capsule',result=gachaStage==='result',opening=gachaStage==='opening';
@@ -43,41 +69,53 @@ function renderGacha(){
  setText($('gachaBalance'),number(wardrobeWallet().coins));
  const color=state.gachaColor||0;
  for(const [el,file] of [[$('gachaEjected'),`capsule-${color}`],[$('gachaCapsuleButton').querySelector('img'),`capsule-${color}`],[$('gachaCapsuleTop'),`capsule-top-${color}`],[$('gachaCapsuleBottom'),`capsule-bottom-${color}`]]){
-  const src=`img/gacha/${file}.svg?v=1.0.283`;if(el.getAttribute('src')!==src)el.src=src;
+  const src=`img/gacha/${file}.svg?v=1.0.301`;if(el.getAttribute('src')!==src)el.src=src;
  }
- setText($('gachaPrice'),gachaCopy('每次 100 金币 · 服装等概率抽取','1回100コイン・各アイテム同確率','100 coins per draw · equal odds'));
+ setText($('gachaPrice'),gachaCopy('每次 100 金幣 · 最多四抽必有套裝','1回100コイン・4回以内にスーツ確定','100 coins per draw · a suit within 4 draws'));
  $('gachaMachineRig').hidden=!(machine||spinning);$('gachaEjected').hidden=!spinning;$('gachaCapsuleButton').hidden=!capsule;$('gachaResult').hidden=!(result||opening);
- $('gachaWear').disabled=opening;$('gachaAgain').disabled=opening;
+ $('gachaWear').disabled=opening;$('gachaAgain').disabled=opening||!enough;
  $('gachaDraw').hidden=!(machine||spinning);$('gachaDraw').disabled=spinning||!enough||!gachaPool.length;
- setGachaButtonArt($('gachaDraw'),`img/gacha/draw-${enough?'ready':'disabled'}.svg`,spinning?gachaCopy('转动中…','まわしています…','Spinning…'):enough?gachaCopy('转动扭蛋！','ガチャを回す！','Draw!'):gachaCopy('金币不足','コインが足りません','Not enough coins'));
+ setGachaButtonArt($('gachaDraw'),`img/gacha/draw-${enough&&!spinning?'ready':'disabled'}.svg`,spinning?gachaCopy('转动中…','まわしています…','Spinning…'):enough?gachaCopy('转动扭蛋！','ガチャを回す！','Draw!'):gachaCopy('金币不足','コインが足りません','Not enough coins'));
  setText($('gachaHint'),spinning?gachaCopy('胶囊正在滚出来！','カプセルが出てくるよ！','Here comes your capsule!'):machine?gachaCopy('抽到的服装会永久解锁。可能抽到重复服装。','アイテムはコレクションに追加。同じ物が出る場合があります。','Items join your permanent collection. Duplicates are possible.'):capsule?gachaCopy('点击胶囊，看看抽到了什么！','カプセルをタップして開けよう！','Tap the capsule to open it!'):gachaCopy('已解锁并加入收藏','コレクションに追加しました','Added to your permanent collection'));
  $('gachaCapsuleButton').setAttribute('aria-label',gachaCopy('打开胶囊','カプセルを開ける','Open capsule'));
  setGachaButtonArt($('gachaWear'),'img/gacha/wear-button.svg',gachaCopy('立即穿上！','すぐ着る！','Wear now!'));
- setText($('gachaAgain'),gachaCopy('再抽一次','もう一回','Draw again'));
+ setGachaButtonArt($('gachaAgain'),'img/gacha/again-button.svg',gachaCopy('再抽一次','も一度回す','Draw again'));
+ $('gachaAgain').title=enough?'':gachaCopy('金币不足（需要100）','コインが足りません（100コイン必要）','Not enough coins (100 required)');
  setGachaButtonArt($('gachaClose'),'img/closet/back-button.svg',gachaCopy('返回衣橱','クローゼットに戻る','Back to closet'));
  if((result||opening)&&gachaReward){
-  if($('gachaItemArt').getAttribute('src')!==gachaReward.icon)$('gachaItemArt').src=gachaReward.icon;
+  renderGachaRewardArt(gachaReward);
   setText($('gachaItemName'),gachaReward.name);
   $('gachaNew').dataset.rarity=gachaReward.rarity;
   setText($('gachaNew'),gachaReward.rarity+' · '+(gachaReward.isNew?gachaCopy('新服装！','NEW!','New item!'):gachaCopy('已拥有的服装','持っているアイテム','Already collected')));
  }
+ window.PresentTutorial?.render();
 }
 function drawGacha(){
- if(gachaStage!=='machine'||!$('gachaDialog').open)return;
+ if(gachaStage!=='machine'||!$('gachaDialog').open||window.PresentTutorial&&!PresentTutorial.canDraw())return;
  normalizeGacha();
- if(wardrobeWallet().coins<GACHA_PRICE||!gachaPool.length){renderGacha();return}
- const item=gachaPool[Math.floor(Math.random()*gachaPool.length)];
+ const gift=window.PresentTutorial?.freeDrawAvailable();
+ if(!gift&&wardrobeWallet().coins<GACHA_PRICE||!gachaPool.length){renderGacha();return}
+ const giftPool=gift?gachaPool.filter(item=>item.category!=='skin'):gachaPool;
+ const unseen=gift?giftPool.filter(item=>!isWardrobeItemUnlocked(item.category,item.id)):[];
+ const pool=unseen.length?unseen:giftPool;
+ const previewGift=window.PresentTutorial?.isDemo();
+ const result=selectGachaReward(pool,previewGift?0:readGachaSuitMisses());
+ const item=result.item;
  // Commit payment and reward together before allowing another input.
- wardrobeWallet().coins-=GACHA_PRICE;state.draws++;state.gachaPending=item.key;state.gachaColor=Math.floor(Math.random()*8);
+ if(!gift)wardrobeWallet().coins-=GACHA_PRICE;
+ if(!previewGift)commitGachaSuitPity(result);
+ state.draws++;state.gachaPending=item.key;state.gachaColor=gift?0:Math.floor(Math.random()*8);
+ if(gift)PresentTutorial.onDraw(item);
  gachaReward=item;stopCapsuleOpenSound();playGachaMechanicalSound();
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  gachaStage=reduced?'capsule':'spinning';save();render();renderWardrobeWallet();renderGacha();
+ if(reduced)window.PresentTutorial?.onCapsule();
  clearTimeout(gachaSpinTimer);
  if(!reduced){
   const pending=state.gachaPending;
   gachaSpinTimer=setTimeout(()=>{
    if(gachaStage!=='spinning'||state.gachaPending!==pending)return;
-   gachaStage='capsule';renderGacha();
+   gachaStage='capsule';renderGacha();window.PresentTutorial?.onCapsule();
   },GACHA_SPIN_DURATION);
  }
 }
@@ -90,7 +128,7 @@ function revealGacha(){
  unlockWardrobeItem(item.category,item.id);
  if(isNew)markGachaCategoryNew(item.category);
  gachaReward={...item,isNew};state.gachaPending=null;gachaStage=matchMedia('(prefers-reduced-motion: reduce)').matches?'result':'opening';
- wardrobeSelected=item.key;save();renderWardrobe();renderGacha();
+ wardrobeSelected=item.key;save();renderWardrobe();renderGacha();window.PresentTutorial?.onReveal();
  clearTimeout(gachaRevealTimer);
  if(gachaStage==='opening')gachaRevealTimer=setTimeout(()=>{
   if(gachaStage!=='opening')return;gachaStage='result';renderGacha();
@@ -113,7 +151,10 @@ function wearGacha(){
 }
 $('wardrobeGacha').onclick=openGacha;$('gachaClose').onclick=closeGacha;
 $('gachaDraw').onclick=drawGacha;$('gachaCapsuleButton').onclick=revealGacha;$('gachaWear').onclick=wearGacha;
-$('gachaAgain').onclick=()=>{gachaStage='machine';gachaReward=null;renderGacha()};
+$('gachaAgain').onclick=()=>{
+ if(gachaStage!=='result'||wardrobeWallet().coins<GACHA_PRICE||$('gachaDialog').classList.contains('present-tutorial'))return;
+ gachaStage='machine';gachaReward=null;renderGacha();$('gachaDraw').focus({preventScroll:true});
+};
 $('gachaDialog').addEventListener('close',()=>{stopGachaMechanicalSound();stopCapsuleOpenSound()});
 $('gachaDialog').addEventListener('cancel',event=>{event.preventDefault();closeGacha()});
 normalizeGacha();
