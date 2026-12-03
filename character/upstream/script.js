@@ -158,7 +158,7 @@ const decorationCatalog = {
     { id: 'flesh', name: '肉色皮肤1', icon: './svg/flesh-skin.svg' },
     { id: 'clown', name: '小丑皮肤', icon: './svg/clown-skin.svg' },
     { id: 'alien', name: '外星皮肤', icon: './svg/alien-skin.svg' }],
-  suit: [{id:'orange-juice-suit',name:'橙汁饮料套装',icon:'./svg/orange-juice-suit.svg',pieces:{skin:'olive-color-skin',outerwear:'drink-cup',pants:'white-boxers'}},{id:'warrior-suit',name:'战士套装',icon:'./svg/warrior-suit.svg',pieces:{helmet:'black-spiky-hair',skin:'muscle-tan',pants:'black-gray-sweatpants',shoes:'batfish-boots',cape:'greatsword'}},{id:'ronin-suit',name:'浪客套装',icon:'./svg/ronin-suit.svg',pieces:{skin:'muscle-tan',helmet:'triangle-straw-hat',neck:'small-red-scarf',outerwear:'ronin-shirt',pants:'black-red-sweatpants',shoes:'ninja-worker-boots',cape:'paired-swords'}},{id:'ninja-suit',name:'忍者套装',icon:'./svg/ninja-suit.svg',pieces:{skin:'flesh-3',helmet:'ninja-hood',outerwear:'ninja-shirt',pants:'ninja-sweatpants',shoes:'ninja-worker-boots',cape:'dual-swords'}},{id:'monk-suit',name:'僧人套装',icon:'./svg/monk-suit.svg',pieces:{skin:'flesh-3',helmet:'lotus-hat',neck:'prayer-beads',outerwear:'monk-robe',pants:'white-loose-wide-trousers',shoes:'brown-shoes'}},{id:'walker-suit',name:'行者套装',icon:'./svg/walker-suit.svg',pieces:{skin:'monkey',helmet:'golden-circlet',neck:'small-blue-scarf',outerwear:'walker-shirt',pants:'walker-sweatpants',shoes:'black-worker-boots'}},{id:'chef-suit',name:'厨师套装',icon:'./svg/chef-suit.svg',pieces:{skin:'flesh-3',helmet:'chef-hat',outerwear:'white-chef-jacket',pants:'white-sweatpants',shoes:'gray-plain-shoes'}},{id:'gyaru-suit',name:'辣妹套装',icon:'./svg/gyaru-suit.svg',pieces:{skin:'gyaru',helmet:'yellow-bow-hair',shirt:'pink-heart-bra',pants:'pink-polka-boxers',shoes:'striped-long-socks-shoes'}},{id:'farmer-suit',name:'农夫套装',defaultSkin:true,icon:'./svg/farmer-suit.svg',pieces:{neck:'scarf',pants:'jumpsuit'}},{id:'fisher-suit',name:'渔人套装',icon:'./svg/fisher-suit.svg',pieces:{skin:'blue-color-skin',helmet:'yellow-hat',outerwear:'green-vest',shoes:'brown-worker-boots',pants:'worker-trousers'}},{id:'working-fish-suit',name:'工鱼套装',icon:'./svg/working-fish-suit.svg',pieces:{skin:'cyan-color-skin',pants:'navy-jumpsuit',shirt:'red-cropped-tee-2'}},{id:'beach-suit',name:'海滩套装',icon:'./svg/beach-suit.svg',pieces:{skin:'flesh-4',shirt:'shell-top',pants:'green-ultra-shorts'}},{id:'streaker-suit',name:'裸奔套装',icon:'./svg/streaker-suit.svg',pieces:{skin:'lipstick-fish',helmet:'pink-ribbon-hair',shirt:'mosaic-top',pants:'mosaic-pants'}},{id:'angel-suit',name:'天使套装',icon:'./svg/angel-suit.svg',pieces:{skin:'flesh-8',helmet:'angel-halo',shirt:'angel-vest',pants:'white-loose-wide-trousers',cape:'angel-wings'}},{id:'astronaut-suit',name:'宇航员套装',icon:'./svg/astronaut-suit.svg',pieces:{helmet:'space-helmet',outerwear:'space-shirt',pants:'space-trousers',shoes:'orange-shoes',gloves:'space-gloves'}},{id:'topknot-suit',name:'小辫子男套装',icon:'./svg/topknot-suit.svg',pieces:{skin:'flesh-6',helmet:'topknot-hair',shirt:'white-tie-shirt',outerwear:'charcoal-blazer',pants:'dark-gray-slight-wide-trousers',shoes:'colorblock-shoes'}},{id:'makima-suit',name:'马奇马套装',icon:'./svg/makima-suit.svg',pieces:{skin:'hypnotic',helmet:'long-braid-hair',shirt:'white-tie-shirt',pants:'dark-gray-slight-wide-trousers',shoes:'brown-shoes'}},{id:'secondary-suit',name:'中学生套装',icon:'./svg/secondary-suit.svg',pieces:{skin:'flesh-5',helmet:'secondary-hat',outerwear:'secondary-jacket',pants:'black-slight-wide-trousers',shoes:'brown-shoes'}},{id:'student-suit',name:'小学生套装',icon:'./svg/student-suit.svg',pieces:{skin:'flesh-4',helmet:'student-hat',outerwear:'student-jacket',pants:'student-shorts',shoes:'student-long-socks-shoes'}},{id:'blue-worker-suit',name:'蓝色工人套装',icon:'./svg/blue-worker-suit.svg',pieces:{skin:'flesh-3',helmet:'white-worker-helmet',outerwear:'blue-worker-jacket',pants:'blue-worker-trousers',shoes:'gray-worker-boots'}},{id:'worker-suit',name:'橙色工人套装',icon:'./svg/worker-suit.svg',pieces:{skin:'flesh-3',helmet:'worker-helmet',outerwear:'worker-jacket',pants:'worker-trousers',shoes:'worker-boots'}},{id:'kappa-suit',name:'河童套装',icon:'./svg/kappa-suit.svg',pieces:{skin:'kappa',helmet:'kappa-hair',cape:'kappa-shell'}},{id:'jobs-suit',name:'乔布斯套装',icon:'./svg/jobs-suit.svg',pieces:{skin:'flesh-2',helmet:'round-glasses',shirt:'black-turtleneck-tee',pants:'jobs-gradient-jeans',shoes:'gray-sneakers'}},{id:'clown-suit',name:'小丑鱼人套装',icon:'./svg/clown-suit.svg',
+  suit: [{id:'coffee-cup-suit',name:'咖啡杯套装',icon:'./svg/coffee-cup-suit.svg',pieces:{skin:'purple-color-skin',outerwear:'coffee-cup',pants:'pink-shorts',shoes:'navy-sandals'}},{id:'bread-suit',name:'面包套装',icon:'./svg/bread-suit.svg',pieces:{skin:'flesh-7',outerwear:'bread-coat',pants:'white-briefs',shirt:'yellow-tee',shoes:'tricolor-long-socks-shoes'}},{id:'pizza-suit',name:'披萨套装',icon:'./svg/pizza-suit.svg',pieces:{skin:'green-color-skin',helmet:'white-baseball-cap',pants:'denim-jeans',cape:'pizza'}},{id:'orange-juice-suit',name:'橙汁饮料套装',icon:'./svg/orange-juice-suit.svg',pieces:{skin:'olive-color-skin',outerwear:'drink-cup',pants:'white-boxers'}},{id:'warrior-suit',name:'战士套装',icon:'./svg/warrior-suit.svg',pieces:{helmet:'black-spiky-hair',skin:'muscle-tan',pants:'black-gray-sweatpants',shoes:'batfish-boots',cape:'greatsword'}},{id:'ronin-suit',name:'浪客套装',icon:'./svg/ronin-suit.svg',pieces:{skin:'muscle-tan',helmet:'triangle-straw-hat',neck:'small-red-scarf',outerwear:'ronin-shirt',pants:'black-red-sweatpants',shoes:'ninja-worker-boots',cape:'paired-swords'}},{id:'ninja-suit',name:'忍者套装',icon:'./svg/ninja-suit.svg',pieces:{skin:'flesh-3',helmet:'ninja-hood',outerwear:'ninja-shirt',pants:'ninja-sweatpants',shoes:'ninja-worker-boots',cape:'dual-swords'}},{id:'monk-suit',name:'僧人套装',icon:'./svg/monk-suit.svg',pieces:{skin:'flesh-3',helmet:'lotus-hat',neck:'prayer-beads',outerwear:'monk-robe',pants:'white-loose-wide-trousers',shoes:'brown-shoes'}},{id:'walker-suit',name:'行者套装',icon:'./svg/walker-suit.svg',pieces:{skin:'monkey',helmet:'golden-circlet',neck:'small-blue-scarf',outerwear:'walker-shirt',pants:'walker-sweatpants',shoes:'black-worker-boots'}},{id:'chef-suit',name:'厨师套装',icon:'./svg/chef-suit.svg',pieces:{skin:'flesh-3',helmet:'chef-hat',outerwear:'white-chef-jacket',pants:'white-sweatpants',shoes:'gray-plain-shoes'}},{id:'gyaru-suit',name:'辣妹套装',icon:'./svg/gyaru-suit.svg',pieces:{skin:'gyaru',helmet:'yellow-bow-hair',shirt:'pink-heart-bra',pants:'pink-polka-boxers',shoes:'striped-long-socks-shoes'}},{id:'farmer-suit',name:'农夫套装',defaultSkin:true,icon:'./svg/farmer-suit.svg',pieces:{neck:'scarf',pants:'jumpsuit'}},{id:'fisher-suit',name:'渔人套装',icon:'./svg/fisher-suit.svg',pieces:{skin:'blue-color-skin',helmet:'yellow-hat',outerwear:'green-vest',shoes:'brown-worker-boots',pants:'worker-trousers'}},{id:'working-fish-suit',name:'工鱼套装',icon:'./svg/working-fish-suit.svg',pieces:{skin:'cyan-color-skin',pants:'navy-jumpsuit',shirt:'red-cropped-tee-2'}},{id:'beach-suit',name:'海滩套装',icon:'./svg/beach-suit.svg',pieces:{skin:'flesh-4',shirt:'shell-top',pants:'green-ultra-shorts'}},{id:'streaker-suit',name:'裸奔套装',icon:'./svg/streaker-suit.svg',pieces:{skin:'lipstick-fish',helmet:'pink-ribbon-hair',shirt:'mosaic-top',pants:'mosaic-pants'}},{id:'angel-suit',name:'天使套装',icon:'./svg/angel-suit.svg',pieces:{skin:'flesh-8',helmet:'angel-halo',shirt:'angel-vest',pants:'white-loose-wide-trousers',cape:'angel-wings'}},{id:'astronaut-suit',name:'宇航员套装',icon:'./svg/astronaut-suit.svg',pieces:{helmet:'space-helmet',outerwear:'space-shirt',pants:'space-trousers',shoes:'orange-shoes',gloves:'space-gloves'}},{id:'topknot-suit',name:'小辫子男套装',icon:'./svg/topknot-suit.svg',pieces:{skin:'flesh-6',helmet:'topknot-hair',shirt:'white-tie-shirt',outerwear:'charcoal-blazer',pants:'dark-gray-slight-wide-trousers',shoes:'colorblock-shoes'}},{id:'makima-suit',name:'马奇马套装',icon:'./svg/makima-suit.svg',pieces:{skin:'hypnotic',helmet:'long-braid-hair',shirt:'white-tie-shirt',pants:'dark-gray-slight-wide-trousers',shoes:'brown-shoes'}},{id:'secondary-suit',name:'中学生套装',icon:'./svg/secondary-suit.svg',pieces:{skin:'flesh-5',helmet:'secondary-hat',outerwear:'secondary-jacket',pants:'black-slight-wide-trousers',shoes:'brown-shoes'}},{id:'student-suit',name:'小学生套装',icon:'./svg/student-suit.svg',pieces:{skin:'flesh-4',helmet:'student-hat',outerwear:'student-jacket',pants:'student-shorts',shoes:'student-long-socks-shoes'}},{id:'blue-worker-suit',name:'蓝色工人套装',icon:'./svg/blue-worker-suit.svg',pieces:{skin:'flesh-3',helmet:'white-worker-helmet',outerwear:'blue-worker-jacket',pants:'blue-worker-trousers',shoes:'gray-worker-boots'}},{id:'worker-suit',name:'橙色工人套装',icon:'./svg/worker-suit.svg',pieces:{skin:'flesh-3',helmet:'worker-helmet',outerwear:'worker-jacket',pants:'worker-trousers',shoes:'worker-boots'}},{id:'kappa-suit',name:'河童套装',icon:'./svg/kappa-suit.svg',pieces:{skin:'kappa',helmet:'kappa-hair',cape:'kappa-shell'}},{id:'jobs-suit',name:'乔布斯套装',icon:'./svg/jobs-suit.svg',pieces:{skin:'flesh-2',helmet:'round-glasses',shirt:'black-turtleneck-tee',pants:'jobs-gradient-jeans',shoes:'gray-sneakers'}},{id:'clown-suit',name:'小丑鱼人套装',icon:'./svg/clown-suit.svg',
     pieces:{skin:'clown',helmet:'party-hat'}},
     {id:'shark-suit',name:'鲨鱼人套装',icon:'./svg/shark-suit.svg',
     pieces:{skin:'flesh',helmet:'shark-hood',pants:'black-shorts'}},
@@ -216,7 +216,7 @@ const decorationCatalog = {
     ...Object.entries(workwearVariants).map(([id,item])=>({id,name:item.name,icon:`./svg/${id}.svg`,sleeveless:true})),
     { id: 'loose-wide-pants', name: '几何拼贴阔腿裤', icon: './svg/loose-wide-pants.svg' },
   ],
-  outerwear: [{id:'drink-cup',name:'饮料杯外套',icon:'./svg/drink-cup.svg',sleeveless:true},{id:'ronin-shirt',name:'深蓝行者外套',icon:'./svg/ronin-shirt.svg'},{id:'ninja-shirt',name:'忍者上衣',icon:'./svg/ninja-shirt.svg'},{id:'monk-robe',name:'袈裟上衣',icon:'./svg/monk-robe.svg'},{id:'walker-shirt',name:'行者上衣',icon:'./svg/walker-shirt.svg'},{id:'white-chef-jacket',name:'白色厨师上衣',icon:'./svg/white-chef-jacket.svg'},...Object.entries(swimRingVariants).map(([id,v])=>({id,name:v.name,icon:'./svg/'+id+'.svg'})),{id:'space-shirt',name:'宇航配色宽松卫衣',icon:'./svg/space-shirt.svg'},{id:'charcoal-blazer',name:'深灰西装外套',icon:'./svg/charcoal-blazer.svg'},
+  outerwear: [{id:'coffee-cup',name:'咖啡杯外套',icon:'./svg/coffee-cup.svg',sleeveless:true},{id:'bread-coat',name:'面包外套',icon:'./svg/bread-coat.svg',sleeveless:true},{id:'drink-cup',name:'饮料杯外套',icon:'./svg/drink-cup.svg',sleeveless:true},{id:'ronin-shirt',name:'深蓝行者外套',icon:'./svg/ronin-shirt.svg'},{id:'ninja-shirt',name:'忍者上衣',icon:'./svg/ninja-shirt.svg'},{id:'monk-robe',name:'袈裟上衣',icon:'./svg/monk-robe.svg'},{id:'walker-shirt',name:'行者上衣',icon:'./svg/walker-shirt.svg'},{id:'white-chef-jacket',name:'白色厨师上衣',icon:'./svg/white-chef-jacket.svg'},...Object.entries(swimRingVariants).map(([id,v])=>({id,name:v.name,icon:'./svg/'+id+'.svg'})),{id:'space-shirt',name:'宇航配色宽松卫衣',icon:'./svg/space-shirt.svg'},{id:'charcoal-blazer',name:'深灰西装外套',icon:'./svg/charcoal-blazer.svg'},
     {id:'secondary-jacket',name:'中学生外套',icon:'./svg/secondary-jacket.svg'},
     {id:'student-jacket',name:'小学生外套',icon:'./svg/student-jacket.svg'},
     {id:'blue-worker-jacket',name:'深蓝反光工人外套',icon:'./svg/blue-worker-jacket.svg'},{id:'worker-jacket',name:'橙色反光工人外套',icon:'./svg/worker-jacket.svg'},
@@ -233,7 +233,7 @@ const decorationCatalog = {
     { id: 'brown-boots', name: '棕色长靴', icon: './svg/brown-boots.svg' },
     { id: 'dark-boots', name: '深棕色长靴', icon: './svg/dark-boots.svg' },
   ],
-  cape: [{id:'gourd',name:'葫芦',icon:'./svg/gourd.svg'},{id:'paired-swords',name:'佩剑',icon:'./svg/paired-swords.svg'},...Object.entries(angelWingVariants).map(([id,v])=>({id,name:v.name,icon:'./svg/'+id+'.svg'})),{id:'dual-swords',name:'双刀',icon:'./svg/dual-swords.svg'},{id:'greatsword',name:'大剑',icon:'./svg/greatsword.svg'},{id:'kappa-shell',name:'河童龟壳',icon:'./svg/kappa-shell.svg'},{id:'crimson-cape',name:'绯红披风',icon:'./svg/crimson-cape.svg'},
+  cape: [{id:'pizza',name:'披萨',icon:'./svg/pizza.svg'},{id:'gourd',name:'葫芦',icon:'./svg/gourd.svg'},{id:'paired-swords',name:'佩剑',icon:'./svg/paired-swords.svg'},...Object.entries(angelWingVariants).map(([id,v])=>({id,name:v.name,icon:'./svg/'+id+'.svg'})),{id:'dual-swords',name:'双刀',icon:'./svg/dual-swords.svg'},{id:'greatsword',name:'大剑',icon:'./svg/greatsword.svg'},{id:'kappa-shell',name:'河童龟壳',icon:'./svg/kappa-shell.svg'},{id:'crimson-cape',name:'绯红披风',icon:'./svg/crimson-cape.svg'},
     {id:'charcoal-cape',name:'漆黑披风',icon:'./svg/charcoal-cape.svg'},
     {id:'azure-cape',name:'湛蓝披风',icon:'./svg/azure-cape.svg'},
     {id:'solid-gold-cape',name:'纯色金披风',icon:'./svg/solid-gold-cape.svg'},
@@ -2088,8 +2088,51 @@ function drinkCupMarkup(warp,front,prefix='drink-cup'){
  +`<g clip-path="url(#${prefix}-rim)">`+render(drinkCupSpecs.rim)+'</g>';
 }
 
+// Group 712's toast silhouette, positioned against the editor's eye landmark.
+const breadCoatCrust='M88.7242 104.433L20.2427 104.433L16.0588 42.8856C8.96072 38.8816 -4.19009 28.4406 2.2069 18.5915C16.6526 -3.64982 109.38 3.63739 114.948 17.1887C120.164 29.8831 108.527 40.7793 100.883 44.4194L100.883 93.6794L88.7242 104.433Z';
+const breadCoatCrumb='M84.1249 101.093L23.7808 101.093L19.8879 41.7224C13.5614 38.1537 2.56309 29.5563 9.18148 23.7164C17.4545 16.4165 84.1249 15.4434 94.3446 23.7164C102.52 30.3348 90.938 38.4781 84.1249 41.7224L84.1249 101.093Z';
+function isCostumeOuterwear(id){
+ return id==='drink-cup'||id==='coffee-cup'||id==='bread-coat';
+}
+function breadCoatMarkup(warp,front,prefix){
+ const path=source=>torsoGarmentPath(transformPath(source,(x,y)=>({x:x-5.9839,y:y+10.5386})),warp);
+ const ellipse=(cx,cy,rx,ry)=>transformPath(circleSource(0,0,1),(x,y)=>({x:cx+x*rx,y:cy+y*ry}));
+ const tag=(source,fill,stroke='none')=>`<path d="${path(source)}" fill="${fill}" stroke="${stroke}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const shell=tag(breadCoatCrust,'#BB3406','black')+tag(breadCoatCrumb,'#FFE2A8');
+ const opening=tag(ellipse(52.8374,41.1783,27.9287,4.78992),'#E1B96A');
+ if(!front)return shell+opening;
+ const clip=prefix+'-bread-front';
+ // Meet the two shoulder roots at their different heights, then cover the torso outline beneath them.
+ const region='M32.0885 45.9138C43 47.9 61.5 47.65 73.7113 44.508C75.8 49 77 56 77 65L77.5 108L28.5 108L29 65C29 56 30 50 32.0885 45.9138Z';
+ return `<defs><clipPath id="${clip}"><path d="${path(region)}"/></clipPath></defs><g clip-path="url(#${clip})">`
+  +shell
+  +tag(ellipse(34.5,53.9,3.81931,6.5),'#E1B96A')
+  +tag(ellipse(71.3,52.9,3.81931,6.5),'#E1B96A')+'</g>';
+}
+
+// Group 721's mug and coffee surface, aligned to the editor's eye landmark.
+const coffeeCupShell='M49.6074 27.1511C64.7689 26.8995 94.4284 29.9137 94.9287 33.1951C95.4281 36.4765 94.6816 39.9783 94.6816 39.9783C103.254 39.4823 119.94 43.3201 117.729 61.8542C115.519 80.3885 97.1827 79.7674 89.46 78.2087C89.0348 79.2028 88.0693 90.4228 84.8389 100.114C69.5348 106.915 20.0627 102.903 14.749 100.99C9.43536 99.0749 1.14566 39.9066 2.20801 34.8035C3.27077 29.7023 18.3624 26.9384 49.6074 27.1511ZM90.7148 68.3494C95.7559 69.2106 106.278 69.0785 108.041 61.6619C110.305 52.1378 99.3774 50.4404 93.7539 50.1111L90.7148 68.3494Z';
+const coffeeCupSurface='M9.84222 36.4542C21.9543 32.4787 79.5973 32.6443 88.207 37.448C86.8938 47.8837 3.56741 44.5708 9.84222 36.4542Z';
+function coffeeCupMarkup(warp,front,prefix){
+ const path=source=>torsoGarmentPath(transformPath(source,(x,y)=>({x,y:y+10.5386})),warp);
+ const tag=(source,fill,stroke='none')=>`<path d="${path(source)}" fill="${fill}" stroke="${stroke}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const shell=tag(coffeeCupShell,'#F0F0F0','black');
+ if(!front)return shell+tag(coffeeCupSurface,'#473131');
+ // The top edge tracks the lower coffee curve through the head. The mug handle stays behind the character.
+ const region='M25.7204 42.4773C38.1142 44.0041 55.2563 44.4813 68.4539 43.456C70.3 48 71.4 55 71.6 63L72.5 106L22.5 106L23 63C23.2 55 23.9 48 25.7204 42.4773Z';
+ const clip=prefix+'-coffee-front';
+ const armholes=[27.6,66.4].map((x,i)=>tag(
+  transformPath(circleSource(0,0,1),(u,v)=>({x:x+u*4.1,y:51.5-i+v*6.5})),
+  '#B8ADAA'
+ )).join('');
+ return `<defs><clipPath id="${clip}"><path d="${path(region)}"/></clipPath></defs><g clip-path="url(#${clip})">`
+  +shell+armholes+'</g>';
+}
+
 function swimRingMarkup(warp,id=selectedDecorations.outerwear,front=false,prefix='swim-ring'){
  if(id==='drink-cup')return drinkCupMarkup(warp,front,prefix);
+ if(id==='coffee-cup')return coffeeCupMarkup(warp,front,prefix);
+ if(id==='bread-coat')return breadCoatMarkup(warp,front,prefix);
  const variant=swimRingVariants[id];if(!variant)return '';
  const path=source=>torsoGarmentPath(source,warp);
  const duck=id==='duck-swim-ring',clip=prefix+(front?'-front':'-back');
@@ -2978,7 +3021,44 @@ const pairedSwordParts=[{"key": "pairedSword0", "category": "cape", "id": "paire
 const angelWingSource='M31 62C20 54 -1 50 -16 54C-26 59 -7 67 5 68C-13 70 -9 79 10 76C-5 86 0 94 18 84C27 79 31 70 31 62Z';
 const angelWingParts=[angelWingSource,transformPath(angelWingSource,(x,y)=>({x:94-x,y}))].map((source,i)=>({key:'angelWing'+i,source,category:'cape',id:'angel-wings',fill:'#FAFAF7',stroke:'#A6B8C8',outline:true}));
 const gourdParts=[{"key": "gourdBody", "source": "M36.6908 32.5726C50.4593 21.0857 70.9331 22.9355 82.4202 36.704C88.4794 43.9667 90.8257 53.0946 89.6715 61.7856L90.6124 62.9134C103.938 61.2329 117.815 66.1654 127.059 77.2443C141.484 94.5342 139.161 120.245 121.872 134.67C104.582 149.095 78.8709 146.773 64.4457 129.483C55.202 118.403 52.8351 103.866 56.8773 91.0562L55.9389 89.9315C47.1809 89.5103 38.62 85.5661 32.56 78.3028C21.0728 64.5342 22.9222 44.0598 36.6908 32.5726Z", "fill": "#E99D63", "outline": true}, {"key": "gourdBand", "source": "M55.2553 89.8926L89.7557 61.1061L92.1 63.91L57.6 92.7Z", "fill": "#912727", "outline": true}, {"key": "gourdDetail2", "source": "M30.4835 33.3571L39.1455 26.1303L41.9317 29.4698L33.2697 36.6966L30.4835 33.3571Z", "fill": "#E99D63", "outline": true, "strokeWidth": 1.0}, {"key": "gourdDetail3", "source": "M27.5812 29.8783L36.2432 22.6516L39.0293 25.991L30.3674 33.2178L27.5812 29.8783Z", "fill": "#E99D63", "outline": true, "strokeWidth": 1.0}, {"key": "gourdDetail4", "source": "M114.258 129.413C118.965 129.45 122.654 127.92 123.91 127.151", "fill": "none", "outline": true, "strokeWidth": 0.7}, {"key": "gourdDetail5", "source": "M121.293 123.956C120.158 128.525 117.76 131.717 116.703 132.742", "fill": "none", "outline": true, "strokeWidth": 0.7}].map(spec=>({...spec,category:'cape',id:'gourd',source:reference595Path(spec.source)}));
+// Group 719's pizza and toppings, aligned to the editor's eye landmark.
+function pizzaSpeck(cx,cy){
+ const angle=81.8937*Math.PI/180,cos=Math.cos(angle),sin=Math.sin(angle);
+ return transformPath(circleSource(0,0,1),(x,y)=>({
+  x:cx+1.13777*x*cos-1.2538*y*sin,
+  y:cy+1.13777*x*sin+1.2538*y*cos
+ }));
+}
+const pizzaParts=[
+ ["M8.07693 47.2901C4.46291 44.5773 -1.92142 38.2781 1.45402 34.7846C4.73112 33.0562 9.36261 33.6582 13.0533 33.1325C16.744 32.6068 97.8607 28.0466 135.218 25.9533C139.786 51.9842 117.688 122.036 112.024 122.843C106.359 123.649 8.07693 47.2901 8.07693 47.2901Z",'#FAE280',true],
+ ["M82.8852 59.167C75.5915 54.8226 78.0232 40.6388 82.0505 36.6776C86.0777 32.7164 90.807 32.2438 94.7142 31.8595C99.5981 31.3792 105.446 31.6228 106.858 44.5562C108.269 57.4897 90.179 63.5114 82.8852 59.167Z",'#DA533D'],
+ ["M131.478 23.7808C135.84 22.754 146.345 21.0049 153.47 22.2244C156.514 25.9439 150.913 60.165 145.762 77.9849C140.612 95.8048 127.041 137.823 120.803 137.369C117.94 137.161 109.549 127.96 106 124.325C105.249 124.027 105.15 121.56 110.768 114.076C118.664 102.318 130.111 38.7099 130.155 35.8175C130.19 33.5035 131.052 26.8289 131.478 23.7808Z",'#F7A867',true],
+ ["M137.105 81.957C139.714 73.1327 145.175 53.8771 146.147 47.4484C146.049 46.7642 145.64 45.513 144.784 45.9816C143.929 46.4503 140.63 56.272 139.088 61.1243C138.162 66.7103 136.251 78.4038 136.015 80.4902C135.779 82.5766 136.643 82.3374 137.105 81.957Z",'#DD6241'],
+ ["M125.099 117.364C126.258 116.206 129.273 108.715 132.042 99.4949C131.393 99.5873 129.907 100.152 129.153 101.672C128.21 103.571 123.94 118.521 125.099 117.364Z",'#DD6241'],
+ ["M82.321 87.6984C78.7872 76.0867 95.1095 67.495 105.138 73.3775C107.867 74.451 113.219 79.0781 112.794 88.9979C112.262 101.398 98.6325 105.428 91.9942 104.285C85.356 103.141 85.8548 99.3101 82.321 87.6984Z",'#DA533D'],
+ ["M35.3691 40.8913C36.0509 33.7648 50.165 29.0413 59.1742 36.6709C60.6062 37.188 63.3879 39.8579 63.0594 46.4009C62.6488 54.5796 59.1521 57.2592 48.2572 59.9017C37.3622 62.5443 34.6872 48.0178 35.3691 40.8913Z",'#DA533D'],
+ [pizzaSpeck(94.0984,38.4516),'#AD423A'],
+ [pizzaSpeck(89.7224,43.9531),'#AD423A'],
+ [pizzaSpeck(96.8449,50.8188),'#AD423A'],
+ [pizzaSpeck(88.3396,52.0302),'#AD423A'],
+ [pizzaSpeck(105.076,81.5469),'#AD423A'],
+ [pizzaSpeck(94.3645,83.0727),'#AD423A'],
+ [pizzaSpeck(100.247,92.489),'#AD423A'],
+ [pizzaSpeck(93.9255,100.138),'#AD423A'],
+ [pizzaSpeck(53.9626,44.1684),'#AD423A'],
+ [pizzaSpeck(45.7741,52.8205),'#AD423A'],
+ [pizzaSpeck(43.6496,37.904),'#AD423A'],
+ ["M107.406 61.8563C109.173 60.7435 113.804 57.6926 118.197 54.3918C117.636 56.6755 116.024 61.4342 114.066 62.1994C112.108 62.9646 108.811 62.2895 107.406 61.8563Z",'#4A6940'],
+ ["M22.6134 46.5548C23.4262 45.0937 25.5057 41.1696 27.3218 37.1616C27.8059 38.9815 28.504 42.9439 27.4231 44.2343C26.3422 45.5248 23.7663 46.319 22.6134 46.5548Z",'#4A6940'],
+ ["M76.5863 65.2181C75.3199 64.6675 72.3656 61.7621 70.6798 54.5459C69.622 55.3147 67.6415 57.8 68.1814 61.5907C68.7213 65.3814 74.0096 65.5885 76.5863 65.2181Z",'#4A6940'],
+ ["M75.8058 35.509C74.8028 35.4685 69.3743 38.2276 69.4067 40.5174C69.4392 42.8071 75.6345 39.9084 75.8058 35.509Z",'#4A6940'],
+ ["M71.6593 86.2257C73.0607 85.2284 77.4765 76.9829 74.9967 74.8266C72.5168 72.6702 67.211 81.8413 71.6593 86.2257Z",'#4A6940'],
+].map(([source,fill,outline=false],index)=>({
+ key:'pizza'+index,category:'cape',id:'pizza',fill,outline,
+ source:transformPath(source,(x,y)=>({x:x-30.896,y:y+10.5386}))
+}));
 const ivorySpecs={
+ ...Object.fromEntries(pizzaParts.map(({key,...spec})=>[key,spec])),
  ...Object.fromEntries(gourdParts.map(({key,...spec})=>[key,spec])),
  ...Object.fromEntries(pairedSwordParts.map(({key,...spec})=>[key,spec])),
  ...Object.fromEntries(angelWingParts.map(({key,...spec})=>[key,spec])),
@@ -3006,6 +3086,7 @@ const ivorySpecs={
  capeFolds:{category:'cape',id:'crimson-cape',fill:'#801729',source:'M30 72L25 177L29 178Z M63 72L66 178L71 177Z'},
 };
 const capeStyles={
+ pizza:Object.fromEntries(pizzaParts.map(spec=>[spec.key,spec.fill])),
  gourd:Object.fromEntries(gourdParts.map(spec=>[spec.key,spec.fill])),
  'paired-swords':Object.fromEntries(pairedSwordParts.map(spec=>[spec.key,spec.fill])),
  ...Object.fromEntries(Object.entries(angelWingVariants).map(([id,v])=>[id,Object.fromEntries(angelWingParts.map(spec=>[spec.key,v.fill]))])),
@@ -3021,7 +3102,7 @@ const capeStyles={
   'solid-black-cape':{capeCloth:'#35383e'},
 };
 function backAccessoryPath(spec,warp){
- if(spec.id==='gourd'||spec.id==='paired-swords'||spec.id==='angel-wings'||spec.id==='greatsword'||spec.id==='dual-swords'){
+ if(spec.id==='pizza'||spec.id==='gourd'||spec.id==='paired-swords'||spec.id==='angel-wings'||spec.id==='greatsword'||spec.id==='dual-swords'){
   const point=(x,y)=>applyDragPose(warp(x,y,'body'),x,y,'body',warp);
   const anchor=point(47,80),right=point(57,80),dx=right.x-anchor.x,dy=right.y-anchor.y,length=Math.hypot(dx,dy)||1;
   return transformPath(spec.source,(x,y)=>({x:anchor.x+(x-47)*dx/length-(y-80)*dy/length,y:anchor.y+(x-47)*dy/length+(y-80)*dx/length}));
@@ -4012,7 +4093,7 @@ function updateArmOcclusion(shapes) {
       return sign*(alongX*dx+alongY*dy)/span>inward
         || (alongX*dy-alongY*dx)/span>above;
     });
-    armInFront[side]=selectedDecorations.outerwear==='drink-cup'||hasSleevelessOutfit()&&armRaised[side];
+    armInFront[side]=isCostumeOuterwear(selectedDecorations.outerwear)||hasSleevelessOutfit()&&armRaised[side];
   }
 }
 function updateLegOcclusion(shapes,warp) {
@@ -4077,7 +4158,7 @@ function updateLegOcclusion(shapes,warp) {
   }
 }
 function applyArmOcclusion(side,rootBlack,skinRoot,shortSleeve=false) {
-  if(selectedDecorations.outerwear==='drink-cup'){
+  if(isCostumeOuterwear(selectedDecorations.outerwear)){
     rootBlack.removeAttribute('mask');
     skinRoot.removeAttribute('mask');
     return;
@@ -6166,14 +6247,14 @@ function update() {
       handle.setAttribute('cy', clean(point.y));
     });
   }
-  const cupHidesShirt=selectedDecorations.outerwear==='drink-cup';
+  const costumeHidesShirt=isCostumeOuterwear(selectedDecorations.outerwear);
   const shirtSurfaces=[...innerTopKeys(),'shirtTop','teeNeck','teeTopLeft','teeTopRight',
     'jobsCollar','jobsCollarEdge','tieblade','tieknot',
     ...Object.keys(ivorySpecs).filter(key=>ivorySpecs[key].category==='shirt')];
   for(const key of shirtSurfaces){
     const node=garmentPaths[key];
     if(!node)continue;
-    node.classList.toggle('cup-hidden-shirt',cupHidesShirt);
+    node.classList.toggle('cup-hidden-shirt',costumeHidesShirt);
   }
   applyBaseGarmentPaint();
 }
@@ -6340,11 +6421,11 @@ function renderDecorationOptions() {
 }
 
 function applyDecorationSelection(category,value) {
-  if(category==='outerwear'&&value==='drink-cup'){
+  if(category==='outerwear'&&isCostumeOuterwear(value)){
     selectedDecorations.neck=null;
     delete baseDecorationSelections.neck;
   }
-  if(category==='neck'&&value&&selectedDecorations.outerwear==='drink-cup'){
+  if(category==='neck'&&value&&isCostumeOuterwear(selectedDecorations.outerwear)){
     selectedDecorations.outerwear=null;
     delete baseDecorationSelections.outerwear;
   }

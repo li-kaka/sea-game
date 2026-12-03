@@ -293,3 +293,24 @@ body:has(.phone[data-closet-tutorial-step]) #mobileDemoToggle{visibility:hidden;
 .wardrobe-item[data-rarity="SR"]{background:#fff0ab;border-color:#d5ad3b}
 .wardrobe-item:is(.wearing,.selected){border-color:#f184af;outline:.4cqw solid #f184af;outline-offset:-.4cqw}
 .wardrobe-item.wardrobe-locked:disabled{background:#e5e2dd;border-color:#c5c1bb}
+
+/* Mission-only SSR costumes use the supplied reward capsule composition. */
+.wardrobe-rarity-filters button[data-rarity-filter="SSR"]{background:#dca9fa}
+.wardrobe-item[data-rarity="SSR"]{background:#f1ddff;border-color:#a969d0}
+#gachaDialog.mission-reward::backdrop{background:rgb(70 70 70 / 50%);backdrop-filter:none}
+#gachaDialog.mission-reward :is(.gacha-header,#gachaTitle,.gacha-wallet,#gachaPrice,#gachaHint,#gachaDraw,#gachaAgain){display:none!important}
+#gachaDialog.mission-reward .gacha-capsule{left:17.4%;top:34.9%;width:65.9%;height:30.32%;filter:none}
+#gachaDialog.mission-reward .gacha-reveal-art{inset:0;width:100%;height:100%;filter:none}
+#gachaDialog.mission-reward .gacha-reveal-art img{object-fit:fill}
+#gachaDialog.mission-reward .gacha-prize{left:25%;top:25%;width:50%;height:33%;transform:rotate(12deg)}
+.mission-capsule-front{display:none;pointer-events:none}
+#gachaDialog.mission-reward .mission-capsule-front{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:3;object-fit:fill;pointer-events:none}
+#gachaDialog.mission-reward #gachaWear{left:24.4%;top:70.36%;width:52.24%;height:10.76%;z-index:4}
+#gachaDialog.mission-reward #gachaNew{top:6%;font-size:3.6cqw}
+#gachaDialog.mission-reward #gachaItemName{top:67%;font-size:3.2cqw}
+#gachaDialog.mission-reward:not([data-stage="result"]) #gachaClose{display:none}
+#gachaDialog.mission-reward[data-stage="opening"] .mission-capsule-front{animation:gacha-bowl-open .85s cubic-bezier(.2,.7,.2,1) both}
+
+/* Capsule focus follows its silhouette rather than a rectangular button box. */
+#gachaDialog.mission-reward .gacha-capsule{border-radius:50%;overflow:visible}
+#gachaDialog.mission-reward .gacha-capsule:focus-visible{outline:none;filter:drop-shadow(0 0 .8cqw #fff4b5)}

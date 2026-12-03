@@ -458,6 +458,9 @@
   '＋5,000 金幣':'コインを5,000枚追加','教學：首次免費扭蛋':'チュートリアル：初回無料ガチャ','教學：首回免費ガチャ':'チュートリアル：初回無料ガチャ','教學：衣櫃換裝':'チュートリアル：着替え','DEMO：扭蛋十連抽':'DEMO：ガチャ10連','DEMO：ガチャ十連抽':'DEMO：ガチャ10連',
   '快进：首次雇满5人':'早送り：スタッフを5人雇用','快進：升級到lv.2':'早送り：Lv.2にアップ','快進：升級到lv.3':'早送り：Lv.3にアップ'
  });
+ Object.assign(dictionary,language==='en'?{'咖啡杯套装':'Coffee Cup Suit','面包套装':'Bread Suit','披萨套装':'Pizza Suit','任務限定':'Mission exclusive'}:{'咖啡杯套装':'コーヒーカップの衣装','面包套装':'パンの衣装','披萨套装':'ピザの衣装','任務限定':'ミッション限定'});
+ Object.assign(dictionary,language==='en'?{'未解锁，通过牛奶工场任务获得':'Locked: complete Dairy Farm missions'}:{'未解锁，通过牛奶工场任务获得':'ミルク農場のミッションで獲得'});
+ Object.assign(dictionary,language==='en'?{'DEMO：领取咖啡杯套装':'DEMO: claim Coffee Cup SSR','DEMO：领取面包套装':'DEMO: claim Bread SSR','DEMO：领取Pizza套装':'DEMO: claim Pizza SSR'}:{'DEMO：领取咖啡杯套装':'DEMO：コーヒーカップ衣装を獲得（SSR）','DEMO：领取面包套装':'DEMO：パン衣装を獲得（SSR）','DEMO：领取Pizza套装':'DEMO：ピザ衣装を獲得（SSR）'});
  const sourcePattern=new RegExp(Object.keys(dictionary).sort((a,b)=>b.length-a.length).map(term=>term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
  function translate(value){
   const text=String(value);if(language==='zh'||!/[\u3400-\u9fff]/.test(text))return text;

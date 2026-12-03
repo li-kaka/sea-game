@@ -159,9 +159,16 @@ for i,e in enumerate(nodes):
    element('rect',{'x':str(x),'y':'425','width':str(width),'height':'24'},clip)
    layer=element('g',{'clip-path':f'url(#butter-{kind}-clip)'},scene)
    for j in range(5):
-    motion=element('g',{'class':'butter-travel','style':f'--piece-delay:-{j*1.8}s;animation-delay:var(--piece-delay)'},layer)
+    # Products and nozzle use the same SVG document clock, including fever speed.
+    timing={'dur':'9s','begin':f'-{j*1.8}s','repeatCount':'indefinite'}
+    motion=element('g',{'class':'butter-travel'},layer)
+    element('animateTransform',dict(timing,attributeName='transform',type='translate',values='0 0;0 0;350 0',keyTimes='0;.12;1'),motion)
+    element('animate',dict(timing,attributeName='opacity',values='0;0;1;1',keyTimes='0;.05;.06;1'),motion)
     if kind=='raw':
-     forming=element('g',{'class':'butter-form','style':'transform-origin:68px 430px'},motion);forming.append(copy.deepcopy(raw))
+     anchor=element('g',{'transform':'translate(68 430)'},motion)
+     forming=element('g',{'class':'butter-form'},anchor)
+     element('animateTransform',dict(timing,attributeName='transform',type='scale',values='1 0;1 0;1 1;1 1',keyTimes='0;.06;.088;1'),forming)
+     art=element('g',{'transform':'translate(-68 -430)'},forming);art.append(copy.deepcopy(raw))
     else:motion.append(packet())
  if e.tag not in [f'{{{N}}}foreignObject',f'{{{N}}}mask']:scene.append(e)
 # Flow follows each original centerline, and cannot paint over the pipe edges.
@@ -191,15 +198,15 @@ style=element('style');style.text='''
 .butter-gauge,.butter-valve{animation:butter-spin 3s linear infinite;transform-box:view-box}
 .butter-milk-wave{animation:butter-wave 2.3s ease-in-out infinite}
 .butter-lamp{animation:butter-flash .8s ease-in-out infinite alternate}
-.butter-travel{animation:butter-convey 9s linear infinite}
+
 .butter-roller-row{animation:butter-roller-row 1.2s linear infinite}
 .butter-flow{stroke-dasharray:4 16;animation:butter-pump 1.4s linear infinite}
-.butter-form{animation:butter-form 9s linear infinite;animation-delay:var(--piece-delay)}
+
 @keyframes butter-spin{to{transform:rotate(360deg)}}
 @keyframes butter-wave{0%,100%{transform:scaleY(.96)}50%{transform:scaleY(1.06)}}
 @keyframes butter-flash{to{fill:#fff46a}}
-@keyframes butter-convey{0%,5%{transform:translateX(0);opacity:0}6%,12%{transform:translateX(0);opacity:1}100%{transform:translateX(350px);opacity:1}}
-@keyframes butter-form{0%,5%{transform:scaleY(0)}10%,100%{transform:scaleY(1)}}
+
+
 @keyframes butter-roller-row{to{transform:translateX(34.7px)}}
 @keyframes butter-pump{to{stroke-dashoffset:-62}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}

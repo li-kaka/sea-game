@@ -3,7 +3,7 @@
 // Probability preview uses the real picker, with an isolated counter and no purchases.
 (()=>{
  const dialog=document.createElement('dialog');dialog.id='gachaDemoDialog';dialog.setAttribute('aria-label','DEMO 十連抽');
- dialog.innerHTML='<header><h2>DEMO · 十連抽</h2><button class="gacha-demo-close" aria-label="Close">×</button></header><p class="gacha-demo-rule"></p><div class="gacha-demo-running"><img src="img/gacha/machine.svg?v=1.0.322" alt=""><span role="status"></span></div><ol class="gacha-demo-results" aria-live="polite"></ol><footer><p class="gacha-demo-summary" role="status"></p><button class="gacha-demo-replay"></button></footer>';
+ dialog.innerHTML='<header><h2>DEMO · 十連抽</h2><button class="gacha-demo-close" aria-label="Close">×</button></header><p class="gacha-demo-rule"></p><div class="gacha-demo-running"><img src="img/gacha/machine.svg?v=1.0.328" alt=""><span role="status"></span></div><ol class="gacha-demo-results" aria-live="polite"></ol><footer><p class="gacha-demo-summary" role="status"></p><button class="gacha-demo-replay"></button></footer>';
  document.body.append(dialog);
  const list=dialog.querySelector('ol'),replay=dialog.querySelector('.gacha-demo-replay'),running=dialog.querySelector('.gacha-demo-running'),status=running.querySelector('span'),summary=dialog.querySelector('.gacha-demo-summary');
  let timer=null,draw=0,misses=0,suits=0,guarantees=0;

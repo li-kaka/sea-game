@@ -1,5 +1,5 @@
 // Yuren catalog with the approved shared three-level classification.
-const WARDROBE_RARITIES={"N": "普通", "R": "稀有", "SR": "典藏"};
+const WARDROBE_RARITIES={"N": "普通", "R": "稀有", "SR": "典藏", "SSR": "任務限定"};
 const WARDROBE_CATEGORIES=[
   {
     "id": "suit",
@@ -1742,6 +1742,54 @@ const WARDROBE_CATEGORIES=[
     ]
   }
 ];
+
+// Mission suits are catalogued for wearing but excluded from random draws.
+WARDROBE_CATEGORIES.find(group=>group.id==='suit').items.push(...[
+  {
+    "id": "coffee-cup-suit",
+    "name": "咖啡杯套装",
+    "icon": "character/upstream/svg/coffee-cup-suit.svg",
+    "pieces": {
+      "skin": "purple-color-skin",
+      "outerwear": "coffee-cup",
+      "pants": "pink-shorts",
+      "shoes": "navy-sandals"
+    },
+    "rarity": "SSR",
+    "missionOnly": true
+  },
+  {
+    "id": "bread-suit",
+    "name": "面包套装",
+    "icon": "character/upstream/svg/bread-suit.svg",
+    "pieces": {
+      "skin": "flesh-7",
+      "outerwear": "bread-coat",
+      "pants": "white-briefs",
+      "shirt": "yellow-tee",
+      "shoes": "tricolor-long-socks-shoes"
+    },
+    "rarity": "SSR",
+    "missionOnly": true
+  },
+  {
+    "id": "pizza-suit",
+    "name": "披萨套装",
+    "icon": "character/upstream/svg/pizza-suit.svg",
+    "pieces": {
+      "skin": "green-color-skin",
+      "helmet": "white-baseball-cap",
+      "pants": "denim-jeans",
+      "cape": "pizza"
+    },
+    "rarity": "SSR",
+    "missionOnly": true
+  }
+]);
+
+for(const [category,id,name] of [['outerwear','coffee-cup','咖啡杯外套'],['outerwear','bread-coat','面包外套'],['cape','pizza','披萨']]){
+ WARDROBE_CATEGORIES.find(group=>group.id===category).items.push({id,name,icon:'character/upstream/svg/'+id+'.svg',rarity:'SSR',missionOnly:true});
+}
 
 // Permanent cosmetic collection is independent of the farm's per-run economy.
 const WARDROBE_COLLECTION_KEY='sea-game-wardrobe-collection-v1';

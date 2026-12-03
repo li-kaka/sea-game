@@ -6,14 +6,14 @@ window.MilkTutorial=(()=>{
  const ui=document.createElement('div');ui.className='milk-tutorial-ui';
  ui.innerHTML=`
   <div class="milk-live-hud">
-   <img class="milk-header-art" src="img/svg/milk-hud-art.svg?v=1.0.322" alt="">
+   <img class="milk-header-art" src="img/svg/milk-hud-art.svg?v=1.0.328" alt="">
    <button class="milk-level" data-milk-action="upgrade" aria-label="Lv.1 ＋"></button>
    <span class="milk-coins"><b>0</b></span>
    <span class="milk-stock"><b>0</b></span>
   </div>
-  <div class="milk-guide-stock"><img src="img/svg/milk-guide-stock.svg?v=1.0.322" alt=""><b>0</b></div>
-  <div class="milk-guide-coins"><img src="img/svg/milk-guide-coins.svg?v=1.0.322" alt=""><b>0</b></div>
-  <div class="milk-live-rate"><img src="img/svg/milk-bottle.svg?v=1.0.322" alt=""><b>+0/s</b></div>
+  <div class="milk-guide-stock"><img src="img/svg/milk-guide-stock.svg?v=1.0.328" alt=""><b>0</b></div>
+  <div class="milk-guide-coins"><img src="img/svg/milk-guide-coins.svg?v=1.0.328" alt=""><b>0</b></div>
+  <div class="milk-live-rate"><img src="img/svg/milk-bottle.svg?v=1.0.328" alt=""><b>+0/s</b></div>
   <button class="milk-wardrobe-entry" data-tutorial-art="img/svg/dairy-mirror.svg" data-milk-action="wardrobe" aria-label="着替え" hidden></button>
   <button class="milk-mission-entry" data-milk-action="mission"><img src="img/svg/mission-icon.svg" alt=""><i hidden></i></button>
   <button class="milk-live-produce" data-milk-action="produce"><span class="milk-produce-title"></span><small class="milk-produce-caption"></small></button>
@@ -21,7 +21,7 @@ window.MilkTutorial=(()=>{
   <div class="milk-tutorial-shade" hidden></div>
   <button class="milk-dialogue-touch" aria-label="继续对话" hidden></button>
   <div class="milk-mission-board" role="dialog" aria-label="Mission Board" hidden>
-   <img class="mission-close-tap milk-mission-close-finger" src="img/svg/sell-guide-tap.svg?v=1.0.322" alt="" hidden>
+   <img class="mission-close-tap milk-mission-close-finger" src="img/svg/sell-guide-tap.svg?v=1.0.328" alt="" hidden>
    <div class="milk-mission-art" aria-hidden="true"></div>
    <button class="milk-panel-close" data-milk-action="closeMission" aria-label="关闭任务板">×</button>
    <div class="milk-mission-tasks"></div>
@@ -93,9 +93,9 @@ window.MilkTutorial=(()=>{
  function canSell(){return FarmExperience.canAct(step(),'sell')&&progress().stock>=crateSize()}
  function canHire(){return FarmExperience.canAct(step(),'hire')}
  const missionCopy={
-  ja:{build:'ミルク農場を完成させよう！',hire:'魚人を5人雇おう！',milk:'カフェに牛乳を累計150本届けよう！',butter:'パン屋にバターを累計120パック届けよう！',cheese:'ピザ屋にチーズを累計10ホール届けよう！',unlock:'すべての種類の魚人を解放しよう！',cafe:'カフェスタッフの服',baker:'パン職人の服',pizza:'ピザ職人の服'},
-  en:{build:'Finish building the Dairy Farm!',hire:'Hire 5 Sakajin!',milk:'Deliver 150 bottles of milk to a café!',butter:'Deliver 120 packs of butter to a bakery!',cheese:'Deliver 10 wheels of cheese to a pizza shop!',unlock:'Unlock every type of Sakajin!',cafe:'Café Staff Outfit',baker:'Baker Outfit',pizza:'Pizza Chef Outfit'},
-  zh:{build:'完成奶牛农场建设！',hire:'雇用5名鱼人！',milk:'向咖啡店累计配送150瓶牛奶！',butter:'向面包店累计配送120包牛油！',cheese:'向披萨店累计配送10轮芝士！',unlock:'解锁所有种类的鱼人！',cafe:'咖啡店店员服装',baker:'面包师服装',pizza:'披萨师傅服装'}
+  ja:{build:'ミルク農場を完成させよう！',hire:'魚人を5人雇おう！',milk:'カフェに牛乳を累計150本届けよう！',butter:'パン屋にバターを累計120パック届けよう！',cheese:'ピザ屋にチーズを累計10ホール届けよう！',unlock:'すべての種類の魚人を解放しよう！',cafe:'コーヒーカップの衣装',baker:'パンの衣装',pizza:'ピザの衣装'},
+  en:{build:'Finish building the Dairy Farm!',hire:'Hire 5 Sakajin!',milk:'Deliver 150 bottles of milk to a café!',butter:'Deliver 120 packs of butter to a bakery!',cheese:'Deliver 10 wheels of cheese to a pizza shop!',unlock:'Unlock every type of Sakajin!',cafe:'Coffee Cup Suit',baker:'Bread Suit',pizza:'Pizza Suit'},
+  zh:{build:'完成奶牛农场建设！',hire:'雇用5名鱼人！',milk:'向咖啡店累计配送150瓶牛奶！',butter:'向面包店累计配送120包牛油！',cheese:'向披萨店累计配送10轮芝士！',unlock:'解锁所有种类的鱼人！',cafe:'咖啡杯套裝',baker:'麵包套裝',pizza:'Pizza 套裝'}
  };
  const missionTitleCopy={
   ja:{build:'ミルク農場を完成させる',hire:'魚人を5人雇う',milk:'カフェに牛乳を150本届ける',butter:'パン屋にバターを120パック届ける',cheese:'ピザ屋にチーズを10個届ける',unlock:'すべての魚人を解放する'},
@@ -111,17 +111,26 @@ window.MilkTutorial=(()=>{
   return [
    {id:'build',value:milkBuild.phase==='complete'?1:0,target:1,coins:50},
    {id:'hire',value:count(),target:5,coins:100},
-   {id:'milk',value:data.deliveries.milk,target:150,outfit:'cafe',outfitId:'cafe-staff'},
-   {id:'butter',value:data.deliveries.butter,target:120,outfit:'baker',outfitId:'baker'},
-   {id:'cheese',value:data.deliveries.cheese,target:10,outfit:'pizza',outfitId:'pizza-chef'},
+   {id:'milk',value:data.deliveries.milk,target:150,outfit:'cafe',outfitId:'coffee-cup-suit'},
+   {id:'butter',value:data.deliveries.butter,target:120,outfit:'baker',outfitId:'bread-suit'},
+   {id:'cheese',value:data.deliveries.cheese,target:10,outfit:'pizza',outfitId:'pizza-suit'},
    {id:'unlock',value:RECRUITABLE_BUILDING_IDS.filter(recruitUnlocked).length,target:5,coins:10000}
   ];
  }
  function fullMissionBoard(){if((milkBuild.previewLevel||1)>1)return true;return milkBuild.skipTutorial?progress().sold>0:step()==='done'&&count()>=5&&progress().reward}
+ function receiveDairyCostume(mission){
+  const data=progress();
+  data.missionRewardPending='suit:'+mission.outfitId;
+  data.missionRewardWasNew=!isWardrobeItemUnlocked('suit',mission.outfitId);
+  unlockWardrobeItem('suit',mission.outfitId);
+  if(data.missionRewardWasNew)markGachaCategoryNew('suit');
+  modal=null;render();save();openMissionCostumeReward(data.missionRewardPending);
+ }
  function claimDairyMission(id){
   const data=progress(),mission=dairyMissions().find(item=>item.id===id);
   if(!mission||data.claimedMissions.includes(id)||mission.value<mission.target||!(fullMissionBoard()||id==='hire'&&step()==='mission8'))return;
   if(!FarmExperience.claim(data,mission,{earnedKey:'earned',unlock:id=>{if(!data.unlockedOutfits.includes(id))data.unlockedOutfits.push(id)}}))return;
+  if(mission.outfitId){receiveDairyCostume(mission);return}
   if(mission.coins)playCashRegisterSound();
   if(id==='build')data.buildReward=true;
   if(id==='hire'){
@@ -136,7 +145,7 @@ window.MilkTutorial=(()=>{
    const price=Math.ceil(BUILDINGS[i].price*Math.pow(1.15,data.owned[i]));
    const ready=unlocked&&data.coins>=price&&data.owned[i]<RECRUIT_LIMITS[i];
    card.classList.toggle('locked',!unlocked);card.classList.toggle('unaffordable',unlocked&&!ready);
-   card.querySelector('.recruit-art').src=`img/svg/hiring/${RECRUIT_CARDS[i].art}${unlocked?'':'-locked'}.svg?v=1.0.322`;
+   card.querySelector('.recruit-art').src=`img/svg/hiring/${RECRUIT_CARDS[i].art}${unlocked?'':'-locked'}.svg?v=1.0.328`;
    card.querySelector('.recruit-count').textContent=data.owned[i]||'';
    card.querySelector('.recruit-name').textContent=unlocked?t(BUILDINGS[i].name):'？？？';
    card.querySelector('.recruit-price span').textContent=data.owned[i]>=RECRUIT_LIMITS[i]?'MAX':number(price);
@@ -150,14 +159,14 @@ window.MilkTutorial=(()=>{
  function renderMission(){
   const data=progress(),tasks=q('.milk-mission-tasks'),full=fullMissionBoard(),copy=missionCopy[GameI18n.language];
   q('.milk-mission-board').classList.toggle('milk-full-mission-board',full);
-  setActionArt(q('.milk-mission-art'),'img/svg/'+(full?'mission-board-full':'mission-board')+'.svg?v=1.0.322',false);
+  setActionArt(q('.milk-mission-art'),'img/svg/'+(full?'mission-board-full':'mission-board')+'.svg?v=1.0.328',false);
   const definitions=full?dairyMissions():dairyMissions().filter(item=>item.id==='hire');
   tasks.replaceChildren(...definitions.map(mission=>{
    const {id,target}=mission,value=Math.min(target,Math.max(0,mission.value)),claimed=data.claimedMissions.includes(id);
    const row=document.createElement('article');row.className='mission-list-row milk-mission-task';row.dataset.mission=id;
    const ready=!claimed&&value>=target&&(step()==='mission8'||full);
    row.classList.toggle('task-ready',ready);row.classList.toggle('task-claimed',claimed);
-   const fish=document.createElement('img');fish.className='mission-row-fish';fish.src=`img/svg/mission-task-${mission.coins?'fish':'cow'}.svg?v=1.0.322`;fish.alt='';
+   const fish=document.createElement('img');fish.className='mission-row-fish';fish.src=`img/svg/mission-task-${mission.coins?'fish':'cow'}.svg?v=1.0.328`;fish.alt='';
    const words=document.createElement('div');words.className='mission-row-copy';
    const name=document.createElement('b');const sharedMission=MISSIONS.find(item=>item.id===id);
    const title=!full?milkCopy('雇用5名员工！'):['build','hire','unlock'].includes(id)?t(sharedMission.label):missionTitleCopy[GameI18n.language][id];
@@ -167,7 +176,7 @@ window.MilkTutorial=(()=>{
    const fill=document.createElement('i');fill.style.width=value/target*100+'%';
    const amount=document.createElement('span');amount.textContent=value+'/'+target;track.append(fill,amount);words.append(name,track);
    const prize=document.createElement('button');prize.className='mission-row-reward';prize.dataset.milkAction='claim-'+id;prize.disabled=!ready;
-   if(mission.coins){prize.classList.add('milk-money-prize');const coin=document.createElement('div');coin.className='milk-money-prize-art';coin.setAttribute('aria-hidden','true');setActionArt(coin,'img/svg/milk-money-prize.svg?v=1.0.322',false);prize.append(coin)}
+   if(mission.coins){prize.classList.add('milk-money-prize');const coin=document.createElement('div');coin.className='milk-money-prize-art';coin.setAttribute('aria-hidden','true');setActionArt(coin,'img/svg/milk-money-prize.svg?v=1.0.328',false);prize.append(coin)}
    else{
     prize.classList.add('milk-outfit-reward');
     const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 32 32');icon.setAttribute('aria-hidden','true');
@@ -178,7 +187,7 @@ window.MilkTutorial=(()=>{
    if(mission.outfit){
     row.classList.add('milk-outfit-task');
     const art=document.createElement('div');art.className='milk-outfit-task-art';art.setAttribute('aria-hidden','true');
-    setActionArt(art,`img/svg/milk-outfit-mission-${claimed?'done':ready?'complete':'progress'}.svg?v=1.0.322`,false);
+    setActionArt(art,`img/svg/milk-outfit-mission-${claimed?'done':ready?'complete':'progress'}.svg?v=1.0.328`,false);
     row.append(art);
    }
    row.append(fish,words,prize);return row;
@@ -209,7 +218,7 @@ window.MilkTutorial=(()=>{
   host.classList.toggle('milk-construction-active',!complete);
   root?.querySelectorAll('[data-milk-step]').forEach(group=>group.classList.toggle('milk-lit-part',FarmTutorial.construction(milkBuild).highlightAll||Number(group.dataset.milkStep)===milkBuild.clicks));
   if(complete&&['building','opening0','opening1'].includes(s)){setStep('start');return}
-  data.panel=modal;
+  data.panel=modal;host.dataset.milkPanel=modal||'';
   $('resetFromSettings').disabled=false;
   host.dataset.milkOutfitRewards=data.unlockedOutfits.join(',');
   host.dataset.milkTutorial=s;host.dataset.milkFeeds=String(data.feeds||0);host.dataset.milkFocus=focus();
@@ -235,8 +244,8 @@ window.MilkTutorial=(()=>{
   q('.milk-live-rate b').textContent='+'+precise(data.owned[0]*.2*(window.MilkEvents?.multiplier()||1))+'/s';
   const produce=q('.milk-live-produce'),sell=q('.milk-live-sell');
   const artworkLanguage=GameI18n.language==='ja'?'ja':'frame';
-  renderButtonArt(produce,`img/svg/milk-produce-${artworkLanguage}.svg?v=1.0.322`);
-  renderButtonArt(sell,`img/svg/milk-sell-${artworkLanguage}.svg?v=1.0.322`);produce.hidden=sell.hidden=!complete;
+  renderButtonArt(produce,`img/svg/milk-produce-${artworkLanguage}.svg?v=1.0.328`);
+  renderButtonArt(sell,`img/svg/milk-sell-${artworkLanguage}.svg?v=1.0.328`);produce.hidden=sell.hidden=!complete;
   produce.disabled=!canProduce();sell.disabled=!canSell();
   sell.style.zIndex=canSell()&&['growComplete','sellIntro'].includes(s)?'8':'';
   produce.querySelector('.milk-produce-title').textContent=label('produce');
@@ -306,7 +315,7 @@ window.MilkTutorial=(()=>{
  function feedCow(){
   const data=progress(),session=milkBuild;
   data.feeds=(data.feeds||0)+1;
-  const hay=document.createElement('img');hay.className='milk-feed-hay';hay.src='img/svg/cow-food.svg?v=1.0.322';hay.alt='';host.append(hay);
+  const hay=document.createElement('img');hay.className='milk-feed-hay';hay.src='img/svg/cow-food.svg?v=1.0.328';hay.alt='';host.append(hay);
   const width=host.clientWidth,height=host.clientHeight;
   const button=q('.milk-live-produce').getBoundingClientRect();
   const counter=q('.milk-guide-stock').hidden?q('.milk-stock'):q('.milk-guide-stock');
@@ -363,6 +372,7 @@ window.MilkTutorial=(()=>{
  function settleFeed(){for(const arrive of [...feedFlights.values()])arrive()}
  function act(action){
   const data=progress();
+  if(action==='mission'&&data.missionRewardPending){openMissionCostumeReward(data.missionRewardPending);return}
   if(action==='wardrobe'){showWardrobe(true);return}
   if(action==='produce'&&canProduce()){
    eventStep('produceStarted');
@@ -446,6 +456,18 @@ window.MilkTutorial=(()=>{
    else{data.reward=true;setStep('done')}
   }
   renderMilkBuild();return true;
+ }
+ // Explicit DEMO grants reuse the real costume reveal without completing missions.
+ let demoAnchor=$('testUnlockAllRecruits');
+ for(const [id,label] of [['milk','DEMO：领取咖啡杯套装'],['butter','DEMO：领取面包套装'],['cheese','DEMO：领取Pizza套装']]){
+  const button=document.createElement('button');button.id='testMissionCostume-'+id;button.textContent=t(label);demoAnchor.after(button);demoAnchor=button;
+  button.onclick=()=>{
+   if(window.PresentTutorial?.isActive()||window.ClosetTutorial?.isActive())return;
+   $('mobileDemoDialog').close();switchFarmPreview('milk');
+   progress().demoSuppressPresentTutorial=true;
+   if(milkBuild.phase!=='complete')fastForward('testTutorialComplete');
+   receiveDairyCostume(dairyMissions().find(mission=>mission.id===id));
+  };
  }
  return {render,update,reset,fastForward,settleFeed,getProgress:progress,previewWorkers:(count,building)=>{if(milkBuild.phase==='complete')for(let i=0;i<count;i++)spawnHiredWorker(building)},openUpgrade:()=>act('upgrade')};
 })();
