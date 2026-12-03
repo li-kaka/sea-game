@@ -5,9 +5,9 @@ window.ClosetTutorial=(()=>{
  const renderGame=render;
  const phone=document.querySelector('.phone'),ns='http://www.w3.org/2000/svg';
  const overlay=document.createElement('div');overlay.className='closet-tutorial-overlay';overlay.hidden=true;
- overlay.innerHTML='<svg class="closet-tutorial-shade" aria-hidden="true"><defs><filter id="closetTutorialInk" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0"/></filter><mask id="closetTutorialFocus" maskUnits="userSpaceOnUse"><rect class="closet-mask-base" fill="white"/><g class="closet-mask-holes"></g></mask></defs><rect class="closet-mask-cover" fill="#464646" fill-opacity=".5" mask="url(#closetTutorialFocus)"/></svg><button class="closet-tutorial-continue" aria-label="会話を進める"></button><div class="closet-tutorial-speech"><img src="img/svg/build-guide-fish.svg?v=1.0.301" alt=""><span role="status"></span></div><img class="closet-tutorial-finger" src="img/svg/build-guide-tap.svg?v=1.0.301" alt="">';
+ overlay.innerHTML='<svg class="closet-tutorial-shade" aria-hidden="true"><defs><filter id="closetTutorialInk" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0"/></filter><mask id="closetTutorialFocus" maskUnits="userSpaceOnUse"><rect class="closet-mask-base" fill="white"/><g class="closet-mask-holes"></g></mask></defs><rect class="closet-mask-cover" fill="#464646" fill-opacity=".5" mask="url(#closetTutorialFocus)"/></svg><button class="closet-tutorial-continue" aria-label="会話を進める"></button><div class="closet-tutorial-speech"><img src="img/svg/build-guide-fish.svg?v=1.0.322" alt=""><span role="status"></span></div>';
  phone.append(overlay);
- const shade=overlay.querySelector('svg'),holes=overlay.querySelector('.closet-mask-holes'),speech=overlay.querySelector('.closet-tutorial-speech'),touch=overlay.querySelector('button'),finger=overlay.querySelector('.closet-tutorial-finger');
+ const shade=overlay.querySelector('svg'),holes=overlay.querySelector('.closet-mask-holes'),speech=overlay.querySelector('.closet-tutorial-speech'),touch=overlay.querySelector('button');
  const lines=[
   ['さっそく着てみるのじゃ！','現在就試穿吧！','Let us try it on!'],
   ['ここがおぬしのクローゼットじゃ！','這裡就是你的衣櫃！','This is your closet!'],
@@ -26,7 +26,7 @@ window.ClosetTutorial=(()=>{
   ['工場に戻って、またお仕事を頑張るのじゃ！','回到工場繼續努力吧！','Return to the factory and keep up the good work!']
  ];
  let record=null,active=false,demo=false,previousFilter=false;
- const focus={0:['#openGacha','.milk-wardrobe-entry'],2:['#wardrobeCategoryTabs','#wardrobeScroll'],3:['#wardrobeCategoryTabs','#wardrobeScroll'],4:['#wardrobeGacha'],5:['#factoryEntry'],6:['#wardrobeScroll'],7:['#wardrobeUndo'],8:['#wardrobeUndo'],9:['#clearWardrobe'],10:['#clearWardrobe'],11:['#wardrobeShuffle'],12:['#wardrobeShuffle'],14:['#wardrobeBack']};
+ const focus={categories:['#wardrobeCategoryTabs','.wardrobe-rarity-filters'],items:['#wardrobeSlots [data-wardrobe-item]:not([disabled])'],gacha:['#wardrobeGacha'],level:['#factoryEntry'],undo:['#wardrobeUndo'],reset:['#clearWardrobe'],shuffle:['#wardrobeShuffle'],back:['#wardrobeBack']};
  function persist(){if(!demo)save()}
  function setStep(step){record.step=step;persist();renderGuide()}
  function highlightRect(rect){
@@ -35,7 +35,7 @@ window.ClosetTutorial=(()=>{
   r.setAttribute('width',rect.width+4);r.setAttribute('height',rect.height+4);r.setAttribute('rx',6);r.setAttribute('fill','black');holes.append(r);
  }
  function highlightIcon(element){
-  const art=element.querySelector('.level-badge-art>svg,.level-badge-art>img,:scope>svg,:scope>img');
+  const art=[...element.querySelectorAll('.level-badge-art>svg,.level-badge-art>img,:scope>svg,:scope>img')].find(node=>{const rect=node.getBoundingClientRect();return rect.width>0&&rect.height>0&&getComputedStyle(node).visibility!=='hidden'});
   // Some scene controls are transparent hit areas over artwork in the factory SVG.
   const sceneArt=element.dataset.tutorialArt;
   if(!art&&!sceneArt)return;
@@ -49,12 +49,23 @@ window.ClosetTutorial=(()=>{
   image.setAttribute('preserveAspectRatio','xMidYMid meet');image.setAttribute('filter','url(#closetTutorialInk)');
   holes.append(image);
  }
+ function highlightCharacter(){
+  const frame=document.querySelector('.fish-character');
+  const art=frame?.contentDocument?.querySelector('#character svg');
+  if(!art)return;
+  const box=phone.getBoundingClientRect(),frameBox=frame.getBoundingClientRect(),rect=art.getBoundingClientRect();
+  const image=document.createElementNS(ns,'image');
+  image.setAttribute('href','data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(art)));
+  image.setAttribute('x',frameBox.left+rect.left-box.left);image.setAttribute('y',frameBox.top+rect.top-box.top);
+  image.setAttribute('width',rect.width);image.setAttribute('height',rect.height);
+  image.setAttribute('preserveAspectRatio','xMidYMid meet');image.setAttribute('filter','url(#closetTutorialInk)');
+  image.dataset.closetRegion='character';holes.append(image);
+ }
  function renderGuide(){
   if(!active)return;
-  const step=record.step,choosing=step==='choose',bright=choosing||step===13;
+  const step=record.step,choosing=step==='choose',lighting=FarmTutorial.closetView(step),bright=!lighting.dim;
   phone.dataset.closetTutorialStep=String(step);overlay.hidden=false;shade.toggleAttribute('hidden',bright);speech.hidden=choosing;
   touch.hidden=choosing||[0,3,14].includes(step);
-  finger.hidden=![0,3,14].includes(step);
   const fish=document.querySelector('.fish-character');if(fish)fish.inert=!choosing;
   if(!choosing){
    const text=speech.querySelector('span'),copy=lines[step][GameI18n.language==='ja'?0:GameI18n.language==='en'?2:1];
@@ -63,24 +74,33 @@ window.ClosetTutorial=(()=>{
   const box=phone.getBoundingClientRect();shade.setAttribute('viewBox',`0 0 ${box.width} ${box.height}`);
   for(const rect of overlay.querySelectorAll('.closet-mask-base,.closet-mask-cover')){rect.setAttribute('width',box.width);rect.setAttribute('height',box.height)}
   holes.replaceChildren();
-  let target=null;
-  const targets=step===0?[previewFarm==='milk'?'.milk-wardrobe-entry':'#openGacha']:focus[step]||[];
-  for(const selector of targets){
-   const el=document.querySelector(selector);if(!el||!el.getClientRects().length||getComputedStyle(el).visibility==='hidden')continue;
-   const rect=el.getBoundingClientRect();if(!rect.width||!rect.height)continue;
-   if(el.matches('button'))highlightIcon(el);else highlightRect(rect);
-   target=el;
+  for(const region of lighting.regions){
+   if(region==='character'){highlightCharacter();continue}
+   if(region==='collection'){
+    const tabs=$('wardrobeCategoryTabs').getBoundingClientRect();
+    highlightRect({left:box.left,top:tabs.top,width:box.width,height:box.bottom-tabs.top});continue;
+   }
+   const selectors=region==='navigation'?[previewFarm==='milk'?'.milk-wardrobe-entry':'#openGacha']:focus[region]||[];
+   for(const selector of selectors)for(const el of document.querySelectorAll(selector)){
+    if(!el.getClientRects().length||getComputedStyle(el).visibility==='hidden')continue;
+    let rect=el.getBoundingClientRect();if(!rect.width||!rect.height)continue;
+    if(region==='items'){
+     const viewport=$('wardrobeScroll').getBoundingClientRect();
+     const left=Math.max(rect.left,viewport.left),top=Math.max(rect.top,viewport.top);
+     rect={left,top,width:Math.min(rect.right,viewport.right)-left,height:Math.min(rect.bottom,viewport.bottom)-top};
+     if(rect.width<=0||rect.height<=0)continue;
+     highlightRect(rect);
+    }else if(el.matches('button'))highlightIcon(el);else highlightRect(rect);
+   }
   }
-  if(step===3)highlightRect({left:box.left,top:box.top+box.height*.075,width:box.width,height:box.height*.458});
-  if(step===3)target=$('wardrobeSlots').querySelector(`[data-wardrobe-item="${record.reward}"]`);
-  if(target&&!finger.hidden){const r=target.getBoundingClientRect();finger.style.left=Math.min(82,(r.right-box.left)/box.width*100-5)+'%';finger.style.top=Math.min(86,(r.top-box.top)/box.height*100+2)+'%'}
+
  }
  function enter(){
   showWardrobe(true);
   if(previewFarm==='milk')renderLevelBadge($('factoryEntry'),milkBuild.previewLevel||1,false);
-  wardrobeUnlockedOnly=true;wardrobeRarity='all';wardrobeGridCategory=null;
+  wardrobeUnlockedOnly=true;wardrobeGridCategory=null;
   const reward=gachaPool.find(item=>item.key===record.reward);
-  if(reward){chooseWardrobeCategory(reward.category);wardrobeSelected=reward.key;renderWardrobe()}
+  if(reward){chooseWardrobeCategory(reward.category,{rarity:reward.rarity});wardrobeSelected=reward.key;renderWardrobe()}
   setStep(1);
   requestAnimationFrame(()=>{
    $('wardrobeSlots').querySelector(`[data-wardrobe-item="${record.reward}"]`)?.scrollIntoView({block:'nearest'});renderGuide();
@@ -101,7 +121,7 @@ window.ClosetTutorial=(()=>{
    showWardrobe(true);
    if(previewFarm==='milk')renderLevelBadge($('factoryEntry'),milkBuild.previewLevel||1,false);
    wardrobeUnlockedOnly=true;wardrobeGridCategory=null;
-   const item=gachaPool.find(item=>item.key===record.reward);if(item)chooseWardrobeCategory(item.category);
+   const item=gachaPool.find(item=>item.key===record.reward);if(item)chooseWardrobeCategory(item.category,{rarity:item.rarity});
   }
   // Reveal this farm's navigation before measuring its tutorial spotlight.
   if(previewFarm==='milk')window.MilkTutorial?.render();else renderGame();
@@ -133,6 +153,7 @@ window.ClosetTutorial=(()=>{
  document.addEventListener('keydown',event=>{
   if(active&&event.key==='Escape'){event.preventDefault();event.stopImmediatePropagation()}
  },true);
+ document.querySelector('.fish-character')?.addEventListener('load',()=>{if(active)renderGuide()});
  for(const event of ['resize','scroll'])window.addEventListener(event,()=>{if(active)renderGuide()},true);
  const demoButton=document.createElement('button');demoButton.id='testClosetTutorial';demoButton.textContent='教學：衣櫃換裝';
  $('testPresentTutorial').after(demoButton);

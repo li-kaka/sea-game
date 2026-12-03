@@ -10,3 +10,7 @@
 - 新增或修改工場前，先讀 `docs/farm-development.md`，以使用者接受的 v1.0.280 共用操作及 UI 規則為基準；較新的使用者指示優先。
 - 沿用共用 Header、SVG、文字排版、教學、RESET、招募、任務狀態、衣櫃及特殊事件；新工場主要補產品、圖案、動畫及任務差異，不複製整套控制器重做流程。
 - 文檔及記憶更新不改遊戲版本；推送仍需使用者明確要求。
+
+- 教學操作與 UI 使用 `farm-tutorial.js`／`farm-experience.js`；扭蛋及換裝使用既有共用控制器。新工場不得複製對白 DOM、手指清單、門檻或換裝流程；差異僅限產品、產品素材、場景動畫與任務資料。驗證共用規則時跑 `tests/farm-tutorial.test.cjs` 及 `tests/farm-experience.test.cjs`。
+
+- 共用教學事件使用 `FarmTutorial.transition`，亮暗角色與可點規則使用 `FarmExperience.renderPresentation`；新工場僅提交元素對應及事件，不自訂 `data-xx-focus`、額外遮罩或點擊跳過角色動畫。每次修改以 Apple 已接受流程為準，同步驗證 Milk；禁止以只共用文案宣稱完整流程整合。

@@ -50,7 +50,7 @@ function closeGacha(){
 }
 function setGachaButtonArt(button,asset,label){
  button.setAttribute('aria-label',label);
- setActionArt(button,asset+'?v=1.0.301',false);
+ setActionArt(button,asset+'?v=1.0.322',false);
 }
 // Suit thumbnails show the complete dressed Sakajin; accessories keep their own art.
 function renderGachaRewardArt(item){
@@ -69,7 +69,7 @@ function renderGacha(){
  setText($('gachaBalance'),number(wardrobeWallet().coins));
  const color=state.gachaColor||0;
  for(const [el,file] of [[$('gachaEjected'),`capsule-${color}`],[$('gachaCapsuleButton').querySelector('img'),`capsule-${color}`],[$('gachaCapsuleTop'),`capsule-top-${color}`],[$('gachaCapsuleBottom'),`capsule-bottom-${color}`]]){
-  const src=`img/gacha/${file}.svg?v=1.0.301`;if(el.getAttribute('src')!==src)el.src=src;
+  const src=`img/gacha/${file}.svg?v=1.0.322`;if(el.getAttribute('src')!==src)el.src=src;
  }
  setText($('gachaPrice'),gachaCopy('每次 100 金幣 · 最多四抽必有套裝','1回100コイン・4回以内にスーツ確定','100 coins per draw · a suit within 4 draws'));
  $('gachaMachineRig').hidden=!(machine||spinning);$('gachaEjected').hidden=!spinning;$('gachaCapsuleButton').hidden=!capsule;$('gachaResult').hidden=!(result||opening);
@@ -146,7 +146,7 @@ function wearGacha(){
   const current=fish.getCharacterOutfit();
   state.outfit=current[gachaReward.category]===gachaReward.id?current:fish.toggleCharacterGarment(gachaReward.category,gachaReward.id);
  }
- wardrobeRarity='all';wardrobeMode=gachaReward.category==='suit'?'suit':'single';wardrobeCategory=gachaReward.category;wardrobeSelected=gachaReward.key;save();renderWardrobe();closeGacha();
+ wardrobeRarity=gachaReward.rarity;wardrobeMode=gachaReward.category==='suit'?'suit':'single';wardrobeCategory=gachaReward.category;wardrobeSelected=gachaReward.key;save();renderWardrobe();closeGacha();
  $('wardrobeSlots').querySelector(`[data-wardrobe-item="${gachaReward.key}"]`)?.scrollIntoView({block:'nearest'});
 }
 $('wardrobeGacha').onclick=openGacha;$('gachaClose').onclick=closeGacha;

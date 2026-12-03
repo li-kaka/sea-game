@@ -1,5 +1,8 @@
 'use strict';
 
+// DEMO grants can be spent, but never qualify for the first gift.
+function presentTutorialCoins(farm){return Math.max(0,farm.coins-(farm.demoCoinCredits||0))}
+
 // Tutorial progress belongs to this farm run; awarded clothes stay shared.
 function getPresentTutorialProgress(farm){
  return farm.presentTutorial??={step:0,started:false,used:false,done:false,reward:null};
@@ -9,10 +12,10 @@ window.PresentTutorial=(()=>{
  const intro=document.createElement('dialog');intro.id='presentIntro';intro.setAttribute('aria-label','初めてのプレゼント');
  document.body.append(intro);
  const speech=document.createElement('div');speech.className='present-speech';
- speech.innerHTML='<img src="img/svg/build-guide-fish.svg?v=1.0.301" alt=""><span role="status"></span>';
+ speech.innerHTML='<img src="img/svg/build-guide-fish.svg?v=1.0.322" alt=""><span role="status"></span>';
  const touch=document.createElement('button');touch.className='present-continue';touch.setAttribute('aria-label','会話を進める');
- const finger=document.createElement('img');finger.className='present-finger';finger.src='img/svg/build-guide-tap.svg?v=1.0.301';finger.alt='';
- const price=document.createElement('img');price.className='present-free-price';price.src='img/gacha/free-price.svg?v=1.0.301';price.alt='FREE';$('gachaMachineRig').append(price);
+ const finger=document.createElement('img');finger.className='present-finger';finger.src='img/svg/build-guide-tap.svg?v=1.0.322';finger.alt='';
+ const price=document.createElement('img');price.className='present-free-price';price.src='img/gacha/free-price.svg?v=1.0.322';price.alt='FREE';$('gachaMachineRig').append(price);
  const lines=[
   ['よく頑張ったのう！','做得好！','Well done!'],
   ['ここまで進めてくれたお礼じゃ！','這是感謝你努力到現在的禮物！','Here is a gift for getting this far!'],
@@ -91,13 +94,11 @@ window.PresentTutorial=(()=>{
    if(active)return true;
    if(window.ClosetTutorial?.isActive())return false;
    const milk=previewFarm==='milk',data=milk?window.MilkTutorial?.getProgress():state;
-   if(!data)return false;
+   if(!data||data.demoSuppressPresentTutorial)return false;
    record=getPresentTutorialProgress(data);
    if(record.done||wardrobeOpen||document.querySelector('dialog[open]')||!$('missionPanel').hidden||milk&&data.panel)return false;
-   // The gift belongs to the earning/recruitment pause, not only the five-hire finale.
-   const tutorialStep=milk?data.step:state.tutorial;
-   const ready=['waitRecruit','done'].includes(tutorialStep)&&(milk?milkBuild.phase==='complete'&&!milkBuild.skipTutorial:state.phase==='operation'&&!state.skipTutorial);
-   if(ready&&(record.started||data.coins>=85)){start();return true}
+   const guide=FarmTutorial.view({step:milk?data.step:state.tutorial,complete:milk?milkBuild.phase==='complete':state.phase==='operation',skipTutorial:milk?milkBuild.skipTutorial:state.skipTutorial,coins:presentTutorialCoins(data)});
+   if(guide.presentReady&&(record.started||guide.presentEligible)){start();return true}
    return false;
   },
   isActive:()=>active,

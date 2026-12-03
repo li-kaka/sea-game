@@ -55,7 +55,8 @@ function renderWardrobeCategoryTabs(category){
  const status=$('wardrobeUnlockStatus');if(status)setText(status,`${t('已解锁')} ${unlockedWardrobeCount()}/${wardrobeCatalogByKey.size} · ${t('扭蛋解锁新服装')}`);
  document.querySelectorAll('[data-rarity-filter]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.rarityFilter===wardrobeRarity)));
 }
-function chooseWardrobeCategory(category){
+function chooseWardrobeCategory(category,{rarity='N'}={}){
+ wardrobeRarity=['N','R','SR'].includes(rarity)?rarity:'N';
  wardrobeMode=category==='suit'?'suit':'single';
  if(category!=='suit')wardrobeCategory=category;
  $('wardrobeScroll').scrollTop=0;renderWardrobe();
@@ -64,16 +65,17 @@ const wardrobeNav=document.createElement('nav');wardrobeNav.id='wardrobeCategory
 for(const id of wardrobeCategoryOrder){
  const group=WARDROBE_CATEGORIES.find(group=>group.id===id);if(!group)continue;
  const button=document.createElement('button');button.type='button';button.dataset.category=id;button.setAttribute('aria-label',t(group.name));button.title=t(group.name);button.setAttribute('aria-pressed','false');
- const img=document.createElement('img');img.alt='';img.src=`img/closet/tab-${id}.svg?v=1.0.301`;img.draggable=false;
+ const img=document.createElement('img');img.alt='';img.src=`img/closet/tab-${id}.svg?v=1.0.322`;img.draggable=false;
  const alert=document.createElement('span');alert.className='closet-category-alert';alert.hidden=true;alert.setAttribute('aria-hidden','true');
- setActionArt(alert,'img/closet/new-item-alert.svg?v=1.0.301',false);
+ setActionArt(alert,'img/closet/new-item-alert.svg?v=1.0.322',false);
  button.append(img,alert);button.onclick=()=>chooseWardrobeCategory(id);wardrobeNav.append(button);
 }
 $('wardrobeScroll').before(wardrobeNav);
 const rarityFilters=document.createElement('div');rarityFilters.className='wardrobe-rarity-filters';rarityFilters.setAttribute('role','group');rarityFilters.setAttribute('aria-label',t('服装等级'));
-for(const [id,label] of [['all','全部'],...Object.entries(WARDROBE_RARITIES)]){
+for(const [id,label] of [['N','C'],['R','R'],['SR','SR']]){
  const button=document.createElement('button');button.type='button';button.dataset.rarityFilter=id;
- button.textContent=id==='all'?t(label):id+' '+t(label);
+ button.textContent=label;
+ button.setAttribute('aria-label',label+' · '+t(WARDROBE_RARITIES[id]));
  button.onclick=()=>{wardrobeRarity=id;$('wardrobeScroll').scrollTop=0;renderWardrobe()};rarityFilters.append(button);
 }
 $('wardrobeScroll').before(rarityFilters);
@@ -116,7 +118,7 @@ undo.onclick=()=>{
  const fish=document.querySelector('.fish-character')?.contentWindow;if(!fish?.characterWardrobeReady?.()||!wardrobeHistory.length)return;
  state.outfit=fish.restoreCharacterOutfit(sanitizeWardrobeOutfit(wardrobeHistory.pop()));wardrobeSelected=null;save();renderWardrobe();
 };
-$('wardrobeGacha').querySelector('img').src='img/gacha/machine.svg?v=1.0.301';
+$('wardrobeGacha').querySelector('img').src='img/gacha/machine.svg?v=1.0.322';
 renderWardrobe();
 
 // Keep touch swiping native; add the same left/right dragging for a mouse.
@@ -149,5 +151,5 @@ wardrobeNav.addEventListener('keydown',event=>{
  button.focus();button.scrollIntoView({block:'nearest',inline:'nearest'});
 });
 for(const [id,asset]of [['wardrobeBack','back'],['wardrobeShuffle','shuffle'],['clearWardrobe','clear'],['wardrobeUndo','undo'],['wardrobeGacha','gacha']]){
- setActionArt($(id),`img/closet/${asset}-button.svg?v=1.0.301`,false);
+ setActionArt($(id),`img/closet/${asset}-button.svg?v=1.0.322`,false);
 }

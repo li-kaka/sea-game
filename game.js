@@ -25,7 +25,8 @@ const BUILDINGS=[
   "icon": "img/svg/fisher-influencer.svg",
   "price": 100,
   "cps": 0,
-  "desc": "每卖出一箱苹果，额外获得5金币。"
+  "desc": "每卖出一箱苹果，额外获得5金币。",
+  "workerLook": "chef"
  },
  {
   "name": "国王鱼人",
@@ -273,8 +274,15 @@ function recruitNotice(i,count){
  return ability?`${name}+${quantity}・${ability}`:`${name}+${quantity}`;
 }
 function firstRecruitSpeech(i){
- const greeting=constructionCopy('雇用了{name}！',{name:t(BUILDINGS[i].name)});
- return i===3?greeting:greeting+(i===4?roleAbility(i):t(BUILDINGS[i].desc));
+ const name=t(BUILDINGS[i].name),ja=GameI18n.language==='ja',en=GameI18n.language==='en';
+ const abilities={
+  0:ja?'自動で生産してくれるぞ！':en?'Produces automatically!':'會自動幫忙生產！',
+  1:ja?'タップするたびに生産量を増やしてくれるぞ！':en?'Adds production to every tap!':'每次點擊都會增加生產量！',
+  2:ja?'1箱売るごとに、獲得コインを増やしてくれるぞ！':en?'Adds bonus coins for each box sold!':'每賣一箱貨都會增加獎勵金幣！',
+  4:ja?'定期的に商品を自動で売ってくれるぞ！':en?'Sells products automatically at regular intervals!':'會定時自動幫忙賣貨！',
+  3:ja?'農場をレベルアップすると、コインをくれるぞ！':en?'Awards bonus coins when the farm levels up!':'農場升級時會送獎勵金幣！'
+ };
+ return (ja?`${name}が来たぞ！`:en?`${name} has arrived! `:`${name}來了！`)+abilities[i];
 }
 function productionNumber(n){
  if(!Number.isFinite(n))return '∞';
@@ -381,76 +389,8 @@ function greetPurchase(){
  const speech=$('purchaseSpeech');speech.hidden=false;animatePurchaseSpeech(message);talkOnce();
  clearTimeout(purchaseSpeechTimer);purchaseSpeechTimer=setTimeout(()=>speech.hidden=true,Math.max(2700,2100+message.length*60));
 }
-function resetPurchaseSpeech(){talkPending=false;clearTimeout(purchaseSpeechTimer);cancelAnimationFrame(purchaseSpeechFrame);purchaseSpeechFrame=0;purchaseSpeechLast=-Infinity;lastPurchaseSpeech='';$('purchaseSpeech').hidden=true}
-const TUTORIAL_ORDER=['start','click','appleFlight','balance','sellGoal','growComplete','sellIntro','sell','saleReward','saleCoins','shop','hireCoins','hireConditions','hireUnlock','hireExplain','hireFirst','employee','rateFlying','rate','hireSkills','hireHelp','mission0','mission1','mission2','mission3','mission4','mission5','mission6','mission7','mission8','mission9','mission17','mission10','mission11','mission12','mission13','mission14','mission15','mission16','mission18','mission19','mission20','mission21','mission22','factory','newFactory','waitRecruit','closing','done'];
-const TUTORIAL_LINES={
- factory:'右上角可以查看招募进度，先雇满5名鱼人吧！',newFactory:'右上角可以查看招募进度，先雇满5名鱼人吧！',closing:'开始工作吧！'
-};
-const growGuideLines={
- start:'好！接下来生产苹果吧！',
- click:'点击上面的按钮吧！',
- appleFlight:'点击上面的按钮吧！',
- balance:'来生产30个苹果吧！',
- sellGoal:'继续点击吧！',
- growComplete:'哦！已经生产了30个苹果！'
-};
-const sellGuideLines={
- sellIntro:'已经装好一箱苹果了！',
- sell:'卖掉苹果，赚取金币吧！',
- saleReward:'做得好！',
- saleCoins:'这样就拿到金币了！'
-};
-const hireGuide={
- shop:['哦！可以雇用第一位员工了！',76.416,640.192,271.609],
- hireCoins:['用金币来雇用员工吧！',107.416,640.192,233.609],
- hireConditions:['完成名牌上写着的条件，',80.416,640.192,285.609],
- hireUnlock:['就能解锁新的员工！',83.416,640.192,259.609],
- hireExplain:['各位鱼人都有自己的技能。',37.416,686.192,359.609],
- hireFirst:['先雇用这位兼职鱼人吧！',59.416,638.192,321.609],
- employee:['这位兼职鱼人会提高苹果的生产速度！',97.416,99.192,284.609],
- rateFlying:['这位兼职鱼人会提高苹果的生产速度！',97.416,99.192,284.609],
- rate:['这位兼职鱼人会提高苹果的生产速度！',97.416,99.192,284.609],
- hireSkills:['每位鱼人都有独特的技能，',130.416,780.192,223.609],
- hireHelp:['会帮助你提高工厂的产量！',130.416,780.192,247.609]
-};
-const HIRE_DELAYS={
- shop:[3,'hireCoins'],hireCoins:[2.7,'hireConditions'],hireConditions:[2.7,'hireUnlock'],
- hireUnlock:[2.7,'hireExplain'],hireExplain:[2.7,'hireFirst'],
- rate:[3,'hireSkills'],hireSkills:[2.7,'hireHelp'],hireHelp:[2.7,'mission0']
-};
-const missionLines=[
- 'あの上の工場は、まだレベル1じゃ！','工場をどんどん大きくするのじゃ！',
- 'ミッションをクリアすると、工場のレベルを上げられるぞ！',
- 'このボタンを押すと、ミッションを確認できるぞ！',
- 'ミッションをクリアして、お金を稼ぐのじゃ！',
- 'ワシから最初のミッションを出してやろう！',
- 'スタッフを5人雇えば、このミッションは達成じゃ！',
- 'さっそくスタッフを集めてくるのじゃ！',
- 'おお！ミッション達成じゃ！報酬を受け取るのじゃ！',
- 'よくやったのう！これでコインが増えたぞ！',
- '＋ボタンを押すと、レベルアップに必要なお金が確認できるぞ！',
- '必要なコインが貯まったら、ここからレベルアップできるぞ！',
- 'ミッションをクリアしてコインを集め、','工場をどんどん大きくするのじゃ！',
- '＋ボタンを押すと、レベルアップに必要なお金が確認できるぞ！',
- 'おおっ！育てるのじゃ！','ミッションを達成したようじゃぞ！確認してみるのじゃ！',
- '次は工場のレベルを上げてみるのじゃ！',
- 'おお！ミッション達成じゃ！報酬を受け取るのじゃ！',
- 'これでチュートリアルはおしまいじゃ！','さあ、自分だけの工場を',
- 'どんどん大きくするのじゃ！','ワシも応援しておるぞ！'
-];
-// Shared post-reward sequence: wallet → level → plus → upgrade panel → closing.
-function nextMissionGuideStep(number){
- if([3,7,8,10,11,16,18].includes(number))return null;
- if(number===13)return 'mission19';
- if(number>=19)return number===22?'done':'mission'+(number+1);
- if(number===9)return 'mission17';
- if(number===17)return 'mission10';
- return number===13||number===15?'done':'mission'+(number+1);
-}
-// Pointer presence follows the accepted Apple tutorial in every farm.
-function tutorialPointer(step){
- return ({click:'produce',appleFlight:'produce',balance:'produce',sellGoal:'produce',growComplete:'produce',sell:'sell',hireFirst:'hire',mission7:'closeMission'})[step]||null;
-}
+function resetPurchaseSpeech(){const bubble=$('purchaseSpeech');delete bubble.dataset.recruitIntro;delete bubble.dataset.speechSide;for(const key of ['left','top','width'])bubble.style.removeProperty(key);$('speechPath').closest('svg').style.removeProperty('transform');talkPending=false;clearTimeout(purchaseSpeechTimer);cancelAnimationFrame(purchaseSpeechFrame);purchaseSpeechFrame=0;purchaseSpeechLast=-Infinity;lastPurchaseSpeech='';$('purchaseSpeech').hidden=true}
+const {TUTORIAL_ORDER, TUTORIAL_LINES, growGuideLines, sellGuideLines, hireGuide, HIRE_DELAYS, missionLines, nextMissionGuideStep, tutorialPointer}=FarmTutorial;
 function missionStep(){return /^mission\d+$/.test(state.tutorial)?Number(state.tutorial.slice(7)):-1}
 const tutorialAppleFlights=new Set();
 function tutorialActive(){return state.phase==='operation'&&state.tutorial!=='done'}
@@ -464,6 +404,25 @@ function speakTutorial(message,alreadyTranslated=false){
  resetPurchaseSpeech();const speech=$('purchaseSpeech');speech.hidden=false;animatePurchaseSpeech(message,!alreadyTranslated);talkOnce();
  purchaseSpeechTimer=setTimeout(()=>{speech.hidden=true},TUTORIAL_SPEECH_DURATION);
 }
+function positionRecruitIntroduction(){
+ const speech=$('purchaseSpeech');if(speech.hidden||!speech.dataset.recruitIntro)return;
+ const frame=$('residentCharacter'),phone=document.querySelector('.phone'),box=phone.getBoundingClientRect(),rig=frame.getBoundingClientRect();
+ const svg=frame.contentDocument?.querySelector('#character svg'),matrix=svg?.getScreenCTM();
+ if(!matrix)return;
+ const point=svg.createSVGPoint();point.x=50;point.y=52;
+ const head=point.matrixTransform(matrix),width=box.width*.45;
+ const right=rig.left+head.x-box.left+width+box.width*.04<box.width;
+ // Use the visible edge of the face, not a percentage of the padded SVG viewport.
+ point.x=right?72:28;point.y=54;
+ const anchor=point.matrixTransform(matrix);
+ const mouthX=rig.left+anchor.x-box.left,mouthY=rig.top+anchor.y-box.top;
+ speech.style.width=width+'px';speech.dataset.speechSide=right?'right':'left';
+ speech.style.left=(right?mouthX+box.width*.03:mouthX-width)+'px';
+ speech.style.top=(mouthY-speech.getBoundingClientRect().height*26/85)+'px';
+ $('speechPath').closest('svg').style.transform=right?'none':'scaleX(-1)';
+}
+function speakRecruitIntroduction(i){speakTutorial(firstRecruitSpeech(i),true);$('purchaseSpeech').dataset.recruitIntro='true';positionRecruitIntroduction()}
+window.addEventListener('resize',positionRecruitIntroduction);
 function speakTutorialSequence(messages,index=0){
  if(!messages[index])return;
  speakTutorial(messages[index],true);
@@ -476,6 +435,7 @@ function restingRect(element){
  while(node&&node!==phone){left+=node.offsetLeft;top+=node.offsetTop;node=node.offsetParent}
  return {left:box.left+left,top:box.top+top,width:element.offsetWidth,height:element.offsetHeight};
 }
+function tutorialEvent(event,values={}){const next=FarmTutorial.transition(state.tutorial,event,values);if(next)setTutorialStep(next);return next}
 function setTutorialStep(step,messageOverride=null,messageIsTranslated=false){
  state.tutorial=step;state.tutorialTime=0;guideTyping.delete($('growGuideText'));render();
  if(step==='hireCoins')animateRecruitBoard();
@@ -488,10 +448,11 @@ function setTutorialStep(step,messageOverride=null,messageIsTranslated=false){
 }
 function renderTutorial(){
  const active=tutorialActive(),at=TUTORIAL_ORDER.indexOf(state.tutorial),phone=document.querySelector('.phone');
+ const guide=FarmTutorial.view({step:state.tutorial,complete:state.phase==='operation',skipTutorial:state.skipTutorial,sold:state.soldApples,coins:state.coins,closetTutorial:state.closetTutorial});
  phone.classList.toggle('operation-tutorial',active);
- phone.classList.toggle('apple-tutorial-active',!state.skipTutorial&&!state.closetTutorial&&(state.phase!=='operation'||state.tutorial!=='done'));
- const visibility={'.balance':at>=1,'.building-shop':at>=TUTORIAL_ORDER.indexOf('hireCoins'),'.rate':at>=TUTORIAL_ORDER.indexOf('rateFlying'),'.factory-hud':at>=TUTORIAL_ORDER.indexOf('factory')};
- for(const [selector,shown]of Object.entries(visibility))document.querySelector(selector==='.building-shop'?'.building-shop:not(.milk-live-hiring)':selector).classList.toggle('tutorial-hidden',active&&!shown||selector==='.building-shop'&&state.soldApples===0);
+ phone.classList.toggle('apple-tutorial-active',!guide.navigationVisible&&!state.skipTutorial);
+ const visibility={'.balance':guide.stockVisible,'.building-shop':guide.recruitmentVisible,'.rate':guide.rateVisible,'.factory-hud':at>=TUTORIAL_ORDER.indexOf('factory')};
+ for(const [selector,shown]of Object.entries(visibility))document.querySelector(selector==='.building-shop'?'.building-shop:not(.milk-live-hiring)':selector).classList.toggle('tutorial-hidden',selector==='.building-shop'?!guide.recruitmentVisible:active&&!shown);
  const grow=active&&farmStage()===1&&growGuideLines[state.tutorial];
  const step=grow?(state.tutorial==='appleFlight'?'click':state.tutorial):'';
  if(phone.dataset.growStep!==step)phone.dataset.growStep=step;
@@ -513,20 +474,18 @@ function renderTutorial(){
   }
  }
  $('growGuide').hidden=!(grow||sell||hire||mission>=0);
- $('growGuideShade').hidden=!(grow||sell||hire||mission>=0)||[1,12,13,19,20,21,22].includes(mission);
+ $('growGuideShade').hidden=!(grow||sell||hire||mission>=0)||!guide.shadeVisible;
  const guideFish=$('growGuide').querySelector('.grow-guide-dialogue>img');
- guideFish.src='img/svg/'+(mission===22?'tutorial-end-fish':'build-guide-fish')+'.svg?v=1.0.301';
+ guideFish.src='img/svg/'+(mission===22?'tutorial-end-fish':'build-guide-fish')+'.svg?v=1.0.322';
  $('produce').disabled=step==='growComplete'||!!sell;
- if(mission>=0){
- setTypedGuide($('growGuideText'),missionLines[mission],true);
- if(mission===11)setTypedGuide($('missionUpgradeHint'),missionLines[mission],true);
-}
- else if(grow||sell||hire)setTypedGuide($('growGuideText'),grow||sell||hire[0]);
- else guideTyping.delete($('growGuideText'));
- const pointer=active?tutorialPointer(state.tutorial):null;
- $('growGuide').querySelector('.grow-guide-tap').hidden=pointer!=='produce';
- $('growGuide').querySelector('.sell-guide-tap').hidden=pointer!=='sell';
- $('growGuide').querySelector('.hire-guide-tap').hidden=pointer!=='hire';
+ FarmExperience.renderUpgradeHint({panel:$('factoryUpgradeDialog'),text:$('missionUpgradeHint'),step:state.tutorial,message:missionLines[11],write:setTypedGuide});
+ if($('growGuide').hidden)guideTyping.delete($('growGuideText'));
+ FarmExperience.renderGuide({root:$('growGuide'),step:state.tutorial,active:!$('growGuide').hidden,message:FarmExperience.textFor(state.tutorial,{translate:source=>/[ぁ-んァ-ン]/.test(source)?GameI18n.translateDialogue(source):t(source)}),write:(text,message)=>setTypedGuide(text,message,true)});
+ FarmExperience.renderPresentation({host:phone,step:state.tutorial,active:active&&previewFarm!=='milk',roles:{
+  worker:[...document.querySelectorAll('.fish-worker')],produce:$('produce'),sell:$('sellCrate'),stock:[$('balance'),document.querySelector('.apple-mark')],coins:document.querySelector('.coin-balance'),
+  rate:document.querySelector('.rate'),mission:$('missionEntry'),hire:document.querySelector('.building-shop:not(.milk-live-hiring)'),
+  firstHire:document.querySelector('.building-shop:not(.milk-live-hiring) [data-building="0"]'),level:$('factoryEntry'),plus:$('factoryEntry')?.querySelector('.level-badge-plus')
+ }});
  const typing=guideTyping.get($('growGuideText'));
  $('guideTouchSurface').hidden=$('growGuide').hidden||$('factoryUpgradeDialog').open||
   !(nextGuideStep()||typing&&$('growGuideText').textContent!==typing.text);
@@ -538,33 +497,23 @@ function updateTutorial(dt){
   state.missionCompletionAnnounced=true;setTutorialStep(state.missionRewardClaimed?'mission9':'mission16');return;
  }
  if(!tutorialActive())return;state.tutorialTime+=dt;
+ if(tutorialEvent('staffReady',{employees:employeeCount()}))return;
  const mission=missionStep();
  if(mission>=0){
-  if(mission===18&&state.tutorialTime>=1.1){$('missionPanel').hidden=true;setTutorialStep('mission9');return}
+  if(mission===18&&state.tutorialTime>=FarmTutorial.REWARD_RECEIPT_SECONDS){$('missionPanel').hidden=true;tutorialEvent('rewardSettled');return}
   const typing=missionLines[mission].length*GUIDE_CHARACTER_SECONDS;
   if(mission===7){
    if(employeeCount()>=5){$('missionPanel').hidden=false;setTutorialStep('mission8')}
   }
   return;
  }
- if(growGuideLines[state.tutorial]&&state.tutorial!=='growComplete'&&state.apples>=currentCrateSize()){
-  setTutorialStep('growComplete');return;
- }
- if(state.tutorial==='balance'&&state.apples>=10){setTutorialStep('sellGoal');return}
+ const productionNext=FarmTutorial.transition(state.tutorial,'productArrived',{stock:state.apples,target:currentCrateSize()});
+ if(productionNext&&state.tutorial!=='appleFlight'){setTutorialStep(productionNext);return}
  // Resume safely if a worker or flight was interrupted by a reload.
  if(state.tutorial==='employee'&&state.tutorialTime>18&&!workers.length&&!workerQueue.length)flyRateGain(unitCps(0),0);
- if(state.tutorial==='rateFlying'&&state.tutorialTime>3)setTutorialStep('rate');
+ if(state.tutorial==='rateFlying'&&state.tutorialTime>3)tutorialEvent('rateArrived');
 }
-function nextGuideStep(){
- const mission=missionStep();
- if(mission>=0){
-  return nextMissionGuideStep(mission);
- }
- const step=state.tutorial;
- const transitions={start:'click',growComplete:'sellIntro',sellIntro:'sell',
-  saleReward:'saleCoins',saleCoins:'shop',factory:'waitRecruit',newFactory:'waitRecruit',closing:'done'};
- return transitions[step]||HIRE_DELAYS[step]?.[1]||null;
-}
+function nextGuideStep(){return FarmTutorial.next(state.tutorial)}
 document.addEventListener('click',event=>{
  if(previewFarm==='milk'||event.target.closest('.settings,#settingsDialog,#resetConfirmDialog,#wardrobeView,#gachaDialog,#mobileDemoDialog,#mobileDemoToggle,.debug-events')||state.skipTutorial)return;
  if(openingDialogueActive())return; // The opening already completes a line before advancing.
@@ -576,21 +525,11 @@ document.addEventListener('click',event=>{
  if(!guide)return;
  const typing=guideTyping.get(guide);
  if(!typing)return;
- if(guide.textContent!==typing.text){
-  event.preventDefault();event.stopImmediatePropagation();
-  typing.complete=true;
-  guide.textContent=typing.text;
-  return;
- }
- const next=tutorialActive()&&guide===$('growGuideText')?nextGuideStep():null;
- if(next){
-  event.preventDefault();event.stopImmediatePropagation();
-  setTutorialStep(next);
- }
+ FarmExperience.advance({event,text:guide,typing,next:tutorialActive()&&guide===$('growGuideText')?nextGuideStep():null,setStep:setTutorialStep});
 },true);
 function clearTutorialFlights(){for(const flight of tutorialAppleFlights){flight.cancelled=true;flight.animation?.cancel();flight.image.remove()}tutorialAppleFlights.clear()}
 function flyTutorialApple(event){
- if(state.tutorial==='click')setTutorialStep('appleFlight');
+ const started=FarmTutorial.transition(state.tutorial,'produceStarted');if(started)setTutorialStep(started);
  const golden=state.events.frenzy>0;
  const amount=golden?GOLDEN_APPLES_PER_TAP:1+state.owned[1]*farmerTapBonus();
  if(golden){animateProductionPress();clickEffects(event,amount)}
@@ -599,7 +538,7 @@ function flyTutorialApple(event){
  const endX=target.left+target.width*.55,endY=target.top+target.height*.5;
  const image=document.createElement('img');image.src=golden?'img/svg/apple-gold.svg?v=frenzy16':'img/svg/apple.svg';image.alt='';image.className='construction-gear-flight';image.style.cssText=`left:${startX-size/2}px;top:${startY-size/2}px;width:${size}px;height:${size}px`;document.body.append(image);
  const flight={image,cancelled:false,animation:null};tutorialAppleFlights.add(flight);playHarvestSound();
- const arrive=()=>{image.remove();tutorialAppleFlights.delete(flight);if(flight.cancelled||state!==session)return;state.handmade+=amount;earn(amount);displayed=state.apples;lastPaintedBalance=null;if(state.tutorial==='appleFlight')setTutorialStep('balance');save();render();};
+ const arrive=()=>{image.remove();tutorialAppleFlights.delete(flight);if(flight.cancelled||state!==session)return;state.handmade+=amount;earn(amount);displayed=state.apples;lastPaintedBalance=null;const next=FarmTutorial.transition(state.tutorial,'productArrived',{stock:state.apples,target:currentCrateSize()});if(next)setTutorialStep(next);save();render();};
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){arrive();return}
  flight.animation=image.animate([{transform:'translate(0,0) scale(1) rotate(0deg)'},{transform:`translate(${(endX-startX)*.35-18}px,${(endY-startY)*.5}px) scale(.85) rotate(90deg)`,offset:.5},{transform:`translate(${endX-startX}px,${endY-startY}px) scale(.4) rotate(180deg)`}],{duration:500,easing:'cubic-bezier(.3,.1,.5,1)',fill:'forwards'});
  flight.animation.finished.then(arrive,()=>{});
@@ -637,7 +576,7 @@ function animateRecruitBoard(board=document.querySelector('.building-shop:not(.m
  });
 }
 function recruitAvailableInTutorial(){
- return !tutorialActive()||TUTORIAL_ORDER.indexOf(state.tutorial)>=TUTORIAL_ORDER.indexOf('hireFirst');
+ return state.skipTutorial||FarmExperience.canAct(state.tutorial,'hire');
 }
 function buyBuilding(i){
  if(state.phase!=='operation'||!visible(i)||state.owned[i]>=RECRUIT_LIMITS[i]||!recruitAvailableInTutorial()||!spendCoins(buildingCost(i)))return false;
@@ -648,14 +587,14 @@ function buyBuilding(i){
  if(state.milestoneTimes.fiveEmployees===null&&employeeCount()===5)state.milestoneTimes.fiveEmployees=state.playSeconds;
  if(intro)state.introRecruit=true;
  syncRecruitGains();
- if(intro&&tutorialActive())setTutorialStep('employee');
+ if(intro&&tutorialActive())tutorialEvent('hired');
  else if(firstOfType){
   const nextTutorialLine=tutorialActive()?TUTORIAL_LINES[state.tutorial]:null;
   if(nextTutorialLine)speakTutorialSequence([firstRecruitSpeech(i),t(nextTutorialLine)]);
-  else speakTutorial(firstRecruitSpeech(i),true);
+  else speakRecruitIntroduction(i);
  }
  else if(!tutorialActive()&&!['complete','workers','choice','upgrade'].includes(state.recruitGoalGuide)&&state.farmUpgradeGuide==='done')greetPurchase();
- queueWorkers(1,unitCps(i),i);save();render();
+ if(!(intro&&tutorialActive()))queueWorkers(1,unitCps(i),i);save();render();
  swingRecruitTag(i);notify(recruitNotice(i,1),true);return true
 }
 function buyUpgrade(id){
@@ -700,7 +639,7 @@ try{sfxEnabled=localStorage.getItem('sea-game-sfx')!=='off'}catch{}
 // Background music is independent from sound effects and starts on user input.
 let musicEnabled=true,musicActivated=false;
 try{musicEnabled=localStorage.getItem('sea-game-music')!=='off'}catch{}
-const backgroundMusic=new Audio('audio/cozy-game-groove.mp3?v=1.0.301');
+const backgroundMusic=new Audio('audio/cozy-game-groove.mp3?v=1.0.322');
 backgroundMusic.loop=true;backgroundMusic.volume=.21;backgroundMusic.preload='metadata';
 function syncBackgroundMusic(){
  if(!musicEnabled||!musicActivated||document.hidden){backgroundMusic.pause();return}
@@ -751,17 +690,17 @@ function playHarvestSound(){
   note.onended=()=>{note.disconnect();gain.disconnect()};
  }catch{}
 }
-const recruitSound=new Audio('audio/yahoooo-mario.mp3?v=1.0.301');
+const recruitSound=new Audio('audio/yahoooo-mario.mp3?v=1.0.322');
 recruitSound.preload='auto';
 function playRecruitSound(){
  if(!sfxEnabled)return;
  recruitSound.currentTime=0;
  recruitSound.play().catch(()=>{});
 }
-const cashRegisterSound=new Audio('audio/cha-ching-money.mp3?v=1.0.301');
+const cashRegisterSound=new Audio('audio/cha-ching-money.mp3?v=1.0.322');
 cashRegisterSound.preload='auto';
 // Play the supplied mechanical recording once per successful draw.
-const gachaMechanicalSound=new Audio('audio/gacha_mechanical.wav?v=1.0.301');
+const gachaMechanicalSound=new Audio('audio/gacha_mechanical.wav?v=1.0.322');
 gachaMechanicalSound.preload='auto';
 function stopGachaMechanicalSound(){
  gachaMechanicalSound.pause();gachaMechanicalSound.currentTime=0;
@@ -770,7 +709,7 @@ function playGachaMechanicalSound(){
  if(!sfxEnabled)return;
  stopGachaMechanicalSound();gachaMechanicalSound.play().catch(()=>{});
 }
-const capsuleOpenSound=new Audio('audio/capsule_open_cute.wav?v=1.0.301');
+const capsuleOpenSound=new Audio('audio/capsule_open_cute.wav?v=1.0.322');
 capsuleOpenSound.preload='auto';
 function stopCapsuleOpenSound(){
  capsuleOpenSound.pause();capsuleOpenSound.currentTime=0;
@@ -838,7 +777,7 @@ function sellAppleCrates(){
  const saleNotice=farmStage()===3?'苹果电脑已售出':juice?'苹果汁箱已售出':'苹果箱已售出';
  const notice=[`${t(saleNotice)} +${number(earnedCoins)} ${t('金币')}`];
  if(saleBonus)notice.push(`${t('鱼人售货奖励')} +${number(saleBonus)} ${t('金币')}`);
- if(state.tutorial==='sell'||state.tutorial==='sellIntro')setTutorialStep('saleReward');
+ const next=FarmTutorial.transition(state.tutorial,'saleCompleted');if(next)setTutorialStep(next);
  else notify(notice.join(' · '));
 }
 
@@ -862,7 +801,7 @@ $('buildings').innerHTML=RECRUITABLE_BUILDING_IDS.map(i=>{
    ${i===3?'':'<span class="recruit-ability"></span>'}
    ${unlock?`<span class="recruit-condition">${unlock.label}</span>`:''}
   </div>
-  <span class="recruit-price" aria-hidden="true"><img src="img/svg/level-one-coin.svg?v=1.0.301" alt=""><span></span></span>
+  <span class="recruit-price" aria-hidden="true"><img src="img/svg/level-one-coin.svg?v=1.0.322" alt=""><span></span></span>
  </div>`;
 }).join('');
 const recruitCards=[...$('buildings').children];
@@ -986,51 +925,53 @@ function renderEvents(){
  if(!boosted){$('goldRain').replaceChildren();rainCarry=0;productionTap?.cancel();productionTap=null}
 }
 
-// DEMO: summon a worker fishman. It enters from off-stage right, walks left to a
-// random spot in the open floor, waves, then keeps walking left off-screen
-// without turning round. Up to WORKER_LIMIT at once; further clicks do nothing.
-// Each one gets its own entry delay, pace and spot so a burst of clicks does not
-// send out a single column of identical fishmen.
+// Recruits follow one foreground lane, entering right and leaving left after waving.
+// Queue arrivals so their wave stops do not stack on top of each other.
 // Ordinary visitors share a cached sprite atlas.
 const workers=[];
 // WORKER_START puts the frame just far enough right that the fishman drawn
 // inside it is off the phone's edge, so a click shows a step almost at once.
-const WORKER_LIMIT=10,WORKER_START=92,WORKER_EXIT=-40,WORKER_LEAVE=-24,WORKER_MIN=34,WORKER_MAX=62,WORKER_GAP=7;
+const WORKER_LIMIT=10,WORKER_START=82,WORKER_EXIT=-70,WORKER_LEAVE=-55,WORKER_MIN=22,WORKER_MAX=22,WORKER_GAP=7;
 // Both rigs share the same ground baseline; positive depth is nearer the viewer.
 const characterDepthLayer=depth=>3+Math.round((depth+2)*10);
 document.querySelector('.fish-character').style.zIndex=String(characterDepthLayer(0));
-function workerTarget(){
- // Reserve upcoming stops too, so a batch cannot all choose the same empty spot.
- // Departing visitors only occupy their current position, not their old stop.
- const occupied=workers.map(worker=>({
-  x:worker.phase==='out'?worker.x:worker.target,depth:worker.depth
- })).filter(spot=>spot.x>=WORKER_MIN-WORKER_GAP&&spot.x<=WORKER_MAX+WORKER_GAP);
- let best=null,bestScore=-Infinity;
- // Sample the whole floor rather than falling back to a fully random position
- // when crowded. Depth separation lets nearby fish overlap without stacking.
- for(let column=0;column<15;column++)for(let row=0;row<5;row++){
-  const x=WORKER_MIN+(column+Math.random())/15*(WORKER_MAX-WORKER_MIN);
-  const depth=-2+(row+Math.random());
-  let nearest=Infinity,crowding=0;
-  for(const spot of occupied){
-   const distance=((x-spot.x)/WORKER_GAP)**2+((depth-spot.depth)/2.5)**2;
-   nearest=Math.min(nearest,distance);crowding+=Math.exp(-distance);
-  }
-  const score=occupied.length?nearest-.15*crowding:Math.random();
-  if(score>bestScore){bestScore=score;best={x,depth}}
- }
- return best;
+function workerTarget(){return {x:22,depth:0}}
+// One route and clock for every farm: walk left, wave, continue left.
+const RECRUIT_WALK_SPEED=32,RECRUIT_WAVE_TIME=1.5;
+const RECRUIT_ARRIVAL_TIME=(WORKER_START-WORKER_MIN)/RECRUIT_WALK_SPEED;
+const RECRUIT_DURATION=RECRUIT_ARRIVAL_TIME+RECRUIT_WAVE_TIME+(WORKER_MIN-WORKER_EXIT)/RECRUIT_WALK_SPEED;
+function recruitMotion(time){
+ const wave=time>=RECRUIT_ARRIVAL_TIME&&time<RECRUIT_ARRIVAL_TIME+RECRUIT_WAVE_TIME;
+ const leaving=time>=RECRUIT_ARRIVAL_TIME+RECRUIT_WAVE_TIME;
+ const poseTime=wave?time-RECRUIT_ARRIVAL_TIME:leaving?time-RECRUIT_ARRIVAL_TIME-RECRUIT_WAVE_TIME:Math.max(0,time);
+ return {x:time<0?WORKER_START:wave?WORKER_MIN:leaving?WORKER_MIN-poseTime*RECRUIT_WALK_SPEED:WORKER_START-time*RECRUIT_WALK_SPEED,
+  phase:time<0?'wait':wave?'wave':leaving?'out':'in',
+  pose:time<0?0:wave?28+Math.min(45,Math.floor(poseTime*30)):1+Math.floor((poseTime%.9)*30),done:time>=RECRUIT_DURATION};
+}
+function sizeRecruitWorker(wrap){
+ const phone=document.querySelector('.phone'),resident=$('residentCharacter');
+ const produce=previewFarm==='milk'?[...document.querySelectorAll('.dairy-produce,.milk-live-produce')].find(button=>button.getBoundingClientRect().width>0):$('produce');
+ if(!produce)return;
+ const bounds=phone.getBoundingClientRect(),rig=resident.getBoundingClientRect(),button=produce.getBoundingClientRect();
+ const parent=wrap.parentElement.getBoundingClientRect();
+ wrap.style.width=rig.width+'px';wrap.style.height=rig.height+'px';
+ wrap.style.top=(button.top-parent.top-rig.height*.59+bounds.width*.065)+'px';
 }
 // All ordinary visitors share the same pre-rendered poses. The resident keeps
 // its live deformation engine; visitors no longer need a full editor iframe each.
 const workerAtlas=new Image();workerAtlas.src='img/worker-atlas.webp?v=floor73';
-const suitAtlas=new Image();suitAtlas.src='img/worker-suit-atlas.webp?v=floor73';
-const kingAtlas=new Image();kingAtlas.src='img/worker-king-atlas.webp?v=1';
+const suitAtlas=new Image();suitAtlas.src='img/worker-suit-atlas.webp?v=1.0.322';
+const kingAtlas=new Image();kingAtlas.src='img/worker-king-atlas.webp?v=1.0.322';
 const mutantAtlas=new Image();mutantAtlas.src='img/worker-mutant-atlas.webp?v=1';
 const sharkAtlas=new Image();sharkAtlas.src='img/worker-shark-atlas.webp?v=look109';
 const clownAtlas=new Image();clownAtlas.src='img/worker-clown-atlas.webp?v=look109';
 const alienAtlas=new Image();alienAtlas.src='img/worker-alien-atlas.webp?v=look109';
-const farmerAtlas=new Image();farmerAtlas.src='img/worker-farmer-atlas.webp?v=1';
+const farmerAtlas=new Image();farmerAtlas.src='img/worker-farmer-atlas.webp?v=1.0.322';
+const chefAtlas=new Image();chefAtlas.src='img/worker-chef-atlas.webp?v=1.0.322';
+function recruitWorkerAtlas(building){
+ const look=BUILDINGS[building]?.workerLook||'ordinary';
+ return ({'shark-suit':sharkAtlas,'clown-suit':clownAtlas,alien:alienAtlas,'ivory-king':kingAtlas,'navy-suit':suitAtlas,'milk-frog':mutantAtlas,farmer:farmerAtlas,chef:chefAtlas})[look]||workerAtlas;
+}
 let spareWorkerFrame=null;
 function makeWorkerFrame(){
  const wrap=document.createElement('div');
@@ -1055,12 +996,17 @@ function paintWorkerPose(wrap,index){
 }
 function positionWorker(wrap,x){
  // Percent transform is relative to the 40%-wide visitor, avoiding layout per step.
- wrap.style.transform=`translate3d(${x*2.5}%,0,0)`;
+ wrap.style.transform=`translate3d(${x}cqw,0,0)`;
 }
 // Every building purchase sends that many ordinary fishmen on stage. Only WORKER_LIMIT fit at once,
 // so the rest wait here and walk on as earlier ones leave.
 let workerQueue=[];
-function queueWorkers(count,gain=0,building=null){for(let i=0;i<count;i++)workerQueue.push({gain,building});if(gain>0)rateDeferred+=gain*count}
+function queueWorkers(count,gain=0,building=null){
+ if(gain>0)rateDeferred+=gain*count;
+ // A real single hire starts now; only bulk DEMO arrivals are staggered.
+ if(count===1&&summonWorker(gain,building))return;
+ for(let i=0;i<count;i++)workerQueue.push({gain,building});
+}
 // Reprice recruits still waiting or walking when permanent production changes.
 // Labels already in flight finish with the amount displayed when they departed.
 function syncRecruitGains(){
@@ -1080,7 +1026,7 @@ function drainWorkerQueue(dt){
 function summonWorker(gain=0,building=null){
  if(!Number.isFinite(gain))gain=0;
  const look=BUILDINGS[building]?.workerLook||'ordinary';
- const atlas=({'shark-suit':sharkAtlas,'clown-suit':clownAtlas,alien:alienAtlas,'ivory-king':kingAtlas,'navy-suit':suitAtlas,'milk-frog':mutantAtlas,farmer:farmerAtlas})[look]||workerAtlas;
+ const atlas=recruitWorkerAtlas(building);
  if(!atlas.complete||!atlas.naturalWidth||workers.length>=WORKER_LIMIT)return false;
  const frame=workerPool.pop()||spareWorkerFrame||makeWorkerFrame();
  if(frame===spareWorkerFrame)spareWorkerFrame=null;
@@ -1092,12 +1038,12 @@ function summonWorker(gain=0,building=null){
   // The first one off the mark leaves at once; the queue's own release gap
   // spaces the rest out, so each only needs a small random extra.
   delay:waiting?Math.random()*.3:0,
-  speed:23+Math.random()*8,hold:.2+Math.random()*.7};
- positionWorker(frame,WORKER_START);paintWorkerPose(frame,0);
+  speed:RECRUIT_WALK_SPEED,hold:0,time:0};
+ sizeRecruitWorker(frame);positionWorker(frame,WORKER_START);paintWorkerPose(frame,0);
  // A little depth offset so two fishmen standing near each other do not overlap
  // exactly. The lower one stands nearer the camera, so it is drawn in front.
  frame.style.setProperty('--worker-y',depth.toFixed(2)+'%');
- frame.style.zIndex=String(characterDepthLayer(depth));
+ frame.style.zIndex='27';
  workers.push(entry);
  prepareWorkerFrame();
  return true;
@@ -1106,7 +1052,7 @@ function summonWorker(gain=0,building=null){
 // ticket; the number only starts climbing once the label lands there.
 let rateDeferred=0,rateRoll=0,rateRollSpeed=0,rateFlights=0;
 function flyRateGain(gain,depth,workerX=-10){
- if(state.tutorial==='employee')setTutorialStep('rateFlying');
+ tutorialEvent('workerExited');
  const phone=document.querySelector('.phone'),rateEl=document.querySelector('.rate');
  if(!phone||!rateEl){rateDeferred=Math.max(0,rateDeferred-gain);return}
  const box=phone.getBoundingClientRect(),target=restingRect(rateEl);
@@ -1133,7 +1079,7 @@ function flyRateGain(gain,depth,workerX=-10){
  }
  const move=tag.animate(frames,{duration:1250,easing:'cubic-bezier(.33,0,.5,1)',fill:'forwards'});
  move.onfinish=()=>{
-  tag.remove();rateFlights--;if(state.tutorial==='rateFlying')setTutorialStep('rate');
+  tag.remove();rateFlights--;tutorialEvent('rateArrived');
   // Hand the amount to the ticket and let it roll up over a short beat.
   rateRoll+=gain;rateRollSpeed=rateRoll/.45;
   document.querySelector('.rate')?.classList.add('rate-bump');
@@ -1161,29 +1107,11 @@ function driveWorkers(dt){
  drainWorkerQueue(dt);
  for(let i=workers.length-1;i>=0;i--){
   const worker=workers[i];
-  if(worker.phase==='wait'){
-   worker.clock+=dt;if(worker.clock<worker.delay)continue;
-   worker.phase='in';worker.clock=0;
-  }else if(worker.phase==='in'){
-   worker.x=Math.max(worker.target,worker.x-worker.speed*dt);
-   if(worker.x<=worker.target){worker.phase='wave';worker.clock=0}
-  }else if(worker.phase==='wave'){
-   worker.clock+=dt;
-   const span=1.5+worker.hold;
-   if(worker.clock>=span){worker.phase='out';worker.clock=0}
-  }else{
-   worker.x-=worker.speed*dt;
-   // The gain pops the moment the fishman clears the left edge, not when its
-   // frame is finally retired further out.
-   if(worker.gain>0&&worker.x<=WORKER_LEAVE){flyRateGain(worker.gain,worker.depth,worker.x);worker.gain=0}
-   if(worker.x<=WORKER_EXIT){retireWorkerFrame(worker.frame);workers.splice(i,1);continue}
-  }
-  positionWorker(worker.frame,worker.x);
-  const mode=worker.phase==='wave'?'wave':worker.phase==='in'||worker.phase==='out'?'walk':'idle';
-  if(mode!==worker.poseMode){worker.poseMode=mode;worker.poseTime=0}
-  else worker.poseTime+=dt;
-  const index=mode==='walk'?1+Math.floor((worker.poseTime%.9)*30):mode==='wave'?28+Math.min(45,Math.floor(worker.poseTime*30)):0;
-  paintWorkerPose(worker.frame,index);
+  worker.time+=dt;
+  const motion=recruitMotion(worker.time);worker.x=motion.x;worker.phase=motion.phase;
+  if(worker.gain>0&&worker.x<=WORKER_LEAVE){flyRateGain(worker.gain,0,worker.x);worker.gain=0}
+  if(motion.done){retireWorkerFrame(worker.frame);workers.splice(i,1);continue}
+  positionWorker(worker.frame,worker.x);paintWorkerPose(worker.frame,motion.pose);
  }
 }
 function addTestApples(){
@@ -1246,6 +1174,7 @@ $('testTutorialComplete').onclick=()=>{fastForwardFive();finishTutorial();save()
 $('testFarmLevelTwo').onclick=()=>fastForwardFarmLevel(2);
 $('testFarmLevelThree').onclick=()=>fastForwardFarmLevel(3);
 $('testUnlockAllRecruits').onclick=fastForwardAllRecruits;
+$('testCoins').onclick=()=>{const wallet=wardrobeWallet();wallet.demoCoinCredits=(wallet.demoCoinCredits||0)+5000;wallet.coins+=5000;save();render();if(previewFarm==='milk')renderMilkBuild();if($('gachaDialog').open)renderGacha()};
 $('testApples').onclick=addTestApples;
 $('testLucky').onclick=()=>previewFarm==='milk'?window.MilkEvents?.spawn('lucky'):spawnSpecial('lucky');$('testGolden').onclick=()=>previewFarm==='milk'?window.MilkEvents?.spawn('golden'):spawnSpecial('golden');
 // DEMO: one row per fishman, ×1 and ×10. These only play the arrival
@@ -1254,7 +1183,7 @@ $('spawnGrid').replaceChildren(...RECRUITABLE_BUILDING_IDS.flatMap(i=>{const b=B
  const button=document.createElement('button');
  button.textContent=count===1?b.name:'×10';
  button.setAttribute('aria-label',`${b.name} 进场 ${count} 个`);
- button.onclick=()=>{if(state.phase!=='operation')return;greetPurchase();queueWorkers(count,0,i)};
+ button.onclick=()=>{if(previewFarm==='milk'){window.MilkTutorial?.previewWorkers(count,i);return}if(state.phase!=='operation')return;greetPurchase();queueWorkers(count,0,i)};
  return button;
 });}));
 prepareWorkerFrame();
@@ -1531,10 +1460,10 @@ function renderUpgradeArt(panel,button){
  let art=panel.querySelector('.upgrade-panel-art');
  if(!art){art=document.createElement('span');art.className='upgrade-panel-art';art.setAttribute('aria-hidden','true');panel.prepend(art)}
  const suffix=GameI18n.language==='ja'?'':`-${GameI18n.language}`;
- setActionArt(art,`img/svg/next-level-panel${suffix}.svg?v=1.0.301`,false);
+ setActionArt(art,`img/svg/next-level-panel${suffix}.svg?v=1.0.322`,false);
  let artButton=button.querySelector('.upgrade-button-art');
  if(!artButton){artButton=document.createElement('span');artButton.className='upgrade-button-art';artButton.setAttribute('aria-hidden','true');button.append(artButton)}
- setActionArt(artButton,`img/svg/level-up-${button.disabled?'disabled':'ready'}.svg?v=1.0.301`,false);
+ setActionArt(artButton,`img/svg/level-up-${button.disabled?'disabled':'ready'}.svg?v=1.0.322`,false);
 }
 const appleFactoryArt=[$('operatingFactoryArt'),$('goldenFactoryArt')];
 const BASKET_APPLE_SLOTS=15;
@@ -1637,7 +1566,7 @@ function render(){
   el.classList.toggle('unaffordable',show&&!affordable);
   el.classList.toggle('recruit-pulse',affordance.wasAffordable&&now<affordance.pulseUntil);
   const art=el.querySelector('.recruit-art');
-  const source=`img/svg/hiring/${RECRUIT_CARDS[i].art}${show?'':'-locked'}.svg?v=1.0.301`;
+  const source=`img/svg/hiring/${RECRUIT_CARDS[i].art}${show?'':'-locked'}.svg?v=1.0.322`;
   if(art.getAttribute('src')!==source)art.setAttribute('src',source);
   const ability=el.querySelector('.recruit-ability'),recruit=el.querySelector('.recruit-hit');
   const priceLabel=price<1e9?price.toLocaleString('en-US'):number(price);
@@ -2105,21 +2034,20 @@ const missionRows=new Map();
 for(const mission of MISSIONS){
  const row=document.createElement('article');
  row.className='mission-list-row';
- row.innerHTML='<img class="mission-row-fish" src="img/svg/mission-task-fish.svg?v=1.0.301" alt=""><div class="mission-row-copy"><b></b><div class="mission-row-track" role="progressbar"><i></i><span></span></div></div><button class="mission-row-reward"><img src="img/svg/level-one-coin.svg?v=1.0.301" alt=""><span></span></button>';
- if(['apples','juice','laptops'].includes(mission.id))row.querySelector('.mission-row-fish').src='img/svg/mission-task-apple.svg?v=1.0.301';
+ row.innerHTML='<img class="mission-row-fish" src="img/svg/mission-task-fish.svg?v=1.0.322" alt=""><div class="mission-row-copy"><b></b><div class="mission-row-track" role="progressbar"><i></i><span></span></div></div><button class="mission-row-reward"><img src="img/svg/level-one-coin.svg?v=1.0.322" alt=""><span></span></button>';
+ if(['apples','juice','laptops'].includes(mission.id))row.querySelector('.mission-row-fish').src='img/svg/mission-task-apple.svg?v=1.0.322';
  row.querySelector('button').onclick=()=>claimTask(mission.id);
  $('missionList').append(row);missionRows.set(mission.id,row);
 }
 function claimTask(id){
  const mission=MISSIONS.find(item=>item.id===id);
  if(!mission||state.phase!=='operation'||state.claimedMissions.includes(id)||mission.value()<mission.target)return;
- state.claimedMissions.push(id);
- state.coins+=mission.reward;state.earnedCoins+=mission.reward;
+ if(!FarmExperience.claim(state,{id,value:mission.value(),target:mission.target,coins:mission.reward}))return;
  playCashRegisterSound();
  if(id==='hire'){
   state.missionRewardClaimed=true;state.recruitGoalChoice='continue';
   state.missionCompletionAnnounced=true;
-  if(!state.missionUpgradeGuideComplete){$('missionPanel').hidden=false;setTutorialStep('mission18')}
+  if(!state.missionUpgradeGuideComplete){$('missionPanel').hidden=false;tutorialEvent('missionClaimed')}
  }
  save();render();
 }
@@ -2132,7 +2060,7 @@ function renderMissionList(){
  $('missionList').hidden=!full;
  $('missionTask').hidden=full||missionStep()===4;
  const art=document.querySelector('.mission-board-art');
- const source='img/svg/'+(full?'mission-board-full':'mission-board')+'.svg?v=1.0.301';
+ const source='img/svg/'+(full?'mission-board-full':'mission-board')+'.svg?v=1.0.322';
  if(art.getAttribute('src')!==source)art.setAttribute('src',source);
  for(const mission of MISSIONS){
   const row=missionRows.get(mission.id),claimed=state.claimedMissions.includes(mission.id);
@@ -2172,12 +2100,12 @@ function renderRecruitGoal(){
 }
 $('missionEntry').onclick=()=>{
  $('missionPanel').hidden=false;
- if(['mission3','mission16'].includes(state.tutorial))setTutorialStep(state.missionRewardClaimed?'done':employeeCount()>=5?'mission8':'mission4');
+ tutorialEvent('missionOpened');
 };
 $('closeMission').onclick=()=>{
  if([8,18].includes(missionStep()))return;
  $('missionPanel').hidden=true;
- if(missionStep()===7)setTutorialStep('done');
+ if(missionStep()===7)tutorialEvent('missionClosed',{employees:employeeCount()});
  else if(missionStep()===8)setTutorialStep('done');
  else if(missionStep()>=4&&missionStep()<=6)setTutorialStep('mission7');
  render();
@@ -2221,7 +2149,7 @@ function renderLevelBadge(button,level,ready=false){
  if(!art){art=document.createElement('span');art.className='level-badge-art';art.setAttribute('aria-hidden','true');button.append(art)}
  if(!value){value=document.createElement('span');value.className='level-badge-value';button.append(value)}
  const maximum=level>=3;
- setActionArt(art,'img/svg/level-badge'+(maximum?'-max':ready?'-ready':'')+'.svg?v=1.0.301',false);
+ setActionArt(art,'img/svg/level-badge'+(maximum?'-max':ready?'-ready':'')+'.svg?v=1.0.322',false);
  setText(value,'Lv.'+level);button.classList.add('farm-level-badge');
  button.classList.toggle('level-up-ready',!maximum&&ready);
  button.setAttribute('aria-label','Lv.'+level+(maximum?'':' ＋'));
@@ -2259,12 +2187,13 @@ function openFactoryUpgradeDialog(){
  sizeUpgradeDialogs();
  $('newFactoryNotice').hidden=true;
  $('factoryUpgradeDialog').showModal();
- if(state.tutorial==='mission10'||state.tutorial==='mission14')setTutorialStep('mission11');
+ if(state.tutorial==='mission14')setTutorialStep('mission10');
+ tutorialEvent('upgradeOpened');
  renderFactoryUpgrade();
 }
 $('factoryEntry').onclick=openFactoryUpgradeDialog;
 $('openNewFactory').onclick=()=>openNewFarmDialog();
-$('closeFactoryUpgrade').onclick=()=>{ $('factoryUpgradeDialog').close();if(state.tutorial==='mission11'){state.missionUpgradeGuideComplete=true;setTutorialStep('mission12')}};
+$('closeFactoryUpgrade').onclick=()=>{ $('factoryUpgradeDialog').close();if(state.tutorial==='mission11'){state.missionUpgradeGuideComplete=true;tutorialEvent('upgradeClosed')}};
 function performFactoryUpgrade(){
  if(state.phase!=='operation')return false;
  const next=nextFarmPurchase();
@@ -2279,7 +2208,7 @@ function performFactoryUpgrade(){
   state.farmUpgradeGuide='done';
  }
  $('factoryUpgradeDialog').close();
- if(state.tutorial==='mission11'){state.missionUpgradeGuideComplete=true;setTutorialStep('mission12')};
+ if(state.tutorial==='mission11'){state.missionUpgradeGuideComplete=true;tutorialEvent('upgradeClosed')};
  if($('shopDialog').open)closeShop();
  const kingBonus=state.owned[3]*kingUpgradeBonus();
  if(kingBonus){state.coins+=kingBonus;state.earnedCoins+=kingBonus;playCashRegisterSound()}
@@ -2302,7 +2231,7 @@ $('buyItem').onclick=()=>{if(selectedItem)buyUpgrade(selectedItem)};
 function wardrobeWallet(){return previewFarm==='milk'&&milkBuild.tutorial?milkBuild.tutorial:state}
 function renderWardrobeWallet(){if(wardrobeOpen&&previewFarm==='milk'){$('coinBalance').textContent=number(wardrobeWallet().coins);$('balance').textContent=number(Math.floor(wardrobeWallet().stock))}}
 hydrateWardrobeCollection();
-let wardrobeCategory='helmet',wardrobeRarity='all',wardrobeUnlockedOnly=false;
+let wardrobeCategory='helmet',wardrobeRarity='N',wardrobeUnlockedOnly=false;
 const wardrobeHistory=[];
 function rememberWardrobeOutfit(){
  state.wardrobeEdited=true;
@@ -2343,8 +2272,8 @@ function renderWardrobe(){
    for(const item of group.items.filter(item=>(wardrobeRarity==='all'||item.rarity===wardrobeRarity)&&(!wardrobeUnlockedOnly||isWardrobeItemUnlocked(group.id,item.id)))){
     const button=document.createElement('button');button.type='button';button.className='wardrobe-item';button.dataset.wardrobeItem=wardrobeItemKey(group.id,item.id);button.dataset.garmentCategory=group.id;button.dataset.garmentId=item.id??'';
     button.dataset.rarity=item.rarity;
-    button.setAttribute('aria-label',item.name+' · '+item.rarity+' '+t(WARDROBE_RARITIES[item.rarity]));button.setAttribute('aria-pressed','false');
-    const img=document.createElement('img');img.src=item.icon;img.alt='';img.draggable=false;const badge=document.createElement('span');badge.className='rarity-badge rarity-'+item.rarity;badge.textContent=item.rarity;button.append(img,badge);grid.append(button);
+    button.setAttribute('aria-label',item.name+' · '+(item.rarity==='N'?'C':item.rarity)+' '+t(WARDROBE_RARITIES[item.rarity]));button.setAttribute('aria-pressed','false');
+    const img=document.createElement('img');img.src=item.icon;img.alt='';img.draggable=false;button.append(img);grid.append(button);
    }
    if(!grid.children.length){const empty=document.createElement('p');empty.className='wardrobe-empty';empty.textContent=t(wardrobeUnlockedOnly?'还没有符合条件的已解锁服装':'暂无该等级服装');section.append(empty)}
    section.append(grid);return section;
@@ -2359,7 +2288,7 @@ function renderWardrobe(){
   const unlocked=isWardrobeItemUnlocked(button.dataset.garmentCategory,id);
   button.disabled=!unlocked;button.classList.toggle('wardrobe-locked',!unlocked);
   const item=wardrobeCatalogByKey.get(button.dataset.wardrobeItem);
-  const label=item.name+' · '+item.rarity+' '+t(WARDROBE_RARITIES[item.rarity])+(unlocked?'':' · '+t('未解锁，通过扭蛋获得'));
+  const label=item.name+' · '+(item.rarity==='N'?'C':item.rarity)+' '+t(WARDROBE_RARITIES[item.rarity])+(unlocked?'':' · '+t('未解锁，通过扭蛋获得'));
   button.setAttribute('aria-label',label);button.title=label;
   button.setAttribute('aria-pressed',String(wearing&&unlocked));
  });
@@ -2417,7 +2346,7 @@ function resetFarm(skipTutorial=false){
 $('restart').onclick=()=>{if(confirm(t('确定重新开始？当前苹果、金币、鱼人和升级进度将被清空。')))resetFarm()};
 $('resetFromSettings').onclick=()=>{
  const japanese=GameI18n.language==='ja',dialog=$('resetConfirmDialog');
- $('resetConfirmArt').src=`img/svg/settings-confirm-${japanese?'ja':'en'}.svg?v=1.0.301`;
+ $('resetConfirmArt').src=`img/svg/settings-confirm-${japanese?'ja':'en'}.svg?v=1.0.322`;
  dialog.dataset.language=japanese?'ja':'en';
  dialog.setAttribute('aria-label',japanese?'最初からやり直しますか？':'Reset your progress?');
  $('cancelSettingsReset').setAttribute('aria-label',japanese?'キャンセル':'Cancel');
@@ -2538,16 +2467,16 @@ function renderConstruction(){
  $('constructionPanel').hidden=!guide;
  document.querySelectorAll('#testLucky,#testGolden,#testApples,#spawnGrid button').forEach(button=>button.disabled=construction);
  if(!construction)return;
- const clicks=state.buildClicks;
+ const clicks=state.buildClicks,buildView=FarmTutorial.construction({clicks});
  for(const part of FACTORY_BUILD_ART.parts){
   const layer=$('constructionScene').querySelector(`[data-build-step="${part.step}"]`);
   layer.classList.toggle('is-built',part.step>0&&clicks>=part.threshold);
-  layer.classList.toggle('build-highlight',complete||part.threshold===clicks);
+  layer.classList.toggle('build-highlight',buildView.highlightAll||part.threshold===clicks);
  }
  const label=complete?'工厂完成！':clicks===0?'来建造工厂吧！':'建造中！';
  const remaining=BUILD_CLICKS_REQUIRED-clicks;
  const line=complete?'完成啦！做得好！':buildGuideLines.find(([step])=>clicks>=step)[1];
- if(!state.skipTutorial)setTypedGuide($('buildGuideText'),line);
+ if(!state.skipTutorial)FarmExperience.renderBuild({bubble:$('constructionPanel').querySelector('.build-guide-dialogue'),button:$('buildFactory'),step:line,complete,write:setTypedGuide});
  setText($('buildFactoryLabel'),label);
  const badge=$('buildGuideRemaining'),button=$('buildFactory');
  button.classList.toggle('build-not-started',clicks===0);
@@ -2730,7 +2659,7 @@ function update(dt){
 function frame(now){const dt=last===null?0:Math.max(0,Math.min((now-last)/1000,.25));last=now;if(!document.hidden)update(dt);requestAnimationFrame(frame)}
 document.addEventListener('visibilitychange',()=>{last=null;save()});window.addEventListener('pagehide',save);
 window.advanceTime=ms=>{for(let left=ms;left>0;left-=50)update(Math.min(left,50)/1000)};
-window.render_game_to_text=()=>JSON.stringify({version:'1.0.301',farm:previewFarm,previewOnly:previewFarm==='milk'&&!milkBuild.tutorial,milkBuild,language:GameI18n.language,phase:state.phase,construction:constructionProgress(),tutorial:state.tutorial,introRecruit:state.introRecruit,apples:state.apples,coins:state.coins,earnedCoins:state.earnedCoins,farmStage:farmStage(),juiceStartupTaps:state.juiceStartupTaps,computerStartupTaps:state.computerStartupTaps,factorySaleReady:factorySaleReady(),crateSize:currentCrateSize(),juiceBottles:sellingJuice()?Math.floor(state.apples):0,juiceCratePacked,firstCrateSize:FIRST_APPLE_CRATE_SIZE,total:state.total,soldApples:state.soldApples,playSeconds:state.playSeconds,milestoneTimes:state.milestoneTimes,operationSeconds:state.operationSeconds,guaranteedGold:state.guaranteedGold,factory:{...factoryProgress(),initialUpgradeCount:initialFarmCount(),firstUpgradeAcknowledged:state.firstUpgradeAcknowledged,enhancementLevel:Math.max(1,state.upgrades.length-2)},recruitGoal:{count:employeeCount(),choice:state.recruitGoalChoice,guide:state.recruitGoalGuide},events:state.events,globalMultiplier:upgradeEffects().global,roleEffects:{farmerApplesPerTap:state.owned[1]*farmerTapBonus(),chefCoinsPerCrate:state.owned[2]*chefCrateBonus(),autoSellInterval:state.owned[4]>0?autoSellInterval():null,kingCoinsPerUpgrade:state.owned[3]*kingUpgradeBonus()},cps:cps(),clickPower:clickPower(),buildings:RECRUITABLE_BUILDING_IDS.map(i=>{const b=BUILDINGS[i],unlock=RECRUIT_UNLOCKS[i];return {name:b.name,owned:state.owned[i],price:buildingCost(i),visible:visible(i),unlockConditionRevealed:!!unlock,unlockProgress:unlock?Math.min(unlock.value(),unlock.target):null,unlockTarget:unlock?.target??null}}),upgrades:state.upgrades,nextUpgrade:nextFarmPurchase()?.items[0]?.id||null,wardrobeOpen,outfit:state.outfit,constructionGuide:document.querySelector('.phone').classList.contains('build-tutorial')?$('buildGuideText').textContent:($('purchaseSpeech').hidden?null:$('speechMeasure').textContent),constructionCompleteOpen:$('constructionCompleteDialog').open,factoryUpgradeOpen:$('factoryUpgradeDialog').open});
+window.render_game_to_text=()=>JSON.stringify({version:'1.0.322',farm:previewFarm,previewOnly:previewFarm==='milk'&&!milkBuild.tutorial,milkBuild,language:GameI18n.language,phase:state.phase,construction:constructionProgress(),tutorial:state.tutorial,introRecruit:state.introRecruit,apples:state.apples,coins:state.coins,earnedCoins:state.earnedCoins,farmStage:farmStage(),juiceStartupTaps:state.juiceStartupTaps,computerStartupTaps:state.computerStartupTaps,factorySaleReady:factorySaleReady(),crateSize:currentCrateSize(),juiceBottles:sellingJuice()?Math.floor(state.apples):0,juiceCratePacked,firstCrateSize:FIRST_APPLE_CRATE_SIZE,total:state.total,soldApples:state.soldApples,playSeconds:state.playSeconds,milestoneTimes:state.milestoneTimes,operationSeconds:state.operationSeconds,guaranteedGold:state.guaranteedGold,factory:{...factoryProgress(),initialUpgradeCount:initialFarmCount(),firstUpgradeAcknowledged:state.firstUpgradeAcknowledged,enhancementLevel:Math.max(1,state.upgrades.length-2)},recruitGoal:{count:employeeCount(),choice:state.recruitGoalChoice,guide:state.recruitGoalGuide},events:state.events,globalMultiplier:upgradeEffects().global,roleEffects:{farmerApplesPerTap:state.owned[1]*farmerTapBonus(),chefCoinsPerCrate:state.owned[2]*chefCrateBonus(),autoSellInterval:state.owned[4]>0?autoSellInterval():null,kingCoinsPerUpgrade:state.owned[3]*kingUpgradeBonus()},cps:cps(),clickPower:clickPower(),buildings:RECRUITABLE_BUILDING_IDS.map(i=>{const b=BUILDINGS[i],unlock=RECRUIT_UNLOCKS[i];return {name:b.name,owned:state.owned[i],price:buildingCost(i),visible:visible(i),unlockConditionRevealed:!!unlock,unlockProgress:unlock?Math.min(unlock.value(),unlock.target):null,unlockTarget:unlock?.target??null}}),upgrades:state.upgrades,nextUpgrade:nextFarmPurchase()?.items[0]?.id||null,wardrobeOpen,outfit:state.outfit,constructionGuide:document.querySelector('.phone').classList.contains('build-tutorial')?$('buildGuideText').textContent:($('purchaseSpeech').hidden?null:$('speechMeasure').textContent),constructionCompleteOpen:$('constructionCompleteDialog').open,factoryUpgradeOpen:$('factoryUpgradeDialog').open});
 const produceArt=document.querySelector('.produce-visual');
 setActionArt(produceArt,produceArt.firstElementChild.getAttribute('src'));
 setupConstructionArtwork();render();resumeTutorial();if(FARM_UPGRADE_LINES[state.farmUpgradeGuide])speakTutorial(FARM_UPGRADE_LINES[state.farmUpgradeGuide]);if(!tutorialActive()&&FARM_GOAL_LINES[state.recruitGoalGuide])speakTutorial(FARM_GOAL_LINES[state.recruitGoalGuide]);requestAnimationFrame(frame);
@@ -2805,10 +2734,10 @@ $('languageSwitch').onclick=()=>{preserveProgressForLanguage();GameI18n.switchLa
 function renderSettings(){
  $('resetFromSettings').disabled=false;
  $('sfxToggle').setAttribute('aria-pressed',String(sfxEnabled));
- setActionArt($('sfxToggle'),`img/svg/settings-sfx-${sfxEnabled?'on':'off'}.svg?v=1.0.301`);
+ setActionArt($('sfxToggle'),`img/svg/settings-sfx-${sfxEnabled?'on':'off'}.svg?v=1.0.322`);
  $('musicToggle').setAttribute('aria-pressed',String(musicEnabled));
- setActionArt($('musicToggle'),`img/svg/settings-music-${musicEnabled?'on':'off'}.svg?v=1.0.301`);
- setActionArt($('settingsPanelArt'),`img/svg/settings-panel-${GameI18n.language}.svg?v=1.0.301`);
+ setActionArt($('musicToggle'),`img/svg/settings-music-${musicEnabled?'on':'off'}.svg?v=1.0.322`);
+ setActionArt($('settingsPanelArt'),`img/svg/settings-panel-${GameI18n.language}.svg?v=1.0.322`);
  $('settingsStory').setAttribute('aria-label',GameI18n.language==='ja'?'ストーリー（準備中）':'Story (coming soon)');
  $('settingsLanguage').textContent='';
  $('settingsLanguage').setAttribute('aria-label',{ja:'日本語',en:'English',zh:'中国语'}[GameI18n.language]);
@@ -2880,11 +2809,20 @@ function switchFarmPreview(farm,keepSettings=false){
 }
 $('testMilkFarm').onclick=()=>{milkBuild.previewLevel=1;switchFarmPreview('milk');loadMilkBuildScene();renderMilkBuild()};
 $('testAppleFarm').onclick=()=>switchFarmPreview('apple');
+// Test shortcuts must not launch the automatic gift tutorial later.
+// Farm selection starts the normal full tutorial; the gift demo is explicit.
+document.querySelector('.debug-events').addEventListener('click',event=>{
+ const button=event.target.closest('button');
+ if(!button||['testMilkFarm','testAppleFarm','testPresentTutorial'].includes(button.id))return;
+ const farm=previewFarm==='milk'?window.MilkTutorial?.getProgress():state;
+ if(farm){farm.demoSuppressPresentTutorial=true;save()}
+},{capture:true});
 for(const button of document.querySelectorAll('.debug-events button')){
  if(['testMilkFarm','testAppleFarm'].includes(button.id))continue;
  button.addEventListener('click',event=>{
-  if(previewFarm==='milk'&&['testLucky','testGolden'].includes(button.id))return;
+  if(previewFarm==='milk'&&(['testLucky','testGolden','testCoins'].includes(button.id)||button.closest('#spawnGrid')))return;
   if(previewFarm==='milk'&&window.MilkTutorial?.fastForward(button.id)){event.stopImmediatePropagation();return}
+  state.demoSuppressPresentTutorial=true;
   switchFarmPreview('apple');
  },{capture:true});
 }
@@ -2902,7 +2840,7 @@ function trackMilkAnimation(animation){
 }
 function loadMilkBuildScene(){
  if(!milkScenePromise){
-  milkScenePromise=fetch('img/svg/milk-factory-level-one-build.svg?v=1.0.301').then(response=>{
+  milkScenePromise=fetch('img/svg/milk-factory-level-one-build.svg?v=1.0.322').then(response=>{
    if(!response.ok)throw Error('Milk construction artwork could not be loaded');
    return response.text();
   }).then(markup=>{
@@ -2929,7 +2867,7 @@ function renderMilkBuild(){
  $('milkFarmPreview').dataset.milkLevel=String(level);
  scene.hidden=!advanced;
  if(advanced){
-  const source=`img/svg/milk-factory-level-${level}.svg?v=1.0.301`;
+  const source=`img/svg/milk-factory-level-${level}.svg?v=1.0.322`;
   if(scene.getAttribute('src')!==source)scene.src=source;
   scene.alt=`Milk Factory Lv.${level}`;
  }
@@ -2938,14 +2876,14 @@ function renderMilkBuild(){
   root.dataset.buildClicks=milkBuild.clicks;root.dataset.buildPhase=milkBuild.phase;
   // Construction must remain usable even while the tutorial UI is loading.
   root.classList.add('milk-live-ui');
-  root.classList.toggle('milk-build-guiding',milkBuild.phase!=='complete');
+  root.classList.toggle('milk-build-guiding',milkBuild.phase!=='complete'&&!FarmTutorial.construction(milkBuild).highlightAll);
   $('milkFarmPreview').classList.toggle('milk-construction-active',milkBuild.phase!=='complete');
   root.classList.toggle('milk-operating',milkBuild.phase==='complete'&&previewFarm==='milk');
   const liquid=root.querySelector('.milk-liquid');
   if(liquid&&milkBuild.phase!=='complete')liquid.setAttribute('d','M310 309 C327 297 337 321 350 309 S376 296 390 308 V360 H310Z');
   for(const group of root.querySelectorAll('[data-milk-step]')){
    const step=Number(group.dataset.milkStep);
-   group.classList.toggle('milk-lit-part',step===milkBuild.clicks||milkBuild.clicks===10&&step===11);
+   group.classList.toggle('milk-lit-part',FarmTutorial.construction(milkBuild).highlightAll||step===milkBuild.clicks);
    group.style.visibility=(step<=milkBuild.clicks||step===11&&milkBuild.clicks===10)?'visible':'hidden';
   }
   for(const group of root.querySelectorAll('[data-milk-operating-ui]'))group.style.visibility=milkBuild.phase==='complete'?'visible':'hidden';
