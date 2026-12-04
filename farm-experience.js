@@ -37,7 +37,7 @@ window.FarmExperience=(()=>{
   style(bubble,{left:x*100+'%',top:typeof y==='number'?y*100+'%':y,width:w*100+'%',right:'auto',height:'auto','min-height':'14.34cqw',padding:'0',border:'0',background:'none',display:'flex'});
   style(text,{'display':'grid','place-items':'center','width':'100%','min-height':'14.34cqw',padding:'1.5cqw 2cqw 1.5cqw 11.5cqw','font-size':'3.05cqw','font-weight':'900','line-height':'1.4','text-align':'center','border':'1px solid #111','border-radius':'2.36cqw',background:'#fff',color:'#000'});
   const fish=bubble.querySelector('img'),ending=/^mission(?:19|20|21|22)$/.test(step);
-  fish.src='img/svg/'+(step==='mission22'?'tutorial-end-fish':'build-guide-fish')+'.svg?v=1.0.328';
+  fish.src='img/svg/'+(step==='mission22'?'tutorial-end-fish':'build-guide-fish')+'.svg?v=1.0.333';
   style(fish,{left:ending?(step==='mission19'?'-13.7cqw':'-12cqw'):'-12.5cqw',top:ending?'-6.1cqw':'-3.1cqw',width:'24.38cqw',height:'24.38cqw'});
   const pointer=active?policy.tutorialPointer(step):null;
   const hand=root.querySelector('.grow-guide-tap');
@@ -65,6 +65,17 @@ window.FarmExperience=(()=>{
   if(outfitId&&unlock)unlock(outfitId);
   return true;
  }
+ // Higher-tier products require more automatic production work.
+ function productionRate(level){return 1/([1,2,4][Math.max(0,Math.min(2,level-1))])}
+ function specialDrop(events,dt,random=Math.random){
+  events.dropClock=(events.dropClock||0)+dt;
+  const target=events.firstLuckyShown?(events.nextDrop||120):120;
+  if(events.dropClock+1e-9<target)return null;
+  events.dropClock=0;
+  const kind=events.firstLuckyShown?(random()<10/14?'lucky':'golden'):'lucky';
+  events.firstLuckyShown=true;events.nextDrop=45+random()*75;
+  return kind;
+ }
  function canAct(step,action){
   const allowed={produce:['start','click','appleFlight','balance','sellGoal','waitRecruit','done'],sell:['sellIntro','sell','waitRecruit','done'],hire:['hireFirst','waitRecruit','done']};
   return allowed[action]?.includes(step)||false;
@@ -74,11 +85,12 @@ window.FarmExperience=(()=>{
   const focus=policy.focus(step);
   const lit=new Set();
   if(active){
+   lit.add('coins');lit.add('stock');
    if(focus==='produce')lit.add('produce');
    if(focus==='sell')lit.add('sell');
    if(focus==='coins')lit.add('coins');
    if(focus==='rate')lit.add('rate');
-   if(focus==='worker')lit.add('worker');
+   if(focus==='worker'){lit.add('worker');lit.add('hire');lit.add('firstHire')}
    if(focus==='mission')lit.add('mission');
    if(focus==='level')lit.add(step==='mission10'?'plus':'level');
    if(focus==='hire'){lit.add('hire');if(step==='hireFirst')lit.add('firstHire')}
@@ -94,7 +106,7 @@ window.FarmExperience=(()=>{
    for(const element of (Array.isArray(elements)?elements:[elements])){
     if(!element)continue;
     element.dataset.tutorialRole=role;
-    if(role==='hire')element.dataset.tutorialRecruitFocus=active&&step==='hireFirst'?'first':'';
+    if(role==='hire')element.dataset.tutorialRecruitFocus=active&&['hireFirst','employee'].includes(step)?'first':'';
     element.dataset.tutorialEmphasis=!plan.dim?'normal':role==='level'&&plan.lit.includes('plus')?'plus':plan.lit.includes(role)?'lit':'dim';
     if(active&&['produce','sell'].includes(role)&&'disabled' in element)element.disabled=element.disabled||!canAct(step,role);
    }
@@ -106,7 +118,9 @@ window.FarmExperience=(()=>{
   text.dataset.commonUpgradeHint='';text.hidden=step!=='mission11';
   if(text.hidden)text.style.removeProperty('display');
   if(!text.hidden){
-   style(text,{position:'absolute',left:'-3.62%',top:'102.13%',width:'110.89%','min-height':'14.34cqw',margin:'0',padding:'3% 4% 3% 16%',display:'flex','align-items':'center','justify-content':'center',background:'#fff',border:'1px solid #111','border-radius':'2.36cqw','font-size':'3cqw','font-weight':'900','line-height':'1.4',color:'#000','text-align':'center'});
+   const gameWidth=document.querySelector('.phone').getBoundingClientRect().width;
+   text.style.setProperty('--guide-game-width',gameWidth+'px');
+   style(text,{position:'absolute',left:'-3.62%',top:'102.13%',width:'110.89%','min-height':(gameWidth*.1434)+'px',margin:'0',padding:'3% 4% 3% 16%',display:'flex','align-items':'center','justify-content':'center',background:'#fff',border:'1px solid #111','border-radius':(gameWidth*.0236)+'px','font-size':(gameWidth*.03)+'px','font-weight':'900','line-height':'1.4',color:'#000','text-align':'center'});
    write(text,message,true);
   }
   return text;
@@ -120,5 +134,5 @@ window.FarmExperience=(()=>{
   button.style.removeProperty('filter');
   write(text,complete?'完成啦！做得好！':step);
  }
- return Object.freeze({layout,createGuide,textFor,renderGuide,advance,sale,claim,canAct,renderBuild,presentation,renderPresentation,renderUpgradeHint});
+ return Object.freeze({productionRate,specialDrop,layout,createGuide,textFor,renderGuide,advance,sale,claim,canAct,renderBuild,presentation,renderPresentation,renderUpgradeHint});
 })();

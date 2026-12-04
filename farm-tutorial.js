@@ -118,7 +118,7 @@ function view({step,complete,skipTutorial=false,sold=0,coins=0,closetTutorial=nu
  const presentReady=complete&&enabled&&['waitRecruit','done'].includes(step);
  return {
   navigationVisible:complete&&(skipTutorial||step==='done'||!!closetTutorial),
-  recruitmentVisible:complete&&sold>0&&(skipTutorial||TUTORIAL_ORDER.indexOf(step)>=TUTORIAL_ORDER.indexOf('hireCoins')),
+  recruitmentVisible:complete&&sold>0&&(skipTutorial||TUTORIAL_ORDER.indexOf(step)>=TUTORIAL_ORDER.indexOf('shop')),
   shadeVisible:enabled&&!brightSteps.has(step),
   pointer:enabled?tutorialPointer(step):null,
   focus:enabled?focus(step):'',

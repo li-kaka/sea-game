@@ -9,7 +9,8 @@ const tutorial=sandbox.window.FarmTutorial;
 const farm=(overrides={})=>({step:'waitRecruit',complete:true,skipTutorial:false,sold:30,coins:0,...overrides});
 
 // Recruitment stays hidden during the first-sale dialogue, with or without money.
-for(const step of ['saleReward','saleCoins','shop'])assert.equal(tutorial.view(farm({step,coins:100})).recruitmentVisible,false,step);
+for(const step of ['saleReward','saleCoins'])assert.equal(tutorial.view(farm({step,coins:100})).recruitmentVisible,false,step);
+assert.equal(tutorial.view(farm({step:'shop'})).recruitmentVisible,true);
 assert.equal(tutorial.view(farm({step:'hireCoins'})).recruitmentVisible,true);
 assert.equal(tutorial.view(farm({skipTutorial:true,sold:0})).recruitmentVisible,false);
 assert.equal(tutorial.view(farm({skipTutorial:true,sold:30})).recruitmentVisible,true);

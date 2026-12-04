@@ -12,3 +12,24 @@ const normalize=fs.readFileSync('gacha.js','utf8').split('function normalizeGach
 const claims={window:{FarmTutorial:{}},document:{}};vm.createContext(claims);vm.runInContext(fs.readFileSync('farm-experience.js','utf8'),claims);
 for(const [id,target,outfitId] of [['milk',150,ids[0]],['butter',120,ids[1]],['cheese',10,ids[2]]]){const data={coins:0,earned:0,claimedMissions:[]},unlocked=[];const mission={id,target,value:target-1,outfitId};const opts={earnedKey:'earned',unlock:id=>unlocked.push(id)};assert(!claims.window.FarmExperience.claim(data,mission,opts));mission.value=target;assert(claims.window.FarmExperience.claim(data,mission,opts));assert(!claims.window.FarmExperience.claim(data,mission,opts));assert.deepEqual(unlocked,[outfitId]);assert.equal(data.coins,0);}
 console.log('Mission-only SSR catalog, random-pool exclusion, collection persistence, thresholds and duplicate claims passed.');
+
+// Run the actual reveal without wearGacha: collection and SSR page must be ready.
+const revealSource=fs.readFileSync('gacha.js','utf8').split('function revealGacha(){')[1].split('\nfunction wearGacha')[0];
+Object.assign(context,{
+ stopGachaMechanicalSound(){},playCapsuleOpenSound(){},markGachaCategoryNew(){},
+ wardrobeWallet:()=>({missionRewardWasNew:true}),save(){},renderWardrobe(){},renderGacha(){},
+ window:{},matchMedia:()=>({matches:true}),clearTimeout(){},gachaRevealTimer:0,
+ wardrobeRarity:'N',wardrobeMode:'single',wardrobeCategory:'helmet',wardrobeSelected:null
+});
+vm.runInContext('function revealGacha(){'+revealSource,context);
+for(const id of ids){
+ context.missionGachaReward=context.items.find(item=>item.key==='suit:'+id);
+ context.gachaStage='capsule';context.state.outfit={skin:'milk-frog'};
+ context.revealGacha();
+ assert.equal(context.wardrobeRarity,'SSR');assert.equal(context.wardrobeMode,'suit');
+ assert.equal(context.wardrobeCategory,'suit');assert.equal(context.wardrobeSelected,'suit:'+id);
+ assert.equal(context.state.outfit.suit,undefined,'revealing does not equip');
+ context.state.gachaOwned=[];context.hydrateWardrobeCollection();
+ assert(context.isWardrobeItemUnlocked('suit',id),'reload without wearing keeps '+id);
+}
+console.log('All three mission suits remain collected without wearing and reveal selects suit / SSR.');

@@ -36,7 +36,7 @@ console.log('Shared experience checks passed: product-only copy, layouts, typing
 
 // Every farm resolves the same emphasis plan, including the introductory produce button.
 for(const step of ['start','click','appleFlight','balance','sellGoal','growComplete'])assert.ok(shared.presentation(step,{active:true}).lit.includes('produce'),step);
-assert.deepEqual(Array.from(shared.presentation('mission10',{active:true}).lit),['plus']);
+assert.deepEqual(Array.from(shared.presentation('mission10',{active:true}).lit),['coins','stock','plus']);
 assert.equal(shared.presentation('mission22',{active:true}).dim,false);
 for(const step of context.window.FarmTutorial.TUTORIAL_ORDER){
  const a=shared.presentation(step,{active:true});
@@ -67,3 +67,37 @@ shared.renderGuide({root,step:'saleReward',active:true,message:'Sold',write(){}}
 assert.equal(hand.hidden,true);assert.equal(hand.values.display,undefined);
 assert.ok(shared.presentation('employee',{active:true}).lit.includes('worker'));
 console.log('Pointer lifecycle and worker emphasis checks passed.');
+
+// First-hire arrivals must be lit on every farm adapter.
+for(const farm of ['apple','milk','future']){
+ const worker={dataset:{}},host={dataset:{}};
+ shared.renderPresentation({host,step:'employee',active:true,roles:{worker:[worker]}});
+ assert.equal(worker.dataset.tutorialEmphasis,'lit',farm+': first employee must be lit');
+}
+
+// Upgrade hints live outside Apple's query container; both adapters use game pixels.
+for(const farm of ['apple','milk'])for(const width of [330,684]){
+ context.document={querySelector:()=>({getBoundingClientRect:()=>({width})})};
+ const values={};
+ const text={dataset:{},style:{setProperty:(key,value)=>{values[key]=value},removeProperty:key=>delete values[key]}};
+ shared.renderUpgradeHint({panel:{},text,step:'mission11',message:'upgrade',write:()=>{}});
+ assert.equal(values['font-size'],width*.03+'px',farm);
+ assert.equal(values['--guide-game-width'],width+'px',farm);
+ assert.equal(text.hidden,false);
+ shared.renderUpgradeHint({panel:{},text,step:'mission12',message:'upgrade',write:()=>{}});
+ assert.equal(text.hidden,true);
+}
+
+// Both farms share slower advanced production and the same special-drop schedule.
+for(const farm of ['apple','milk']){
+ assert.equal(shared.productionRate(1),1,farm);
+ assert.equal(shared.productionRate(2),.5,farm);
+ assert.equal(shared.productionRate(3),.25,farm);
+ const events={};
+ assert.equal(shared.specialDrop(events,119,()=>.99),null,farm);
+ assert.equal(shared.specialDrop(events,1,()=>.99),'lucky',farm);
+ assert.equal(shared.specialDrop(events,events.nextDrop,()=>.99),'golden',farm);
+ assert.equal(shared.specialDrop(events,events.nextDrop,()=>0),'lucky',farm);
+ const plan=shared.presentation('employee',{active:true});
+ for(const role of ['worker','hire','firstHire'])assert.ok(plan.lit.includes(role),farm+': '+role);
+}

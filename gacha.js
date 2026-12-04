@@ -54,7 +54,7 @@ function closeGacha(){
 }
 function setGachaButtonArt(button,asset,label){
  button.setAttribute('aria-label',label);
- setActionArt(button,asset+'?v=1.0.328',false);
+ setActionArt(button,asset+'?v=1.0.333',false);
 }
 // Suit thumbnails show the complete dressed Sakajin; accessories keep their own art.
 function renderGachaRewardArt(item){
@@ -71,7 +71,7 @@ function openMissionCostumeReward(key){
  renderGacha();if(!$('gachaDialog').open)$('gachaDialog').showModal();
  $('gachaCapsuleButton').focus({preventScroll:true});
 }
-const missionFront=document.createElement('img');missionFront.className='mission-capsule-front';missionFront.alt='';missionFront.src='img/gacha/mission-front.svg?v=1.0.328';$('gachaResult').append(missionFront);
+const missionFront=document.createElement('img');missionFront.className='mission-capsule-front';missionFront.alt='';missionFront.src='img/gacha/mission-front.svg?v=1.0.333';$('gachaResult').append(missionFront);
 function renderGacha(){
  $('gachaDialog').classList.toggle('mission-reward',!!missionGachaReward);
 
@@ -85,7 +85,7 @@ function renderGacha(){
  const color=state.gachaColor||0;
  for(const [el,file] of [[$('gachaEjected'),`capsule-${color}`],[$('gachaCapsuleButton').querySelector('img'),`capsule-${color}`],[$('gachaCapsuleTop'),`capsule-top-${color}`],[$('gachaCapsuleBottom'),`capsule-bottom-${color}`]]){
   const missionFile=el===$('gachaCapsuleTop')?'mission-top':el===$('gachaCapsuleBottom')?'mission-bottom':'mission-capsule';
-  const src=`img/gacha/${missionGachaReward?missionFile:file}.svg?v=1.0.328`;if(el.getAttribute('src')!==src)el.src=src;
+  const src=`img/gacha/${missionGachaReward?missionFile:file}.svg?v=1.0.333`;if(el.getAttribute('src')!==src)el.src=src;
  }
  setText($('gachaPrice'),gachaCopy('每次 100 金幣 · 最多四抽必有套裝','1回100コイン・4回以内にスーツ確定','100 coins per draw · a suit within 4 draws'));
  $('gachaMachineRig').hidden=!(machine||spinning);$('gachaEjected').hidden=!spinning;$('gachaCapsuleButton').hidden=!capsule;$('gachaResult').hidden=!(result||opening);
@@ -145,6 +145,8 @@ function revealGacha(){
  if(isNew)markGachaCategoryNew(item.category);
  if(missionGachaReward)wardrobeWallet().missionRewardPending=null;
  gachaReward={...item,isNew};if(!missionGachaReward)state.gachaPending=null;gachaStage=matchMedia('(prefers-reduced-motion: reduce)').matches?'result':'opening';
+ // Opening a prize selects its collection page even when it is not worn.
+ wardrobeRarity=item.rarity;wardrobeMode=item.category==='suit'?'suit':'single';wardrobeCategory=item.category;
  wardrobeSelected=item.key;save();renderWardrobe();renderGacha();window.PresentTutorial?.onReveal();
  clearTimeout(gachaRevealTimer);
  if(gachaStage==='opening')gachaRevealTimer=setTimeout(()=>{

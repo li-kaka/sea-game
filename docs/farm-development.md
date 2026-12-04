@@ -355,3 +355,23 @@ DEMO 新增咖啡杯／麵包／Pizza SSR領取鍵，使用共用 receiveDairyCo
 ### 任務膠囊光影與重複入口（v1.0.328）
 
 未開膠囊移除被viewBox裁成方形的廣範圍模糊，改以透明邊緣的徑向橢圓柔光；自動focus的可點膠囊亦改為沿輪廓的drop-shadow，不使用矩形focus outline。Milk明確隱藏Apple的missionEntry，保留Milk單一任務入口。setActionArt所有內嵌SVG獨立化定義ID，避免返回按鈕與其他圖像互相引用字形、濾鏡而重疊。實際開啟麵包SSR確認返回按鈕只有一個SVG子元素，Apple入口display:none。
+
+### 首次打工魚人入場（v1.0.329）
+
+Apple正常首次雇用恢復queueWorkers呼叫，避免只在resumeTutorial才生成魚人。兩場共用sizeRecruitWorker，以主人公實際容器位置與尺寸設定入場魚人，陰影同步主人公；employee教學worker角色保持原色及不透明。Milk首次雇用原有spawnHiredWorker呼叫保留。實際走過Apple首箱生產、出售、招募教學並購買，確認worker emphasis=lit、filter=none，容器top/height/bottom與主人公一致；Milk本次以程式路徑核對，未完整重跑教學。
+
+### 升級說明尺寸與建設快進（v1.0.330）
+
+renderUpgradeHint依.phone實際寬度換算文字、最低高度、圓角與魚人圖案尺寸，避免Apple body頂層dialog的cqw按viewport放大；Milk沿用同一函式。測試330/684px兩尺寸與兩adapter，確認文字為遊戲寬度3%。DEMO建設完成保留後續完整教學，清除demoSuppressPresentTutorial；其他DEMO捷徑仍禁止自動免費教學。兩場共用原有85金幣門檻，僅在waitRecruit/done且沒有開啟視窗時啟動，升級對白未結束時不插入。正常流程及DEMO＋5000規則不更改。
+
+### 高級產品節奏及特殊蘋果（v1.0.331）
+
+使用者確認Lv.2／3自動生產所需時間為原本2／4倍。共用productionRate=1／0.5／0.25；Apple每位魚人的秒產及總秒產一致縮放，Milk牛油／芝士自動產量沿用同倍率。手動操作不更改，狂熱仍乘7，購買魚人仍可加速。共用specialDrop在各場開始經營累積120秒首次出綠蘋果，往後45–120秒隨機綠／金（10:4）；移除教學結束才計時和定時只出金／隨機寫死綠的舊路徑。衣櫃等既有暫停狀態不累積。首次employee教學提亮worker及招募板第一張卡，其餘卡片仍調暗，卡片不可重複購買。兩場皆透過同一presentation規則。自動測試涵蓋各級倍率、120秒邊界、兩種隨機結果及worker／firstHire提亮；本次未完整重跑瀏覽器教學。
+
+### 招募出場及任務入口引導（v1.0.332）
+
+招募板在shop對白「おっ！最初のスタッフを雇えるぞ！」出現時即進場，Apple觸發時機與Milk共用visibility一致；首箱售出後的前兩句仍隱藏。進場魚人保留主人公尺寸，位置至少下移至腳底／陰影被生產鈕遮住；Milk生產鈕圖層6強制高於worker5，避免教學role樣式覆寫層級。共用presentation保持coins／stock明亮，mission聚焦階段入口循環柔光提示，離開步驟自動停止。兩場共用測試通過；本次未完整跑瀏覽器教學。
+
+### 任務衣裝不立即穿上的收藏頁（v1.0.333）
+
+核對三套任務衣裝在領獎與開蛋均已unlock並persist，不以立即穿上作解鎖條件。問題是只有wearGacha會切分類與稀有度，直接返回時仍停在舊頁。共用revealGacha開蛋後即設定獎品category／rarity／selected，因此SSR套裝未穿上也可在套裝→SSR看到；不變更目前穿著。測試執行實際revealGacha，三套均確認不穿上、清空記憶中收藏再hydrate仍解鎖，且選到SSR套裝頁。一般扭蛋亦沿用同一選頁流程。本次未實際瀏覽器驗證。

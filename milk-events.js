@@ -78,11 +78,8 @@ window.MilkEvents=(()=>{
   if(previewFarm!=='milk'||milkBuild.phase!=='complete'||wardrobeOpen){syncVisuals(false,dt);return;}
   const e=events();e.frenzy=Math.max(0,e.frenzy-dt);
   e.active=e.active.map(apple=>({...apple,remaining:apple.remaining-dt})).filter(apple=>apple.remaining>0);
-  if(progress().step==='done'||milkBuild.skipTutorial){
-   e.goldClock+=dt;e.luckyClock+=dt;
-   if(e.goldClock>=120){e.goldClock%=120;spawn('golden')}
-   if(e.luckyClock>=e.nextLucky){e.luckyClock=0;e.nextLucky=45+Math.random()*75;spawn('lucky')}
-  }
+  const kind=FarmExperience.specialDrop(e,dt);
+  if(kind)spawn(kind);
   render();syncVisuals(e.frenzy>0,dt);
  }
  return {spawn,update,multiplier:()=>events().frenzy>0?7:1,clickPower:base=>events().frenzy>0?7:base};
