@@ -6421,6 +6421,21 @@ function renderDecorationOptions() {
 }
 
 function applyDecorationSelection(category,value) {
+  // Leaving a complete suit must remove its other pieces as well.
+  // Otherwise its jacket or full-body layer can hide the newly selected garment.
+  if(category!=='suit'&&category!=='skin'&&selectedDecorations.suit){
+    const previous=decorationCatalog.suit.find(item=>item.id===selectedDecorations.suit);
+    for(const [part,id] of Object.entries(previous?.pieces||{})){
+      if(selectedDecorations[part]===id)selectedDecorations[part]=null;
+    }
+    selectedDecorations.suit=null;
+    for(const key of Object.keys(baseDecorationSelections))delete baseDecorationSelections[key];
+    setHatSelection(selectedDecorations.helmet);
+  }
+
+  if(value&&(category==='shirt'||category==='pants'&&isCostumeOuterwear(selectedDecorations.outerwear))){
+    selectedDecorations.outerwear=null;delete baseDecorationSelections.outerwear;
+  }
   if(category==='outerwear'&&isCostumeOuterwear(value)){
     selectedDecorations.neck=null;
     delete baseDecorationSelections.neck;

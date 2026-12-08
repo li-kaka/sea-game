@@ -101,3 +101,22 @@ for(const farm of ['apple','milk']){
  const plan=shared.presentation('employee',{active:true});
  for(const role of ['worker','hire','firstHire'])assert.ok(plan.lit.includes(role),farm+': '+role);
 }
+
+for(const farm of ['apple','milk'])for(const step of ['shop','hireCoins','hireConditions','hireUnlock','hireExplain','hireFirst','employee']){
+ const board={dataset:{}},card={dataset:{}};
+ shared.renderPresentation({host:{dataset:{}},step,active:true,roles:{hire:board,firstHire:card}});
+ assert.equal(board.dataset.tutorialEmphasis,'lit',farm+': '+step);
+ assert.equal(board.dataset.tutorialRecruitFocus,'first',farm+': '+step);
+ assert.equal(card.dataset.tutorialEmphasis,'lit',farm+': '+step);
+ assert.equal(shared.canAct(step,'hire'),step==='hireFirst',farm+': keep dialogue action gates');
+}
+
+// Exercise the actual Apple unitCps with old level-up upgrade bonuses present.
+const gameSource=fs.readFileSync(path.join(__dirname,'../game.js'),'utf8');
+const unitSource=gameSource.slice(gameSource.indexOf('const unitCps='),gameSource.indexOf('const baseCps='));
+for(const [level,expected] of [[1,1],[2,.5],[3,.25]]){
+ const runtime={BUILDINGS:[{cps:.02}],PRODUCTION_SPEED_MULTIPLIER:10,FarmExperience:shared,
+  farmStage:()=>level,multiplier:()=>level===1?1:4,fingerBonus:()=>0,upgradeEffects:()=>({global:level===1?1:1.1})};
+ vm.runInNewContext(unitSource+';this.total=unitCps(0)*5;',runtime);
+ assert.equal(runtime.total,expected,'five workers at level '+level);
+}

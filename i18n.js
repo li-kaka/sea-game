@@ -453,9 +453,9 @@
  Object.assign(dictionary,language==='en'?{'重新开始，跳过教学':'Reset game and skip tutorial'}:{'重新开始，跳过教学':'リセットしてチュートリアルをスキップ'});
  Object.assign(dictionary,language==='en'?{'快进：牛奶农场':'Skip to: Dairy Farm','快进：苹果农场':'Skip to: Apple Farm','牛奶农场 Lv.1 画面预览':'Milk Farm Lv.1 design preview','牛奶农场 Lv.1：牛棚、输奶管道、加工设备和奶瓶输送带':'Milk Farm Lv.1: cowshed, milk pipes, processing equipment and bottle conveyor'}:{'快进：牛奶农场':'早送り：ミルク農場','快进：苹果农场':'早送り：リンゴ農場','牛奶农场 Lv.1 画面预览':'ミルク農場 Lv.1 画面プレビュー','牛奶农场 Lv.1：牛棚、输奶管道、加工设备和奶瓶输送带':'ミルク農場 Lv.1：牛舎、送乳管、加工設備と牛乳瓶のコンベア'});
  Object.assign(dictionary,language==='en'?{
-  '＋5,000 金幣':'+5,000 coins','教學：首次免費扭蛋':'Tutorial: first free draw','教學：首回免費ガチャ':'Tutorial: first free draw','教學：衣櫃換裝':'Tutorial: wardrobe','DEMO：扭蛋十連抽':'DEMO: 10 gacha draws','DEMO：ガチャ十連抽':'DEMO: 10 gacha draws'
+  '蘋果＋50':'Apples +50','牛奶＋50':'Milk +50','每次增加50個產品。':'Adds 50 products each time.','＋5,000 金幣':'+5,000 coins','教學：首次免費扭蛋':'Tutorial: first free draw','教學：首回免費ガチャ':'Tutorial: first free draw','教學：衣櫃換裝':'Tutorial: wardrobe','DEMO：清除扭蛋及衣櫃測試記錄':'DEMO: Clear gacha and wardrobe test records','DEMO：扭蛋十連抽':'DEMO: 10 gacha draws','DEMO：ガチャ十連抽':'DEMO: 10 gacha draws'
  }:{
-  '＋5,000 金幣':'コインを5,000枚追加','教學：首次免費扭蛋':'チュートリアル：初回無料ガチャ','教學：首回免費ガチャ':'チュートリアル：初回無料ガチャ','教學：衣櫃換裝':'チュートリアル：着替え','DEMO：扭蛋十連抽':'DEMO：ガチャ10連','DEMO：ガチャ十連抽':'DEMO：ガチャ10連',
+  '蘋果＋50':'リンゴ＋50','牛奶＋50':'牛乳＋50','每次增加50個產品。':'1回につき50個追加。','＋5,000 金幣':'コインを5,000枚追加','教學：首次免費扭蛋':'チュートリアル：初回無料ガチャ','教學：首回免費ガチャ':'チュートリアル：初回無料ガチャ','教學：衣櫃換裝':'チュートリアル：着替え','DEMO：清除扭蛋及衣櫃測試記錄':'DEMO：ガチャ・クローゼットのテスト記録を削除','DEMO：扭蛋十連抽':'DEMO：ガチャ10連','DEMO：ガチャ十連抽':'DEMO：ガチャ10連',
   '快进：首次雇满5人':'早送り：スタッフを5人雇用','快進：升級到lv.2':'早送り：Lv.2にアップ','快進：升級到lv.3':'早送り：Lv.3にアップ'
  });
  Object.assign(dictionary,language==='en'?{'咖啡杯套装':'Coffee Cup Suit','面包套装':'Bread Suit','披萨套装':'Pizza Suit','任務限定':'Mission exclusive'}:{'咖啡杯套装':'コーヒーカップの衣装','面包套装':'パンの衣装','披萨套装':'ピザの衣装','任務限定':'ミッション限定'});

@@ -375,3 +375,31 @@ renderUpgradeHint依.phone實際寬度換算文字、最低高度、圓角與魚
 ### 任務衣裝不立即穿上的收藏頁（v1.0.333）
 
 核對三套任務衣裝在領獎與開蛋均已unlock並persist，不以立即穿上作解鎖條件。問題是只有wearGacha會切分類與稀有度，直接返回時仍停在舊頁。共用revealGacha開蛋後即設定獎品category／rarity／selected，因此SSR套裝未穿上也可在套裝→SSR看到；不變更目前穿著。測試執行實際revealGacha，三套均確認不穿上、清空記憶中收藏再hydrate仍解鎖，且選到SSR套裝頁。一般扭蛋亦沿用同一選頁流程。本次未實際瀏覽器驗證。
+
+### 衣裝切換與教學資訊（v1.0.334）
+
+共用角色applyDecorationSelection離開套裝改穿散件時清除原套裝所有殘留pieces；選襯衫亦移除遮蓋它的外套，選褲子移除全身造型外套，保留皮膚。重建embed-bundle。174個套裝到散件切換測試及所有衣櫃icon檔案存在性通過；未宣稱全部服裝已逐件視覺驗證透明度。免費扭蛋教學開始時取消僅已解鎖篩選、稀有度設all，顯示當前種類所有服裝。升級plus聚焦仍保持等級數字清晰。兩場未解鎖社會人卡片均可按下顯示累積收入／10,000，不購買、不扣錢。使用者確認為進場位置／高度；sizeRecruitWorker改由實際sprite底部定位至生產鈕頂部內20%，不再估算容器高度比例，兩場各級共用，保留朝向。
+
+### 清除扭蛋及衣櫃測試記錄（v1.0.335）
+
+移除DEMO十連模擬，改為testClearGachaWardrobe。明確清除共用收藏、待開扭蛋、抽數、四抽保底、新物品紅點、任務待開衣裝及穿著／Undo，恢復農場預設衣裝。兩場金幣、魚人、升級、任務完成紀錄與教學進度保留；教學進行中先提示結束，不破壞當前教學狀態。不清除其他localStorage。tests/gacha-reset.test.cjs驗證兩場經濟及任務未被重置。
+
+### DEMO數量按鈕（v1.0.336）
+
+移除三個任務衣裝DEMO入口，原testApples改每次固定增加50，新增testMilkStock增加牛奶stock 50。兩鍵不切換農場、不升級、不自動賣貨、不改任務銷售或收入，關閉自動免費扭蛋教學。Apple沿用earn同步生產total；牛奶直接增加Lv1牛奶stock（不增加牛油／芝士）。繁中／日文／英文標籤同步。
+
+### DEMO可用狀態（v1.0.337）
+
+特殊蘋果與進場預覽依目前正在顯示的工場是否建成判斷，不再固定讀Apple phase。renderConstruction與renderMilkBuild共用renderDemoAvailability。蘋果／牛奶＋50兩鍵始終可用，可於建設前預先加入數量，不自動完成建設或切場。
+
+### 首張招募卡提亮起點（v1.0.338）
+
+shop對白「おっ！最初のスタッフを雇えるぞ！」開始，首張打工魚人卡立即提亮，並持續至employee進場說明。兩場共用firstRecruitSteps設定；招募板容器不再先調暗整張首卡，其餘卡片由既有遮罩保持暗色。可購買時機仍是hireFirst，不提前開放購買。
+
+### DEMO固定關閉鈕與首項任務（v1.0.339）
+
+DEMO dialog本體不捲動，由mobileDemoContent負責捲動，關閉鈕保留框右上且z-index2。Apple renderMissionBoard移除mission4特別隱藏missionTask條件，因此首次打開就看到雇用5人任務，與Milk一致；full任務清單模式仍隱藏簡版任務。
+
+### 實際升級產量修正（v1.0.340）
+
+Apple舊升級商品同時充當工場級數，仍附帶double／global產能效果，會抵消v331減速。進階自動產量改以魚人基礎秒產計算，乘共用級數倍率，不重複套用舊升級商品效果；手動點擊不改。五位打工魚人無狂熱時Lv1=1/s、Lv2=0.5/s、Lv3=0.25/s。測試執行實際unitCps函式並注入舊加倍／global效果驗證結果，而非只測productionRate。Milk進階原本已是基礎秒產×級數倍率，無需更改。
