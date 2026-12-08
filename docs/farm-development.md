@@ -415,3 +415,7 @@ GitHub v340牛奶場混入Apple機械／輸送帶：僅visibility:hidden未隔�
 ### 撤除建設透明度回退（v1.0.343）
 
 v342 opacity回退造成牛棚／管道透出背景，是引入的回歸。移除所有新增的0.58／0.67透明度，建設零件和背景opacity固定1，以brightness調暗顏色；當前零件filter:none。保留場景display隔離。實際操作至Milk第5步（剩餘5次，與使用者手機截圖相同對白），截圖確認牛棚、管道、粉紅槽不再透出背景；DOM可見零件opacity均為1。未以桌面測試冒稱實體iPhone驗證。
+
+### 手機錄影教學亮暗修正（v1.0.344）
+
+讀取使用者35.7秒iPhone錄影，核對開場→建設→首次生產→首箱售出→招募。錄影在招募前長時間沒有正確調暗。開場漏開milk-tutorial-shade已修正；Milk建設／生產SVG使用共用renderSvgEmphasis，以原生SVG feComponentTransfer的RGB slope .67調暗，避免只依賴Safari在SVG g上的CSS brightness，絕不改alpha。當前建設零件／生產7、8、9維持原色，離開聚焦復原filter:none。DOM測試驗證僅RGB無feFuncA，素材opacity=1。本機從opening完整點建設至完成、首箱30生產與賣出、shop招募板出場實測通過，非快進。實體iPhone仍未驗證，不能宣稱已完成手機QA。

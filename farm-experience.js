@@ -37,7 +37,7 @@ window.FarmExperience=(()=>{
   style(bubble,{left:x*100+'%',top:typeof y==='number'?y*100+'%':y,width:w*100+'%',right:'auto',height:'auto','min-height':'14.34cqw',padding:'0',border:'0',background:'none',display:'flex'});
   style(text,{'display':'grid','place-items':'center','width':'100%','min-height':'14.34cqw',padding:'1.5cqw 2cqw 1.5cqw 11.5cqw','font-size':'3.05cqw','font-weight':'900','line-height':'1.4','text-align':'center','border':'1px solid #111','border-radius':'2.36cqw',background:'#fff',color:'#000'});
   const fish=bubble.querySelector('img'),ending=/^mission(?:19|20|21|22)$/.test(step);
-  fish.src='img/svg/'+(step==='mission22'?'tutorial-end-fish':'build-guide-fish')+'.svg?v=1.0.343';
+  fish.src='img/svg/'+(step==='mission22'?'tutorial-end-fish':'build-guide-fish')+'.svg?v=1.0.344';
   style(fish,{left:ending?(step==='mission19'?'-13.7cqw':'-12cqw'):'-12.5cqw',top:ending?'-6.1cqw':'-3.1cqw',width:'24.38cqw',height:'24.38cqw'});
   const pointer=active?policy.tutorialPointer(step):null;
   const hand=root.querySelector('.grow-guide-tap');
@@ -75,6 +75,29 @@ window.FarmExperience=(()=>{
   const kind=events.firstLuckyShown?(random()<10/14?'lucky':'golden'):'lucky';
   events.firstLuckyShown=true;events.nextDrop=45+random()*75;
   return kind;
+ }
+ // SVG-native color filters also work on iOS, where CSS brightness on <g> can fail.
+ function renderSvgEmphasis(root,{active=false,lit=[]}={}){
+  if(!root)return;
+  const ns='http://www.w3.org/2000/svg',id='farm-tutorial-dim';
+  if(!root.querySelector('[data-common-dim-filter]')){
+   const defs=document.createElementNS(ns,'defs'),filter=document.createElementNS(ns,'filter');
+   filter.id=id;filter.dataset.commonDimFilter='';filter.setAttribute('color-interpolation-filters','sRGB');
+   const transfer=document.createElementNS(ns,'feComponentTransfer');
+   for(const channel of ['R','G','B']){
+    const fn=document.createElementNS(ns,'feFunc'+channel);fn.setAttribute('type','linear');fn.setAttribute('slope','.67');transfer.append(fn);
+   }
+   filter.append(transfer);defs.append(filter);root.prepend(defs);
+  }
+  for(const node of root.querySelectorAll('[data-milk-step]')){
+   const dim=active&&!lit.includes(Number(node.dataset.milkStep));
+   node.style.setProperty('filter',dim?'url(#'+id+')':'none','important');
+   node.style.setProperty('opacity','1','important');
+  }
+  // Background / floor nodes are explicitly marked by the adapter.
+  for(const node of root.querySelectorAll('[data-common-scene-background]')){
+   node.style.setProperty('filter',active?'url(#'+id+')':'none','important');
+  }
  }
  function canAct(step,action){
   const allowed={produce:['start','click','appleFlight','balance','sellGoal','waitRecruit','done'],sell:['sellIntro','sell','waitRecruit','done'],hire:['hireFirst','waitRecruit','done']};
@@ -136,5 +159,5 @@ window.FarmExperience=(()=>{
   button.style.removeProperty('filter');
   write(text,complete?'完成啦！做得好！':step);
  }
- return Object.freeze({productionRate,specialDrop,layout,createGuide,textFor,renderGuide,advance,sale,claim,canAct,renderBuild,presentation,renderPresentation,renderUpgradeHint});
+ return Object.freeze({renderSvgEmphasis,productionRate,specialDrop,layout,createGuide,textFor,renderGuide,advance,sale,claim,canAct,renderBuild,presentation,renderPresentation,renderUpgradeHint});
 })();

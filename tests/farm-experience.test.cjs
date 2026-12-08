@@ -120,3 +120,14 @@ for(const [level,expected] of [[1,1],[2,.5],[3,.25]]){
  vm.runInNewContext(unitSource+';this.total=unitCps(0)*5;',runtime);
  assert.equal(runtime.total,expected,'five workers at level '+level);
 }
+
+// Native SVG dimming changes RGB only, never artwork alpha.
+const created=[];
+context.document={createElementNS:(ns,tag)=>{const node={tag,dataset:{},attrs:{},children:[],setAttribute(k,v){this.attrs[k]=v},append(child){this.children.push(child)}};created.push(node);return node}};
+const makePart=step=>({dataset:{milkStep:String(step)},style:{values:{},setProperty(k,v){this.values[k]=v}}});
+const parts=[makePart(1),makePart(5)];
+const svgRoot={querySelector:()=>null,querySelectorAll:selector=>selector==='[data-milk-step]'?parts:[],prepend(){}};
+shared.renderSvgEmphasis(svgRoot,{active:true,lit:[5]});
+assert.equal(parts[0].style.values.filter,'url(#farm-tutorial-dim)');assert.equal(parts[1].style.values.filter,'none');
+for(const part of parts)assert.equal(part.style.values.opacity,'1');
+assert.deepEqual(created.filter(n=>n.tag.startsWith('feFunc')).map(n=>n.tag),['feFuncR','feFuncG','feFuncB']);
