@@ -56,7 +56,7 @@ for(const farm of ['apple','milk','future'])for(const step of context.window.Far
 console.log('All farm adapters use identical emphasis and action permissions.');
 
 // The pointer must stop forcing display when its tutorial step ends.
-function element(){const values={};return {dataset:{},style:{setProperty(k,v){values[k]=v},removeProperty(k){delete values[k]}},values,hidden:false}}
+function element(){const values={};return {dataset:{},style:{getPropertyValue:k=>values[k]||'',getPropertyPriority:()=>'important',setProperty(k,v){values[k]=v},removeProperty(k){delete values[k]}},values,hidden:false}}
 const root=element(),bubble=element(),copy=element(),fish=element(),hand=element();
 bubble.querySelector=s=>s==='span'?copy:fish;
 root.querySelector=s=>s==='.grow-guide-dialogue'?bubble:hand;
@@ -79,7 +79,7 @@ for(const farm of ['apple','milk','future']){
 for(const farm of ['apple','milk'])for(const width of [330,684]){
  context.document={querySelector:()=>({getBoundingClientRect:()=>({width})})};
  const values={};
- const text={dataset:{},style:{setProperty:(key,value)=>{values[key]=value},removeProperty:key=>delete values[key]}};
+ const text={dataset:{},style:{getPropertyValue:key=>values[key]||'',getPropertyPriority:()=>'important',setProperty:(key,value)=>{values[key]=value},removeProperty:key=>delete values[key]}};
  shared.renderUpgradeHint({panel:{},text,step:'mission11',message:'upgrade',write:()=>{}});
  assert.equal(values['font-size'],width*.03+'px',farm);
  assert.equal(values['--guide-game-width'],width+'px',farm);

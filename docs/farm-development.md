@@ -423,3 +423,7 @@ v342 opacity回退造成牛棚／管道透出背景，是引入的回歸。移�
 ### 手機BAR尺寸及更新負擔（v1.0.345）
 
 牛奶教學BAR原用完整框SVG（viewBox90×39／112×40）放入5.66cqw高容器，保留比例導致內容縮小，並非入場動畫停在半途。改用CSS框與獨立coin／cow SVG，採Apple實際座標：money frame7.21%、寬17.56%；stock29.99%、寬22.39%；高5.66cqw。新milk-counter-cow.svg由原素材裁出圖示，保留向量清晰。390×844手機尺寸實測首箱30生產／售出、saleReward畫面；BAR高21.97px、字12.42px，圖示不重疊。430×932尺寸計算高24.26px、字13.72px。SVG emphasis加WeakMap signature，狀態不變不重寫filter；測試120次更新零新增寫入。Milk數字只在變更時寫DOM；無狂熱時不重複同步狂熱視覺；液面裝飾更新上限由30降15fps，生產計算不改。尚無實體iPhone FPS資料，不宣稱手機效能已完全解決。
+
+### 共用入口及動畫繪製負擔（v1.0.346）
+
+Milk 各級外出／衣櫃使用 Apple 相同素材、比例位置，隱藏原場景重複入口。共用 lit 角色優先於舊場景 CSS。避免重複樣式／介面寫入、暫停被覆蓋場景動畫、移除扭蛋背景 blur；奶瓶空滿畫格改為4倍解析 sprite，移動與灌裝時間不改。素材可用 scripts/build-milk-bottle-sprites.py 重建；RESVG_MODULE 指向 @resvg/resvg-js。驗證範圍及實機限制見 mobile-qa-v1.0.346.md。

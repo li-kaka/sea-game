@@ -7,13 +7,13 @@ window.MilkProducts=(()=>{
   2:{product:'butter',scene:'milk-butter-animated',icon:'butter-packet-original',crateSize:JUICE_CRATE_SIZE,price:COINS_PER_JUICE_CRATE,target:[213,277],copy:{ja:['バターを作る','バターを売る','箱'],en:['Make butter','Sell butter',' boxes'],zh:['製作牛油','出售牛油','箱']}},
   3:{product:'cheese',scene:'milk-cheese-animated',icon:'cheese-wheel-original',crateSize:APPLE_CRATE_SIZE,price:COINS_PER_CRATE,target:[89,215],copy:{ja:['チーズを作る','チーズを売る','箱'],en:['Make cheese','Sell cheese',' boxes'],zh:['製作芝士','出售芝士','箱']}}
  };
- const asset=name=>'img/svg/'+name+'.svg?v=1.0.345';
+ const asset=name=>'img/svg/'+name+'.svg?v=1.0.346';
  let level=2,config=configs[2],lastPaint='',autoSellClock=0,session=null;
  const view=document.createElement('div');view.className='milk-product-preview';view.hidden=true;
  view.innerHTML=`<div class="dairy-scene" aria-hidden="true"></div>
   <div class="dairy-hud"><span class="dairy-header-art" aria-hidden="true"></span><button class="dairy-level-entry" aria-label="レベルアップ"></button><span class="dairy-level-title">Lv.2</span><span class="dairy-coins" role="status"></span><span class="dairy-stock" role="status"></span></div>
   <button class="dairy-outdoor" aria-label="お出掛け"><img src="img/svg/dairy-submarine.svg" alt=""><span></span></button><button class="dairy-wardrobe" aria-label="着替え"><img src="img/svg/dairy-mirror.svg" alt=""><span></span></button>
-  <button class="dairy-produce"><img class="dairy-material-icon" src="img/svg/milk-butter-input.svg?v=1.0.345" alt=""><span class="dairy-produce-title"></span><small></small></button>
+  <button class="dairy-produce"><img class="dairy-material-icon" src="img/svg/milk-butter-input.svg?v=1.0.346" alt=""><span class="dairy-produce-title"></span><small></small></button>
   <button class="dairy-sell"><span class="dairy-sale-art" aria-hidden="true"></span><span class="dairy-sale-stack" aria-hidden="true"><span class="dairy-packet-art"></span><span class="dairy-packet-art"></span><span class="dairy-packet-art"></span></span><span class="dairy-sale-title"></span><span class="dairy-sale-count"></span><span class="dairy-sale-unit" aria-hidden="true"></span><span class="dairy-sale-reward-title"></span><span class="dairy-sale-reward"><img src="img/svg/level-one-coin.svg" alt=""><b></b></span><span class="dairy-sale-cta" aria-hidden="true"></span></button>`;
  host.append(view);
  const q=selector=>view.querySelector(selector);
@@ -31,6 +31,8 @@ window.MilkProducts=(()=>{
  function refresh(){
   if(view.hidden)return;
   const data=progress(),product=output(),stock=product.stock;
+  const key=[level,Math.floor(stock),data.coins,data.owned[2],product.startupTaps,product.firstOutput,GameI18n.language].join('|');
+  if(key===lastPaint)return;lastPaint=key;
   const root=art.querySelector('svg');
   if(level===3&&root){
    const running=product.startupTaps>=FACTORY_STARTUP_TAPS;
@@ -41,8 +43,6 @@ window.MilkProducts=(()=>{
    const visible=Math.min(3,Math.floor((stock+1e-9)/(config.crateSize/3)));
    slot.style.visibility=Number(slot.dataset.butterStackSlot??slot.dataset.dairyStackSlot)<visible?'visible':'hidden';
   }
-  const key=[level,Math.floor(stock),data.coins,data.owned[2],product.startupTaps,product.firstOutput,GameI18n.language].join('|');
-  if(key===lastPaint)return;lastPaint=key;
   const language=GameI18n.language,copy=config.copy[language];
   const common={ja:['タップして牛乳を入れよう！','獲得コイン','牛乳を5回入れて、工場を動かすのじゃ！','よし！最初のチーズを作っておるぞ！'],en:['Tap to add milk!','Coins earned','Tap 5 times to start!','Making the first cheese…'],zh:['點擊投入牛奶！','獲得金幣','投入牛奶5次，啟動工場吧！','好！正在製作第一塊芝士！']}[language];
   q('.dairy-level-title').textContent='Lv.'+level;
