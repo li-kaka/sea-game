@@ -403,3 +403,11 @@ DEMO dialog本體不捲動，由mobileDemoContent負責捲動，關閉鈕保留�
 ### 實際升級產量修正（v1.0.340）
 
 Apple舊升級商品同時充當工場級數，仍附帶double／global產能效果，會抵消v331減速。進階自動產量改以魚人基礎秒產計算，乘共用級數倍率，不重複套用舊升級商品效果；手動點擊不改。五位打工魚人無狂熱時Lv1=1/s、Lv2=0.5/s、Lv3=0.25/s。測試執行實際unitCps函式並注入舊加倍／global效果驗證結果，而非只測productionRate。Milk進階原本已是基礎秒產×級數倍率，無需更改。
+
+### 教學Header順序及共用UI核對（v1.0.341）
+
+教學簡版Header以Apple為基準，金錢在左、產物在右。Milk guide DOM同步此順序，CSS金錢left3.71%、產物26.51%、top2.29%、height5.66cqw；完整Header維持level→money→product→settings。程式核對兩場各級外出dairy-submarine.svg、衣櫃dairy-mirror.svg、任務mission-icon.svg、renderLevelBadge（Lv3無plus）、共用設定／扭蛋／衣櫃／DEMO。角色、產品圖、產能圖示、任務內容及生產販售區屬預期差異。未逐畫面完成瀏覽器視覺驗證，不宣稱像素完全一致。
+
+### 牛奶場圖層隔離（v1.0.342）
+
+GitHub v340牛奶場混入Apple機械／輸送帶：僅visibility:hidden未隔離外部SVG文件的繪製。切場明確切換.stage hidden，Milk CSS整體display:none Apple.stage／constructionPanel／growGuide／actions，返回Apple恢復。建設SVG對非當前零件與背景加opacity相容回退，避免手機SVG filter亮暗不生效；當前零件恢復原色。高級Milk隱藏Lv1衣櫃入口，保留dairy單一入口。本機實際操作Milk建設一次、建設完成生產畫面、Lv2／Lv3與返回Apple，確認.stage在Milk none、Apple block，生產畫面無蘋果機械混入。未直接操作實體iPhone，手機相容回退需發布後裝置確認。
