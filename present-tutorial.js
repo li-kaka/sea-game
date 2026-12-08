@@ -12,10 +12,10 @@ window.PresentTutorial=(()=>{
  const intro=document.createElement('dialog');intro.id='presentIntro';intro.setAttribute('aria-label','初めてのプレゼント');
  document.body.append(intro);
  const speech=document.createElement('div');speech.className='present-speech';
- speech.innerHTML='<img src="img/svg/build-guide-fish.svg?v=1.0.342" alt=""><span role="status"></span>';
+ speech.innerHTML='<img src="img/svg/build-guide-fish.svg?v=1.0.343" alt=""><span role="status"></span>';
  const touch=document.createElement('button');touch.className='present-continue';touch.setAttribute('aria-label','会話を進める');
- const finger=document.createElement('img');finger.className='present-finger';finger.src='img/svg/build-guide-tap.svg?v=1.0.342';finger.alt='';
- const price=document.createElement('img');price.className='present-free-price';price.src='img/gacha/free-price.svg?v=1.0.342';price.alt='FREE';$('gachaMachineRig').append(price);
+ const finger=document.createElement('img');finger.className='present-finger';finger.src='img/svg/build-guide-tap.svg?v=1.0.343';finger.alt='';
+ const price=document.createElement('img');price.className='present-free-price';price.src='img/gacha/free-price.svg?v=1.0.343';price.alt='FREE';$('gachaMachineRig').append(price);
  const lines=[
   ['よく頑張ったのう！','做得好！','Well done!'],
   ['ここまで進めてくれたお礼じゃ！','這是感謝你努力到現在的禮物！','Here is a gift for getting this far!'],

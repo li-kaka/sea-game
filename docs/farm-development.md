@@ -411,3 +411,7 @@ Apple舊升級商品同時充當工場級數，仍附帶double／global產能效
 ### 牛奶場圖層隔離（v1.0.342）
 
 GitHub v340牛奶場混入Apple機械／輸送帶：僅visibility:hidden未隔離外部SVG文件的繪製。切場明確切換.stage hidden，Milk CSS整體display:none Apple.stage／constructionPanel／growGuide／actions，返回Apple恢復。建設SVG對非當前零件與背景加opacity相容回退，避免手機SVG filter亮暗不生效；當前零件恢復原色。高級Milk隱藏Lv1衣櫃入口，保留dairy單一入口。本機實際操作Milk建設一次、建設完成生產畫面、Lv2／Lv3與返回Apple，確認.stage在Milk none、Apple block，生產畫面無蘋果機械混入。未直接操作實體iPhone，手機相容回退需發布後裝置確認。
+
+### 撤除建設透明度回退（v1.0.343）
+
+v342 opacity回退造成牛棚／管道透出背景，是引入的回歸。移除所有新增的0.58／0.67透明度，建設零件和背景opacity固定1，以brightness調暗顏色；當前零件filter:none。保留場景display隔離。實際操作至Milk第5步（剩餘5次，與使用者手機截圖相同對白），截圖確認牛棚、管道、粉紅槽不再透出背景；DOM可見零件opacity均為1。未以桌面測試冒稱實體iPhone驗證。
