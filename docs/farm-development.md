@@ -419,3 +419,7 @@ v342 opacity回退造成牛棚／管道透出背景，是引入的回歸。移�
 ### 手機錄影教學亮暗修正（v1.0.344）
 
 讀取使用者35.7秒iPhone錄影，核對開場→建設→首次生產→首箱售出→招募。錄影在招募前長時間沒有正確調暗。開場漏開milk-tutorial-shade已修正；Milk建設／生產SVG使用共用renderSvgEmphasis，以原生SVG feComponentTransfer的RGB slope .67調暗，避免只依賴Safari在SVG g上的CSS brightness，絕不改alpha。當前建設零件／生產7、8、9維持原色，離開聚焦復原filter:none。DOM測試驗證僅RGB無feFuncA，素材opacity=1。本機從opening完整點建設至完成、首箱30生產與賣出、shop招募板出場實測通過，非快進。實體iPhone仍未驗證，不能宣稱已完成手機QA。
+
+### 手機BAR尺寸及更新負擔（v1.0.345）
+
+牛奶教學BAR原用完整框SVG（viewBox90×39／112×40）放入5.66cqw高容器，保留比例導致內容縮小，並非入場動畫停在半途。改用CSS框與獨立coin／cow SVG，採Apple實際座標：money frame7.21%、寬17.56%；stock29.99%、寬22.39%；高5.66cqw。新milk-counter-cow.svg由原素材裁出圖示，保留向量清晰。390×844手機尺寸實測首箱30生產／售出、saleReward畫面；BAR高21.97px、字12.42px，圖示不重疊。430×932尺寸計算高24.26px、字13.72px。SVG emphasis加WeakMap signature，狀態不變不重寫filter；測試120次更新零新增寫入。Milk數字只在變更時寫DOM；無狂熱時不重複同步狂熱視覺；液面裝飾更新上限由30降15fps，生產計算不改。尚無實體iPhone FPS資料，不宣稱手機效能已完全解決。

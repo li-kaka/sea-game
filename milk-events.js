@@ -48,7 +48,10 @@ window.MilkEvents=(()=>{
   e.active=e.active.filter(apple=>apple.kind!==kind);
   e.active.push({id:String(++serial),kind,x:kind==='golden'?.62:.2,y:.28+Math.random()*.16,remaining:13});render();
  }
+ let previousVisualActive=null;
  function syncVisuals(active,dt=0){
+  if(!active&&previousVisualActive===false)return;
+  previousVisualActive=active;
   const phone=document.querySelector('.phone');phone.classList.toggle('golden-frenzy',active);
   const button=host.querySelector((milkBuild.previewLevel||1)>1?'.dairy-produce':'.milk-live-produce');
   if(active&&button){

@@ -131,3 +131,12 @@ shared.renderSvgEmphasis(svgRoot,{active:true,lit:[5]});
 assert.equal(parts[0].style.values.filter,'url(#farm-tutorial-dim)');assert.equal(parts[1].style.values.filter,'none');
 for(const part of parts)assert.equal(part.style.values.opacity,'1');
 assert.deepEqual(created.filter(n=>n.tag.startsWith('feFunc')).map(n=>n.tag),['feFuncR','feFuncG','feFuncB']);
+// Repeated rendering of unchanged emphasis does not rewrite SVG filter styles.
+let svgWrites=0;
+const cachedParts=[{dataset:{milkStep:'1'},style:{setProperty(){svgWrites++}}}];
+const cachedRoot={querySelector:()=>({}),querySelectorAll:s=>s==='[data-milk-step]'?cachedParts:[],prepend(){}};
+shared.renderSvgEmphasis(cachedRoot,{active:true,lit:[1]});
+const firstWrites=svgWrites;
+for(let frame=0;frame<120;frame++)shared.renderSvgEmphasis(cachedRoot,{active:true,lit:[1]});
+assert.equal(svgWrites,firstWrites);
+shared.renderSvgEmphasis(cachedRoot,{active:false});assert.ok(svgWrites>firstWrites);
