@@ -427,3 +427,19 @@ v342 opacity回退造成牛棚／管道透出背景，是引入的回歸。移�
 ### 共用入口及動畫繪製負擔（v1.0.346）
 
 Milk 各級外出／衣櫃使用 Apple 相同素材、比例位置，隱藏原場景重複入口。共用 lit 角色優先於舊場景 CSS。避免重複樣式／介面寫入、暫停被覆蓋場景動畫、移除扭蛋背景 blur；奶瓶空滿畫格改為4倍解析 sprite，移動與灌裝時間不改。素材可用 scripts/build-milk-bottle-sprites.py 重建；RESVG_MODULE 指向 @resvg/resvg-js。驗證範圍及實機限制見 mobile-qa-v1.0.346.md。
+
+### 魚人進場地面基準（v1.0.347）
+
+sizeRecruitWorker 不可用 worker-sprite 畫布底部當腳底：atlas 底部含透明留白，會把魚人及陰影上推。訪客直接沿用 residentCharacter 的寬、高、top（扣除父容器 top），陰影沿用 residentShadow。390×844 實際購買 Apple／Milk Lv1 打工魚人，兩者訪客與主人公 rig top／height 一致；Milk 生產鈕 z6 在訪客 z5 前，遮住腳與陰影。tests/worker-ground.test.cjs 驗證 phone 與巢狀 dairy 父容器兩種座標；共用流程與亮暗測試通過。
+
+### 首次生產單一 BAR（v1.0.348）
+
+Milk guide coins 隱藏時，緊接的 stock counter 使用 tutorial-money-left，與 Apple 首次生產單一產物 BAR 相同；金錢顯示後才使用右側 tutorial-stock-left。390×844 實際操作兩場 buildComplete→click，量測兩場 counter x28.867、y19.320、width86.922px 一致。共用流程與亮暗測試通過。
+
+### 建造完成角色不再替換（v1.0.349）
+
+Milk 第10次建造起使用共用 residentCharacter／residentShadow，隱藏場景內 milkResident；進場沿用 Apple beginBuildEntrance／driveBuildEntrance 的行走與揮手，結束後才開放完成按鈕，重設／切場清除進場狀態。避免先顯示 SVG 角色，再換成不同尺寸 iframe 主人公。390×844 實際從建造0次點至完成並按下完成，前後角色 frame 均186.352×405.117px、top320.719px；截圖確認位置與大小不跳動。共用教學、亮暗、魚人地面測試通過。
+
+### 建造期隱藏等級 BAR（v1.0.350）
+
+Milk fullHeader 必須以 complete 為前提，不能把 !complete 當成顯示條件。Apple construction-phase 同步隱藏 factoryEntry。手機尺寸檢查 Milk 建造時 level 不可見、教學完成後恢復；共用教學與亮暗測試通過。
